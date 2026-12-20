@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Media.Imaging;
 using Autodesk.Revit.UI;
+using BimContour.Revit.BiExport.Services;
 using Microsoft.Extensions.Logging;
 using Nice3point.Revit.Toolkit.External;
 
@@ -21,12 +22,21 @@ public class Application : ExternalApplication
 
     public override void OnStartup()
     {
-        Host.Start();
-        CreateRibbon();
+        ExporterLog.Write("OnStartup: BimContour Exporter " + typeof(Application).Assembly.GetName().Version);
+        try
+        {
+            Host.Start();
+            CreateRibbon();
+        }
+        catch (Exception exception)
+        {
+            ExporterLog.Write("OnStartup failed: " + exception);
+        }
     }
 
     public override void OnShutdown()
     {
+        ExporterLog.Write("OnShutdown");
         ExporterManager.PersistGeometryIfShown();
         Host.Shutdown();
     }
@@ -35,10 +45,26 @@ public class Application : ExternalApplication
     {
         try
         {
-            if (Application.GetRibbonPanels(TabName).Count == 0) Application.CreateRibbonTab(TabName);
+            // Ribbon tabs can only be created during application startup. GetRibbonPanels(tabName)
+            // throws ArgumentException when the tab does not exist yet, so create it first and treat
+            // "already exists" as success.
+            try
+            {
+                Application.CreateRibbonTab(TabName);
+                ExporterLog.Write("Ribbon: tab '" + TabName + "' created.");
+            }
+            catch (Autodesk.Revit.Exceptions.ArgumentException)
+            {
+                ExporterLog.Write("Ribbon: tab '" + TabName + "' already exists.");
+            }
+
             var panel = Application.GetRibbonPanels(TabName).FirstOrDefault(item => item.Name == PanelName)
                 ?? Application.CreateRibbonPanel(TabName, PanelName);
-            if (panel.GetItems().Any(item => item.Name == ButtonName)) return;
+            if (panel.GetItems().Any(item => item.Name == ButtonName))
+            {
+                ExporterLog.Write("Ribbon: button already exists.");
+                return;
+            }
 
             var button = new PushButtonData(
                 ButtonName,
@@ -54,9 +80,11 @@ public class Application : ExternalApplication
             if (small is not null) button.Image = small;
             if (large is not null) button.LargeImage = large;
             panel.AddItem(button);
+            ExporterLog.Write("Ribbon: button '" + ButtonName + "' added to tab '" + TabName + "', panel '" + PanelName + "'.");
         }
         catch (Exception exception)
         {
+            ExporterLog.Write("Ribbon: failed: " + exception);
             Host.TryGetService<Microsoft.Extensions.Logging.ILogger<Application>>()?.LogError(exception, "BiExport: не удалось создать кнопку ленты.");
         }
     }

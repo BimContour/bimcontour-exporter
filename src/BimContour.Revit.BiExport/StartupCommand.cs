@@ -18,6 +18,7 @@ public class StartupCommand : ExternalCommand
         }
         catch (Exception exception)
         {
+            Services.ExporterLog.Write("StartupCommand failed: " + exception);
             TaskDialog.Show("BimContour Exporter", "Не удалось открыть окно выгрузки: " + exception.Message);
         }
     }

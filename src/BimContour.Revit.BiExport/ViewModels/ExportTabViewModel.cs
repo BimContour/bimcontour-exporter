@@ -354,6 +354,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
 
     private void AppendLog(string message)
     {
+        ExporterLog.Write(message);
         if (!_dispatcher.CheckAccess())
         {
             _dispatcher.BeginInvoke(new Action(() => AppendLog(message)));

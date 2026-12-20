@@ -32,6 +32,7 @@ public sealed class ExporterManager
         }
         catch (Exception exception)
         {
+            Services.ExporterLog.Write("ExporterManager.Run failed: " + exception);
             _logger.LogError(exception, "BiExport: не удалось открыть окно.");
             TaskDialog.Show("BimContour Exporter", "Не удалось открыть окно выгрузки: " + exception.Message);
         }
