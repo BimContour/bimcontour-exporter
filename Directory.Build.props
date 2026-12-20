@@ -1,8 +1,16 @@
 <Project>
     <PropertyGroup>
-        <Version Condition="'$(Version)' == ''">0.1.3</Version>
-        <AssemblyVersion Condition="'$(AssemblyVersion)' == ''">0.1.3.0</AssemblyVersion>
-        <FileVersion>0.1.3.0</FileVersion>
+        <Version Condition="'$(Version)' == ''">0.2.0</Version>
+        <AssemblyVersion Condition="'$(AssemblyVersion)' == ''">0.2.0.0</AssemblyVersion>
+        <FileVersion>0.2.0.0</FileVersion>
+        <!-- Hot reload (same scheme as the BimContour plugin template): make deploy passes a new
+             DevStamp for every Debug build. The module and its Core get a unique AssemblyName and
+             AssemblyVersion; the stable Host/Contracts assemblies are never stamped. -->
+        <_HotReloadableProject>false</_HotReloadableProject>
+        <_HotReloadableProject
+            Condition="$(MSBuildProjectName.StartsWith('BimContour.Revit.BiExport')) and $(MSBuildProjectName.EndsWith('.Tests')) != 'true' and $(MSBuildProjectName.EndsWith('_wpftmp')) != 'true' and '$(MSBuildProjectName)' != 'BimContour.Revit.BiExport.Host' and '$(MSBuildProjectName)' != 'BimContour.Revit.BiExport.Contracts'">true</_HotReloadableProject>
+        <AssemblyName Condition="'$(DevStamp)' != '' and '$(_HotReloadableProject)' == 'true'">$(MSBuildProjectName).$(DevStamp)</AssemblyName>
+        <AssemblyVersion Condition="'$(DevStamp)' != '' and '$(_HotReloadableProject)' == 'true'">$(Version).$(DevStamp)</AssemblyVersion>
         <EnableNETAnalyzers>true</EnableNETAnalyzers>
         <AnalysisLevel>latest</AnalysisLevel>
         <Nullable>enable</Nullable>

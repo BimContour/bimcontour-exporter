@@ -1,0 +1,35 @@
+<Project Sdk="Nice3point.Revit.Sdk">
+
+    <PropertyGroup>
+        <UseWPF>true</UseWPF>
+        <Configurations>Debug.R22;Debug.R23;Debug.R24;Debug.R25;Debug.R26;Debug.R27</Configurations>
+        <Configurations>$(Configurations);Release.R22;Release.R23;Release.R24;Release.R25;Release.R26;Release.R27</Configurations>
+        <RootNamespace>BimContour.Revit.BiExport.Host</RootNamespace>
+
+        <!-- Stable bootstrap add-in. It owns the manifest and ribbon; exporter code lives in the
+             hot-reloadable BimContour.Revit.BiExport module project next to it. -->
+        <PublishAddin>true</PublishAddin>
+        <DeployAddin>false</DeployAddin>
+        <IsRepackable>false</IsRepackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Nice3point.Revit.Api.RevitAPI" VersionOverride="$(RevitVersion).*"/>
+        <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" VersionOverride="$(RevitVersion).*"/>
+        <PackageReference Include="JetBrains.Annotations" PrivateAssets="all"/>
+        <PackageReference Include="Polyfill" PrivateAssets="all"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\BimContour.Revit.BiExport.Contracts\BimContour.Revit.BiExport.Contracts.csproj"/>
+        <!-- Builds the module and copies it (and its private dependencies) into the host output.
+             The host never references module types at compile time: it loads the newest build at runtime. -->
+        <ProjectReference Include="..\BimContour.Revit.BiExport\BimContour.Revit.BiExport.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="..\BimContour.Revit.BiExport\Resources\Icons\RibbonIcon16.png" Link="Resources\Icons\RibbonIcon16.png"/>
+        <Resource Include="..\BimContour.Revit.BiExport\Resources\Icons\RibbonIcon32.png" Link="Resources\Icons\RibbonIcon32.png"/>
+    </ItemGroup>
+
+</Project>

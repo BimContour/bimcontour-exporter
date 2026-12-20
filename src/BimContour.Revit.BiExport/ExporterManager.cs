@@ -50,4 +50,17 @@ public sealed class ExporterManager
             // Best-effort during Revit shutdown.
         }
     }
+
+    /// <summary>Closes the exporter window when Revit shuts down or a newer hot build replaces the module.</summary>
+    public void Shutdown()
+    {
+        try
+        {
+            _window.CloseForShutdown();
+        }
+        catch (Exception exception)
+        {
+            Services.ExporterLog.Write("ExporterManager.Shutdown failed: " + exception.Message);
+        }
+    }
 }

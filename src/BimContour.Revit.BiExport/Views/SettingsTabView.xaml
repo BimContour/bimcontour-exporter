@@ -23,7 +23,7 @@
         <TextBlock Text="От 1 до 5000. Меньшие порции надёжнее для больших моделей и медленных сетей." Foreground="#666666" Margin="0,3,0,0" />
 
         <CheckBox
-            Content="Передавать геометрию для BimContour Viewer (меши, при их отсутствии — габаритные боксы)"
+            Content="Передавать 3D-геометрию для BimContour Viewer (триангулированные меши элементов)"
             IsChecked="{Binding ExportGeometry, Mode=TwoWay}"
             Margin="0,18,0,0" />
         <TextBlock Text="Отключение уменьшает объём выгрузки, но 3D-просмотр модели BimContour будет недоступен." Foreground="#666666" Margin="0,3,0,0" />

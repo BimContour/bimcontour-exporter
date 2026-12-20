@@ -2,18 +2,28 @@ using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Interop;
+using BimContour.Revit.BiExport.Appearance;
 using BimContour.Revit.BiExport.Services;
+using Wpf.Ui.Controls;
 
 namespace BimContour.Revit.BiExport.Views;
 
 /// <summary>Modeless main window: hides instead of closing, restores and persists its geometry.</summary>
-public partial class MainWindow : Window
+public partial class MainWindow : FluentWindow
 {
+    private bool _allowClose;
+
     public MainWindow()
     {
         InitializeComponent();
         Loaded += (_, _) => RestoreGeometry();
         Closing += OnClosing;
+    }
+
+    protected override void OnInitialized(EventArgs e)
+    {
+        base.OnInitialized(e);
+        Theme.Apply(this);
     }
 
     public void ShowOwned(IntPtr ownerHandle)
@@ -57,6 +67,14 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Really closes the window during Revit shutdown or hot-reload replacement.</summary>
+    public void CloseForShutdown()
+    {
+        _allowClose = true;
+        PersistGeometry();
+        Close();
+    }
+
     private void RestoreGeometry()
     {
         try
@@ -83,6 +101,7 @@ public partial class MainWindow : Window
 
     private void OnClosing(object? sender, CancelEventArgs e)
     {
+        if (_allowClose) return;
         e.Cancel = true;
         PersistGeometry();
         Hide();

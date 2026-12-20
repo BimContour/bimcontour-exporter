@@ -1,0 +1,17 @@
+<Project Sdk="Nice3point.Revit.Sdk">
+
+    <PropertyGroup>
+        <Configurations>Debug.R22;Debug.R23;Debug.R24;Debug.R25;Debug.R26;Debug.R27</Configurations>
+        <Configurations>$(Configurations);Release.R22;Release.R23;Release.R24;Release.R25;Release.R26;Release.R27</Configurations>
+        <RootNamespace>BimContour.Revit.BiExport.Contracts</RootNamespace>
+        <!-- Stable contract shared by the host loader and hot-reloadable module builds. Never stamped. -->
+        <PublishAddin>false</PublishAddin>
+        <IsRepackable>false</IsRepackable>
+        <AssemblyVersion>$(Version).0</AssemblyVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" VersionOverride="$(RevitVersion).*"/>
+    </ItemGroup>
+
+</Project>

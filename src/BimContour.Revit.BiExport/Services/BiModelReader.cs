@@ -4,6 +4,8 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using Autodesk.Revit.DB;
+using Autodesk.Revit.DB.Architecture;
+using Autodesk.Revit.DB.Mechanical;
 using BimContour.Revit.BiExport.Core;
 using Nice3point.Revit.Extensions;
 
@@ -400,12 +402,13 @@ public sealed class BiModelReader
     private const double FeetToMeters = 0.3048d;
 
     /// <summary>
-    ///     Builds viewer geometry: a triangulated mesh of the element (metres, Revit X/Y/Z) or,
-    ///     when there is no solid geometry or it exceeds the cap, its axis-aligned bounds box.
+    ///     Builds viewer geometry: a triangulated mesh of the element (metres, Revit X/Y/Z).
+    ///     Elements without renderable solid geometry (lines, sketches, rooms, reference points,
+    ///     cameras) and elements above the triangle cap do not produce synthetic boxes: the viewer
+    ///     must show real shapes only. Their BI rows are still exported.
     /// </summary>
     private static BiGeometryItem? ReadGeometry(Element element, string guid)
     {
-        var fallback = ReadGeometryBounds(element, guid);
         var positions = new List<double>(1024);
         try
         {
@@ -424,32 +427,7 @@ public sealed class BiModelReader
 
         if (positions.Count >= 9 && positions.Count % 9 == 0)
             return new BiGeometryItem { Guid = guid, Positions = positions.ToArray() };
-        return fallback;
-    }
-
-    private static BiGeometryItem? ReadGeometryBounds(Element element, string guid)
-    {
-        try
-        {
-            var box = element.get_BoundingBox(null);
-            if (box is null) return null;
-            var min = new[] { box.Min.X * FeetToMeters, box.Min.Y * FeetToMeters, box.Min.Z * FeetToMeters };
-            var max = new[] { box.Max.X * FeetToMeters, box.Max.Y * FeetToMeters, box.Max.Z * FeetToMeters };
-            if (!min.Concat(max).All(value => !double.IsNaN(value) && !double.IsInfinity(value))) return null;
-            return new BiGeometryItem
-            {
-                Guid = guid,
-                Bounds = new BiGeometryBounds
-                {
-                    Min = new[] { Math.Min(min[0], max[0]), Math.Min(min[1], max[1]), Math.Min(min[2], max[2]) },
-                    Max = new[] { Math.Max(min[0], max[0]), Math.Max(min[1], max[1]), Math.Max(min[2], max[2]) }
-                }
-            };
-        }
-        catch (Exception)
-        {
-            return null;
-        }
+        return null;
     }
 
     private static bool CollectGeometry(GeometryElement? geometry, List<double> positions, int depth)
@@ -572,8 +550,20 @@ public sealed class BiModelReader
         try
         {
             if (element is ElementType) return false;
+            // Curve/sketch/datum/spatial elements are not physical model geometry. They used to
+            // dominate the viewer as thousands of meaningless bounding boxes.
+            if (element is CurveElement || element is Sketch || element is BasePoint
+                || element is ReferencePoint || element is Level || element is Grid
+                || element is Room || element is Space || element is Area || element is Opening)
+            {
+                return false;
+            }
+
             var category = element.Category;
             if (category is null || category.CategoryType != CategoryType.Model) return false;
+            // Solid model categories have material quantities. Auxiliary graphics categories
+            // (sketches, zone boundaries, camera/light lines, sheets, legends) do not.
+            if (!category.HasMaterialQuantities) return false;
             var categoryId = category.Id.ToLong();
             return categoryId != (long)BuiltInCategory.OST_ProjectInformation;
         }

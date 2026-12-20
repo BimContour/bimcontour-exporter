@@ -6,8 +6,9 @@
         <Configurations>$(Configurations);Release.R22;Release.R23;Release.R24;Release.R25;Release.R26;Release.R27</Configurations>
         <RootNamespace>BimContour.Revit.BiExport</RootNamespace>
 
-        <!-- Standalone add-in: its own manifest, ribbon tab and WPF window. -->
-        <PublishAddin>true</PublishAddin>
+        <!-- Hot-reloadable module loaded by BimContour.Revit.BiExport.Host; not an add-in itself. -->
+        <PublishAddin>false</PublishAddin>
+        <IsRepackable>false</IsRepackable>
         <DeployAddin>false</DeployAddin>
     </PropertyGroup>
 
@@ -28,6 +29,10 @@
         <!-- MVVM -->
         <PackageReference Include="CommunityToolkit.Mvvm"/>
 
+        <!-- UI: the same WPF-UI Fluent theme as the BimContour plugin template. -->
+        <PackageReference Include="WPF-UI"/>
+        <PackageReference Include="WPF-UI.Abstractions"/>
+
         <!-- Development Dependencies -->
         <PackageReference Include="JetBrains.Annotations" PrivateAssets="all"/>
         <PackageReference Include="Polyfill" PrivateAssets="all"/>
@@ -35,6 +40,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\BimContour.Revit.BiExport.Core\BimContour.Revit.BiExport.Core.csproj"/>
+        <ProjectReference Include="..\BimContour.Revit.BiExport.Contracts\BimContour.Revit.BiExport.Contracts.csproj"/>
     </ItemGroup>
 
     <ItemGroup>

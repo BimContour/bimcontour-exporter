@@ -30,9 +30,9 @@ public sealed class AppSettings
     /// <summary>Export tessellated geometry (or bounds fallback) for BimContour Viewer.</summary>
     public bool ExportGeometry { get; set; } = true;
 
-    public double WindowWidth { get; set; } = 980;
+    public double WindowWidth { get; set; } = 1100;
 
-    public double WindowHeight { get; set; } = 720;
+    public double WindowHeight { get; set; } = 740;
 
     public double? WindowLeft { get; set; }
 
