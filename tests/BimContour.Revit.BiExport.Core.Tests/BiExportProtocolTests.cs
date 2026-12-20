@@ -46,6 +46,7 @@ public sealed class BiExportClientTests
     [Test]
     public async Task NormalizesServerAddressWithOrWithoutApiSuffix()
     {
+        await Assert.That(BiExportDefaults.StorageServerUrl).IsEqualTo("http://127.0.0.1:8788");
         await Assert.That(BiExportClient.TryNormalizeServerUrl("http://127.0.0.1:8790", out var root, out _)).IsTrue();
         await Assert.That(root!.AbsoluteUri).IsEqualTo("http://127.0.0.1:8790/");
 

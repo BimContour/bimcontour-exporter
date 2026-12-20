@@ -1,3 +1,5 @@
+using BimContour.Revit.BiExport.Core;
+
 namespace BimContour.Revit.BiExport;
 
 /// <summary>
@@ -7,17 +9,17 @@ namespace BimContour.Revit.BiExport;
 /// </summary>
 public sealed class AppSettings
 {
-    /// <summary>Default local BimContour BI server address.</summary>
-    public const string DefaultServerUrl = "http://127.0.0.1:8790";
+    /// <summary>Default local BimContour Storage address.</summary>
+    public const string DefaultServerUrl = BiExportDefaults.StorageServerUrl;
 
     /// <summary>Default number of element rows in one chunk (keeps JSON bodies small).</summary>
-    public const int DefaultBatchSize = 250;
+    public const int DefaultBatchSize = BiExportDefaults.BatchSize;
 
-    /// <summary>Address of the BimContour BI backend, without the /api suffix.</summary>
+    /// <summary>Address of the BimContour Storage service, without the /api suffix.</summary>
     public string ServerUrl { get; set; } = DefaultServerUrl;
 
     /// <summary>
-    ///     Optional token matching BIMCONTOUR_UPLOAD_TOKEN on the server. Empty means the local
+    ///     Optional token matching BIMCONTOUR_STORAGE_TOKEN on the server. Empty means the local
     ///     server accepts uploads without authorization.
     /// </summary>
     public string UploadToken { get; set; } = string.Empty;

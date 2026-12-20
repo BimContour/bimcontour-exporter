@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text.Json;
+using BimContour.Revit.BiExport.Core;
 
 namespace BimContour.Revit.BiExport.Services;
 
@@ -60,6 +61,13 @@ public sealed class SettingsStore
     private static void Normalize(AppSettings settings)
     {
         if (string.IsNullOrWhiteSpace(settings.ServerUrl)) settings.ServerUrl = AppSettings.DefaultServerUrl;
+        // 0.1.0–0.1.1 used the BI reader address (8790) as the default; that server has no upload
+        // API. Migrate both forms of the old default to the BimContour Storage address.
+        if (string.Equals(settings.ServerUrl.TrimEnd('/'), "http://127.0.0.1:8790", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(settings.ServerUrl.TrimEnd('/'), "http://localhost:8790", StringComparison.OrdinalIgnoreCase))
+        {
+            settings.ServerUrl = BiExportDefaults.StorageServerUrl;
+        }
         if (settings.BatchSize < 1 || settings.BatchSize > 5000) settings.BatchSize = AppSettings.DefaultBatchSize;
         settings.UploadToken ??= string.Empty;
         if (settings.WindowWidth < 700 || double.IsNaN(settings.WindowWidth)) settings.WindowWidth = 980;
