@@ -33,6 +33,9 @@ public sealed class BiDocumentManifest
     public string Path { get; set; } = string.Empty;
 
     public string RevitVersion { get; set; } = string.Empty;
+
+    /// <summary>Name of the active view whose visible elements were exported.</summary>
+    public string ActiveView { get; set; } = string.Empty;
 }
 
 /// <summary>Version of the exporting plugin.</summary>

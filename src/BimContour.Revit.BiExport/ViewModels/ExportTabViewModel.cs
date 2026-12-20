@@ -33,6 +33,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
 
     [ObservableProperty] private string _documentTitle = "Документ не открыт";
     [ObservableProperty] private string _documentPath = string.Empty;
+    [ObservableProperty] private string _activeViewName = "Активный вид не определён";
     [ObservableProperty] private string _stage = "Готово к выгрузке";
     [ObservableProperty] private double _progressPercent;
     [ObservableProperty] private bool _isBusy;
@@ -77,6 +78,10 @@ public sealed partial class ExportTabViewModel : ObservableObject
             : string.IsNullOrWhiteSpace(document.PathName)
                 ? "Документ ещё не сохранён — модель получит имя по заголовку окна Revit."
                 : document.PathName;
+        var activeView = uiApplication.ActiveUIDocument?.ActiveView;
+        ActiveViewName = activeView is null
+            ? "Активный вид не определён"
+            : $"Только видимое на виде: {BiModelReader.DescribeActiveView(activeView)}";
         Stage = "Готово к выгрузке";
         ProgressPercent = 0;
         LogText = string.Empty;
@@ -92,6 +97,17 @@ public sealed partial class ExportTabViewModel : ObservableObject
         if (document is null)
         {
             SetStatus("Откройте проект Revit и повторите выгрузку.", true);
+            return;
+        }
+        var activeView = _uiApplication.ActiveUIDocument?.ActiveView;
+        try
+        {
+            BiModelReader.ValidateActiveView(activeView);
+        }
+        catch (Exception exception)
+        {
+            AppendLog("Проверка активного вида: " + exception.Message);
+            SetStatus(exception.Message, true);
             return;
         }
 
@@ -111,6 +127,8 @@ public sealed partial class ExportTabViewModel : ObservableObject
         LastResultSummary = string.Empty;
         SetStatus(string.Empty, false);
         AppendLog("Сервер BimContour Storage: " + serverUri);
+        ActiveViewName = $"Только видимое на виде: {BiModelReader.DescribeActiveView(activeView)}";
+        AppendLog("Активный вид: " + BiModelReader.DescribeActiveView(activeView) + ". Выгружаются только элементы, видимые на этом виде.");
 
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
         var client = new BiExportClient(http, serverUri!, settings.UploadToken);
@@ -119,7 +137,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
         try
         {
             Stage = "Подготовка выгрузки…";
-            var manifest = _reader.BuildManifest(document);
+            var manifest = _reader.BuildManifest(document, activeView);
             var modelName = string.IsNullOrWhiteSpace(manifest.Model.Name) ? "Модель Revit" : manifest.Model.Name;
             AppendLog("Модель: " + modelName + " · " + manifest.Model.ExternalId);
             var session = await client.StartExportAsync(manifest, token).ConfigureAwait(true);
@@ -128,11 +146,11 @@ public sealed partial class ExportTabViewModel : ObservableObject
             AppendLog("Открыта сессия выгрузки: " + exportId);
 
             Stage = "Чтение элементов модели в Revit…";
-            var extracted = await ExtractOnRevitThreadAsync(document, session, modelName, settings.ExportGeometry, token).ConfigureAwait(true);
+            var extracted = await ExtractOnRevitThreadAsync(document, activeView!, session, modelName, settings.ExportGeometry, token).ConfigureAwait(true);
             foreach (var warning in extracted.Warnings) AppendLog("Предупреждение: " + warning);
             if (extracted.Rows.Count == 0)
-                throw new InvalidOperationException("В модели не найдено элементов категорий модели (CategoryType.Model) для выгрузки.");
-            AppendLog("Прочитано элементов: " + extracted.Rows.Count + " · геометрия: " + extracted.Geometry.Count + " элементов");
+                throw new InvalidOperationException("На активном виде " + BiModelReader.DescribeActiveView(activeView) + " нет видимых элементов категорий модели для выгрузки. Проверьте видимость категорий, фильтры, скрытые элементы и сечение.");
+            AppendLog("Видимых элементов на виде: " + extracted.Rows.Count + " · геометрия: " + extracted.Geometry.Count + " элементов");
             ProgressPercent = 20;
 
             // ---- rows ---------------------------------------------------------
@@ -179,6 +197,8 @@ public sealed partial class ExportTabViewModel : ObservableObject
                 {
                     ["geometryExported"] = settings.ExportGeometry,
                     ["revitVersion"] = manifest.Document.RevitVersion,
+                    ["activeView"] = manifest.Document.ActiveView,
+                    ["scope"] = "active-view-visible-elements",
                     ["elementsRead"] = extracted.ElementsRead,
                     ["skippedElements"] = extracted.SkippedElements
                 }
@@ -190,7 +210,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
             LastResultSummary =
                 "Модель «" + (result.ModelName ?? modelName) + "», версия " + result.VersionIndex
                 + ": элементов " + result.Elements + ", полей " + result.Fields
-                + ", геометрия " + result.GeometryElements + ".";
+                + ", геометрия " + result.GeometryElements + ". Вид: " + manifest.Document.ActiveView + ".";
             AppendLog("Готово. " + LastResultSummary);
             SetStatus("Выгрузка завершена. Выберите источник BimContour в BimContour BI и синхронизируйте модель.", false);
         }
@@ -242,6 +262,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
     /// </summary>
     private async Task<BiExtractionResult> ExtractOnRevitThreadAsync(
         Document document,
+        View activeView,
         BiExportSession session,
         string modelName,
         bool exportGeometry,
@@ -267,6 +288,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
                 }));
                 var extracted = _reader.ReadRows(
                     document,
+                    activeView,
                     session.VersionId,
                     session.ModelName ?? modelName,
                     exportGeometry,

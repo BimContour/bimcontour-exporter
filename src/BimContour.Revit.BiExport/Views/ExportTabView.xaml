@@ -23,6 +23,8 @@
                 <TextBlock Text="{Binding DocumentTitle}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                 <TextBlock Text="{Binding DocumentPath}" Foreground="#666666" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
                            ToolTip="{Binding DocumentPath}" />
+                <TextBlock Text="{Binding ActiveViewName}" Foreground="#12239E" FontWeight="SemiBold" Margin="0,6,0,0" TextWrapping="Wrap"
+                           ToolTip="Состав выгрузки ограничен элементами, видимыми на активном виде Revit. Скрытые элементы, отключённые категории, фильтры вида и временное скрытие/изоляция не выгружаются." />
             </StackPanel>
         </Border>
 

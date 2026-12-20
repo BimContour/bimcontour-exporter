@@ -24,11 +24,12 @@ public sealed class BiExtractionResult
 }
 
 /// <summary>
-///     Reads model elements from a Revit document into BI rows. Every model category element
-///     becomes one row with the base columns of the BI element table, its visible instance and
+///     Reads model elements visible on the active view into BI rows. Every visible model category
+///     element becomes one row with the base columns of the BI element table, its instance and
 ///     type parameters in Tangl-compatible <c>Pars.*</c> paths, bounding coordinates and material
-///     volumes. All reads are best-effort per element/parameter so one problematic element does
-///     not abort the whole export.
+///     volumes. Elements hidden by the view (Hide in View, view filters, hidden categories,
+///     temporary hide/isolate, worksets) are not exported. All reads are best-effort per
+///     element/parameter so one problematic element does not abort the whole export.
 /// </summary>
 public sealed class BiModelReader
 {
@@ -47,7 +48,7 @@ public sealed class BiModelReader
     };
 
     /// <summary>Builds the upload manifest from the active document (no secrets, no geometry).</summary>
-    public BiExportStartRequest BuildManifest(Document document)
+    public BiExportStartRequest BuildManifest(Document document, View? activeView = null)
     {
         if (document is null) throw new ArgumentNullException(nameof(document));
         var path = SafePath(document);
@@ -74,13 +75,35 @@ public sealed class BiModelReader
             {
                 Title = SafeDocumentTitle(document),
                 Path = path,
-                RevitVersion = revitVersion
+                RevitVersion = revitVersion,
+                ActiveView = activeView?.Name ?? string.Empty
             },
             Client = new BiClientManifest
             {
                 Version = typeof(BiModelReader).Assembly.GetName().Version?.ToString() ?? "1.0.0"
             }
         };
+    }
+
+    /// <summary>
+    ///     Export scope is the active view. Schedules, sheets and other non-graphical views have no
+    ///     visible model geometry, so they are rejected with a clear message before an upload starts.
+    /// </summary>
+    public static void ValidateActiveView(View? activeView)
+    {
+        if (activeView is null)
+            throw new InvalidOperationException("В документе нет активного вида. Откройте план, 3D-вид или разрез и повторите выгрузку.");
+        if (activeView.IsTemplate)
+            throw new InvalidOperationException("Активный вид «" + activeView.Name + "» является шаблоном вида. Откройте обычный графический вид.");
+        if (activeView is not View3D && activeView is not ViewPlan && activeView is not ViewSection && activeView is not ViewDrafting)
+            throw new InvalidOperationException("Активный вид «" + activeView.Name + "» (" + activeView.ViewType + ") не является графическим. Откройте план, 3D-вид, разрез или фасад: выгружаются только видимые на нём элементы.");
+    }
+
+    /// <summary>Human-readable name and type of the active view for the export log and UI.</summary>
+    public static string DescribeActiveView(View? activeView)
+    {
+        if (activeView is null) return "нет активного вида";
+        return "«" + activeView.Name + "» (" + activeView.ViewType + ")";
     }
 
     /// <summary>Display name of the model: document title, then file name, then a neutral fallback.</summary>
@@ -124,11 +147,13 @@ public sealed class BiModelReader
     }
 
     /// <summary>
-    ///     Extracts all model elements into rows. Must run on the Revit main thread (for example
-    ///     via <c>RevitTaskExecutor.Post</c>). Uploading happens later on the UI thread.
+    ///     Extracts model elements visible in <paramref name="activeView" /> into rows. Must run on
+    ///     the Revit main thread (for example via <c>RevitTaskExecutor.Post</c>). Uploading happens
+    ///     later on the UI thread.
     /// </summary>
     public BiExtractionResult ReadRows(
         Document document,
+        View activeView,
         string versionId,
         string modelName,
         bool exportGeometry,
@@ -136,11 +161,17 @@ public sealed class BiModelReader
         System.Threading.CancellationToken cancellationToken)
     {
         if (document is null) throw new ArgumentNullException(nameof(document));
+        ValidateActiveView(activeView);
         var result = new BiExtractionResult();
-        var elements = document.CollectElements()
+        // FilteredElementCollector(document, view.Id) returns elements whose graphics may be
+        // visible in this view: it respects category visibility, Hide in View, view filters,
+        // worksets and similar view-specific settings. The extra per-element checks cover
+        // temporary hide/isolate and any element IsHidden reports for the active view.
+        var elements = new FilteredElementCollector(document, activeView.Id)
             .WhereElementIsNotElementType()
             .ToElements()
             .Where(IsModelElement)
+            .Where(element => IsElementVisibleInView(element, activeView))
             .OrderBy(element => SafeId(element))
             .ToList();
         var total = elements.Count;
@@ -548,6 +579,26 @@ public sealed class BiModelReader
         }
         catch (Exception)
         {
+            return false;
+        }
+    }
+
+    private static bool IsElementVisibleInView(Element element, View view)
+    {
+        try
+        {
+            if (element.IsHidden(view)) return false;
+            if (view.IsTemporaryHideIsolateActive()
+                && !view.IsElementVisibleInTemporaryViewMode(TemporaryViewMode.TemporaryHideIsolate, element.Id))
+            {
+                return false;
+            }
+
+            return true;
+        }
+        catch (Exception)
+        {
+            // An element whose visibility cannot be determined is not safely exportable.
             return false;
         }
     }
