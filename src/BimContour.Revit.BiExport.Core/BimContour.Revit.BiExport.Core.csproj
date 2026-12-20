@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- JSON protocol of the BimContour BI backend. The package stays loose under sealing
+             (System.* closure is shared with the host, see AGENTS.md). -->
+        <PackageReference Include="System.Text.Json"/>
+    </ItemGroup>
+
+</Project>

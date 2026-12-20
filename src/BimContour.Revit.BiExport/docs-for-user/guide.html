@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BimContour Exporter — инструкция</title>
+  <style>
+    body { max-width: 880px; margin: 32px auto; padding: 0 20px; font: 15px/1.55 "Segoe UI", system-ui, sans-serif; color: #242424; }
+    h1 { color: #12239e; } h2 { margin-top: 28px; }
+    code { background: #f1f3f7; border-radius: 3px; padding: 1px 5px; }
+    table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #d9d9d9; padding: 6px 8px; text-align: left; }
+    .note { background: #eef5ff; border-left: 4px solid #118dff; padding: 10px 14px; }
+  </style>
+</head>
+<body>
+  <h1>BimContour Exporter</h1>
+  <p>Плагин выгружает открытую модель Revit в локальный сервис <strong>BimContour Storage</strong>. Из хранилища данные забирает BimContour BI (второй источник данных рядом с Tangl Cloud) и BimContour Viewer.</p>
+
+  <h2>Порядок работы</h2>
+  <ol>
+    <li>Запустите BimContour Storage: в репозитории <code>bimcontour-storage</code> выполните <code>npm install</code>, затем <code>npm start</code>. По умолчанию сервис слушает <code>http://127.0.0.1:8788</code>.</li>
+    <li>Откройте модель в Revit. На ленте появится вкладка <strong>BimContour BI</strong> → панель <strong>Экспорт</strong> → кнопка <strong>BimContour Exporter</strong>.</li>
+    <li>В окне плагина проверьте имя документа и нажмите <strong>«Выгрузить в BimContour Storage»</strong>. Дождитесь сообщения «Выгрузка завершена».</li>
+    <li>В BimContour BI переключите источник на <strong>BimContour</strong>. Выгруженная модель появится в каталоге; нажмите «Синхр.», затем добавьте модель в отчёт.</li>
+  </ol>
+
+  <h2>Что выгружается</h2>
+  <table>
+    <tr><th>Данные</th><th>Формат</th></tr>
+    <tr><td>Элементы категорий модели (<code>CategoryType.Model</code>)</td><td><code>Id</code>, <code>Guid</code> = UniqueId Revit, <code>ElNum</code> = порядковый номер, <code>Name</code>, <code>Type</code>, <code>Category</code></td></tr>
+    <tr><td>Параметры экземпляра</td><td><code>Pars.Объем</code> или <code>Pars['KS_Номер корпуса']</code> — совместимые с BI поля</td></tr>
+    <tr><td>Параметры типа</td><td><code>Pars.Тип.Pars.Толщина</code> или <code>Pars.Тип.Pars['Описание по классификатору']</code></td></tr>
+    <tr><td>Встроенные величины</td><td><code>Pars.Площадь</code>, м²; <code>Pars.Объем</code>, м³; <code>Pars.Длина</code>, мм; <code>Boundings.Top</code>/<code>Bottom</code>, мм</td></tr>
+    <tr><td>Материалы</td><td><code>Materials.0.Volume</code>, <code>Materials.1.Volume</code>… — объёмы по материалам, м³, по убыванию</td></tr>
+    <tr><td>Геометрия для BimContour Viewer</td><td>триангулированный меш элемента или габаритный параллелепипед, метры; <code>ElNum</code> совпадает с табличными данными</td></tr>
+  </table>
+
+  <h2>Настройки</h2>
+  <p>Вкладка «Настройки» окна плагина:</p>
+  <ul>
+    <li><strong>Адрес BimContour Storage</strong> — по умолчанию <code>http://127.0.0.1:8788</code>. Допускается суффикс <code>/api</code>.</li>
+    <li><strong>Токен выгрузки</strong> — необязателен; должен совпадать с <code>BIMCONTOUR_STORAGE_TOKEN</code> на сервере хранилища.</li>
+    <li><strong>Элементов в одной порции</strong> — от 1 до 5000, по умолчанию 250.</li>
+    <li><strong>Передавать геометрию</strong> — включает 3D-просмотр. Без геометрии таблицы и отчёты BI работают, но BimContour Viewer покажет, что геометрия не выгружена.</li>
+  </ul>
+  <p>Настройки хранятся в <code>C:\Users\Public\Documents\BimContour\BiExport\settings.json</code>. Токен не записывается в модель Revit и не коммитится в репозиторий.</p>
+
+  <h2>Версии и отмена</h2>
+  <p>Каждая выгрузка создаёт новую версию модели. Повторная выгрузка того же проекта (по <code>ProjectGuid</code>) добавляет версию с бо́льшим номером; прежние версии и снимки отчётов BI сохраняются. Если выгрузка прервана или не завершена, черновик не появляется в каталоге.</p>
+  <p class="note">Выгрузка только читает документ Revit и не изменяет его элементы и параметры. Для больших моделей чтение геометрии может занять несколько минут; окно Revit в это время занято.</p>
+
+  <h2>Если что-то не так</h2>
+  <ul>
+    <li><strong>Нет связи с хранилищем</strong> — проверьте, что сервис запущен на <code>127.0.0.1:8788</code>, и адрес на вкладке «Настройки».</li>
+    <li><strong>HTTP 401</strong> — на сервере задан <code>BIMCONTOUR_STORAGE_TOKEN</code>; укажите тот же токен в настройках плагина.</li>
+    <li><strong>Нет элементов</strong> — в модели нет элементов категорий модели (<code>CategoryType.Model</code>).</li>
+    <li><strong>В BI нет полей позиции</strong> — плагин выгружает только реально существующие в модели параметры. Проверьте имя параметра и его тип (экземпляр или тип).</li>
+  </ul>
+</body>
+</html>

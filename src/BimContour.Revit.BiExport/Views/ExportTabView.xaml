@@ -1,0 +1,89 @@
+<UserControl
+    x:Class="BimContour.Revit.BiExport.Views.ExportTabView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:BimContour.Revit.BiExport.ViewModels"
+    mc:Ignorable="d"
+    d:DataContext="{d:DesignInstance viewModels:ExportTabViewModel}"
+    d:DesignHeight="620"
+    d:DesignWidth="900">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F7F9FC" BorderBrush="#D9E2F3" BorderThickness="1" CornerRadius="4" Padding="12,10">
+            <StackPanel>
+                <TextBlock Text="{Binding DocumentTitle}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding DocumentPath}" Foreground="#666666" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding DocumentPath}" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,14,0,0">
+            <Button
+                Content="Выгрузить в BimContour Storage"
+                Command="{Binding ExportCommand}"
+                Padding="16,6"
+                FontWeight="SemiBold"
+                Background="#118DFF"
+                Foreground="White"
+                BorderThickness="0" />
+            <Button
+                Content="Отменить"
+                Command="{Binding CancelCommand}"
+                Padding="14,6"
+                Margin="8,0,0,0" />
+            <TextBlock
+                Text="{Binding Stage}"
+                Margin="14,0,0,0"
+                VerticalAlignment="Center"
+                Foreground="#444444"
+                TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <ProgressBar
+            Grid.Row="2"
+            Margin="0,12,0,0"
+            Height="8"
+            Minimum="0"
+            Maximum="100"
+            Value="{Binding ProgressPercent}" />
+
+        <StackPanel Grid.Row="3" Margin="0,10,0,8">
+            <TextBlock Text="{Binding LastResultSummary}" FontWeight="SemiBold" Foreground="#12239E" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,4,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="#0B6FCB" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                <Setter Property="Foreground" Value="#A4262C" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+
+        <TextBox
+            Grid.Row="4"
+            Text="{Binding LogText, Mode=OneWay}"
+            IsReadOnly="True"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Disabled"
+            FontFamily="Consolas"
+            FontSize="12"
+            Padding="8"
+            Background="#FAFAFA"
+            BorderBrush="#DDDDDD"
+            AcceptsReturn="True" />
+    </Grid>
+</UserControl>

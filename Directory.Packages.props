@@ -1,0 +1,22 @@
+<Project>
+
+    <!-- Central package versions. Nice3point.* packages override the version per Revit target
+         in each project because RevitVersion is defined by the SDK. -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageVersion Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3"/>
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.12"/>
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.12"/>
+        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12"/>
+        <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+        <!-- Matches the .NET 10 wave of Microsoft.Extensions.* used by the exporter. -->
+        <PackageVersion Include="System.Text.Json" Version="10.0.16"/>
+        <PackageVersion Include="Polyfill" Version="11.4.3"/>
+        <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0"/>
+        <PackageVersion Include="TUnit" Version="1.78.0"/>
+    </ItemGroup>
+
+</Project>

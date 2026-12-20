@@ -1,0 +1,14 @@
+{
+  "outputDir": "Resources/Icons",
+  "color": "#12239E",
+  "icons": [
+    {
+      "name": "RibbonIcon",
+      "symbol": "database-export-outline",
+      "outputs": [
+        { "file": "RibbonIcon16.png", "size": 16, "format": "png" },
+        { "file": "RibbonIcon32.png", "size": 32, "format": "png" }
+      ]
+    }
+  ]
+}

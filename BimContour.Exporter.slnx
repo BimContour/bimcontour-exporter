@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BimContour.Revit.BiExport.Core/BimContour.Revit.BiExport.Core.csproj" />
+    <Project Path="src/BimContour.Revit.BiExport/BimContour.Revit.BiExport.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BimContour.Revit.BiExport.Core.Tests/BimContour.Revit.BiExport.Core.Tests.csproj" />
+  </Folder>
+</Solution>

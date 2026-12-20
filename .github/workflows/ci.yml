@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Core protocol tests
+        run: dotnet test tests/BimContour.Revit.BiExport.Core.Tests/BimContour.Revit.BiExport.Core.Tests.csproj -c Debug
+      - name: Build R22
+        run: dotnet build src/BimContour.Revit.BiExport/BimContour.Revit.BiExport.csproj -c Debug.R22 -p:PublishAddin=false -p:LaunchRevit=false
+      - name: Build R24
+        run: dotnet build src/BimContour.Revit.BiExport/BimContour.Revit.BiExport.csproj -c Release.R24 -p:PublishAddin=false -p:LaunchRevit=false
