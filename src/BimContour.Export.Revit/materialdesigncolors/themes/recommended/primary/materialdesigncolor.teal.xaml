@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MaterialDesignColors/Themes/MaterialDesignColor.Teal.Primary.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary.Light" po:Freeze="True" Color="{StaticResource Primary200}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary.Light.Foreground" po:Freeze="True" Color="{StaticResource Primary200Foreground}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary" po:Freeze="True" Color="{StaticResource Primary500}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary.Foreground" po:Freeze="True" Color="{StaticResource Primary500Foreground}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary.Dark" po:Freeze="True" Color="{StaticResource Primary700}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Primary.Dark.Foreground" po:Freeze="True" Color="{StaticResource Primary700Foreground}" />
+</ResourceDictionary>

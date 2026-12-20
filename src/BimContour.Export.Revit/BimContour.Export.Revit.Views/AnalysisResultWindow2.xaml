@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.AnalysisResultWindow2" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:BimContour.Export.Revit.Views" xmlns:tree="clr-namespace:BimContour.Export.Revit.Models.Tree">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/AnalysisOfElementToolTip.xaml" />
+        <ResourceDictionary Source="Resources/TreeItemToolTip.xaml" />
+        <ResourceDictionary Source="Resources/TreeStyles.xaml" />
+        <ResourceDictionary Source="Resources/ElementsTreeStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto" />
+      <RowDefinition />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0">
+      <Button Content="Выбрать анализ" Command="{Binding SelectAnalisysCommand}" />
+      <ToggleButton Name="_filters" Content="Фильтры" />
+      <Grid>
+        <FrameworkElement.Style>
+          <Style TargetType="{x:Type Grid}">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+              <DataTrigger Value="True" Binding="{Binding IsChecked, ElementName=_filters}">
+                <Setter Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </Style.Triggers>
+          </Style>
+        </FrameworkElement.Style>
+        <Grid.RowDefinitions>
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid Row="0">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <ToggleButton Name="_filterByLevels" Grid.Row="0" Content="Фильтр по уровню" />
+          <ListBox Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" ItemsSource="{Binding LevelModels, UpdateSourceTrigger=PropertyChanged}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type ListBox}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsChecked, ElementName=_filterByLevels}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                  <CheckBox IsChecked="{Binding IsChecked}" />
+                  <TextBlock Margin="0,0,5,0" Text="{Binding Name}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+        </Grid>
+        <Grid Row="1">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <ToggleButton Name="_filterByCategories" Grid.Row="0" Content="Фильтр по категории" />
+          <ListBox Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" ItemsSource="{Binding CategoryModels, UpdateSourceTrigger=PropertyChanged}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type ListBox}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsChecked, ElementName=_filterByCategories}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                  <CheckBox IsChecked="{Binding IsChecked}" />
+                  <TextBlock Margin="0,0,5,0" Text="{Binding Name}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+        </Grid>
+        <Grid Row="2">
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <ToggleButton Name="_filterTestQuery" Grid.Row="0" Content="Фильтр по правилу" />
+          <ListBox Grid.Row="1" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" ItemsSource="{Binding TestQueryModels, UpdateSourceTrigger=PropertyChanged}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type ListBox}">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding IsChecked, ElementName=_filterTestQuery}">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                  <CheckBox IsChecked="{Binding IsChecked}" />
+                  <TextBlock Margin="0,0,5,0" Text="{Binding Name}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ListBox>
+        </Grid>
+        <Grid Row="3">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Фильтр по статусу" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding SelectedStatus, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ComboBox>
+          </Grid>
+        </Grid>
+      </Grid>
+    </StackPanel>
+    <Grid Row="1">
+      <Grid.RowDefinitions>
+        <RowDefinition />
+        <RowDefinition Height="auto" />
+      </Grid.RowDefinitions>
+      <tree:TreeList x:Name="_treeList" Grid.Row="0" ItemContainerStyle="{StaticResource TreeListItemNodeStyle}" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" Model="{Binding Tree, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border>
+              <UIElement.InputBindings>
+                <MouseBinding Gesture="LeftDoubleClick" Command="{Binding DataContext.LeftDoubleClickCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" CommandParameter="{Binding ElementName=_treeList}" />
+              </UIElement.InputBindings>
+              <StackPanel Orientation="Horizontal">
+                <tree:RowExpander />
+                <Control Name="CategoryLine" Style="{StaticResource CategoryTreeItemStyle}" Visibility="Collapsed" HorizontalContentAlignment="Stretch" HorizontalAlignment="Left" />
+                <Control Name="TypeLine" Style="{StaticResource TypeTreeItemStyle}" Visibility="Collapsed" HorizontalContentAlignment="Stretch" HorizontalAlignment="Left" />
+                <Control Name="InstanceLine" Style="{StaticResource InstanceTreeItemStyle}" Visibility="Collapsed" HorizontalContentAlignment="Stretch" HorizontalAlignment="Left" />
+              </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+              <DataTrigger Value="category" Binding="{Binding Tag}">
+                <Setter TargetName="CategoryLine" Property="UIElement.Visibility" Value="Visible" />
+              </DataTrigger>
+              <DataTrigger Value="type" Binding="{Binding Tag}">
+                <Setter TargetName="TypeLine" Property="UIElement.Visibility" Value="Visible" />
+              </DataTrigger>
+              <DataTrigger Value="instance" Binding="{Binding Tag}">
+                <Setter TargetName="InstanceLine" Property="UIElement.Visibility" Value="Visible" />
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </tree:TreeList>
+      <StackPanel Grid.Row="1">
+        <Button Content="Выбрать выделенные элементы" Command="{Binding SelectTreeItemsCommand}" CommandParameter="{Binding ElementName=_treeList}" />
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Content="Обработаны" Command="{Binding SetInstancesStatusAsTrueCommand}" CommandParameter="{Binding ElementName=_treeList}" />
+          <Button Grid.Column="1" Content="Не обработаны" Command="{Binding SetInstancesStatusAsFalseCommand}" CommandParameter="{Binding ElementName=_treeList}" />
+        </Grid>
+        <Button Content="Сохранить статусы" Command="{Binding SaveStatusInstanceTreeItemsCommand}" CommandParameter="{Binding ElementName=_treeList}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

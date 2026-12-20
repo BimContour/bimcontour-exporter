@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<dialogs:BaseMetroDialog x:Class="MahApps.Metro.Controls.Dialogs.MessageDialog" x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs">
+  <UIElement.CommandBindings>
+    <CommandBinding Command="Copy" Executed="OnKeyCopyExecuted" />
+  </UIElement.CommandBindings>
+  <Grid Margin="0 10 0 0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Name="PART_MessageScrollViewer" Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" FocusVisualStyle="{x:Null}">
+      <TextBlock Name="PART_MessageTextBlock" Margin="0 5 0 0" TextWrapping="Wrap" FontSize="{Binding DialogMessageFontSize, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" Foreground="{Binding Foreground, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" Text="{Binding Message, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+    </ScrollViewer>
+    <StackPanel Grid.Row="1" MinHeight="85" HorizontalAlignment="Right" Orientation="Horizontal">
+      <Button Name="PART_AffirmativeButton" Margin="0 0 5 0" Style="{DynamicResource MahApps.Styles.Button.Dialogs}" Content="{Binding AffirmativeButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" FontSize="{Binding DialogButtonFontSize, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+      <Button Name="PART_NegativeButton" Margin="5 0 5 0" Style="{DynamicResource MahApps.Styles.Button.Dialogs}" Content="{Binding NegativeButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" FontSize="{Binding DialogButtonFontSize, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+      <Button Name="PART_FirstAuxiliaryButton" Margin="5 0 5 0" Style="{DynamicResource MahApps.Styles.Button.Dialogs}" Visibility="Collapsed" Content="{Binding FirstAuxiliaryButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" FontSize="{Binding DialogButtonFontSize, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+      <Button Name="PART_SecondAuxiliaryButton" Margin="5 0 0 0" Style="{DynamicResource MahApps.Styles.Button.Dialogs}" Visibility="Collapsed" Content="{Binding SecondAuxiliaryButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" FontSize="{Binding DialogButtonFontSize, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+    </StackPanel>
+  </Grid>
+</dialogs:BaseMetroDialog>

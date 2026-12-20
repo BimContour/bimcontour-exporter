@@ -1,0 +1,124 @@
+using System;
+using System.Buffers.Binary;
+using System.Text;
+
+namespace SharpCompress.Compressors.PPMd.H;
+
+internal class State : Pointer
+{
+	internal const int SIZE = 6;
+
+	internal int Symbol
+	{
+		get
+		{
+			return Memory[Address] & 0xFF;
+		}
+		set
+		{
+			Memory[Address] = (byte)value;
+		}
+	}
+
+	internal int Freq
+	{
+		get
+		{
+			return Memory[Address + 1] & 0xFF;
+		}
+		set
+		{
+			Memory[Address + 1] = (byte)value;
+		}
+	}
+
+	internal State(byte[] memory)
+		: base(memory)
+	{
+	}
+
+	internal State Initialize(byte[] mem)
+	{
+		return Initialize<State>(mem);
+	}
+
+	internal void IncrementFreq(int dFreq)
+	{
+		Memory[Address + 1] = (byte)(Memory[Address + 1] + dFreq);
+	}
+
+	internal int GetSuccessor()
+	{
+		return BinaryPrimitives.ReadInt32LittleEndian(MemoryExtensions.AsSpan(Memory, Address + 2));
+	}
+
+	internal void SetSuccessor(PpmContext successor)
+	{
+		SetSuccessor(successor.Address);
+	}
+
+	internal void SetSuccessor(int successor)
+	{
+		BinaryPrimitives.WriteInt32LittleEndian(MemoryExtensions.AsSpan(Memory, Address + 2), successor);
+	}
+
+	internal void SetValues(StateRef state)
+	{
+		Symbol = state.Symbol;
+		Freq = state.Freq;
+		SetSuccessor(state.GetSuccessor());
+	}
+
+	internal void SetValues(State ptr)
+	{
+		Array.Copy(ptr.Memory, ptr.Address, Memory, Address, 6);
+	}
+
+	internal State DecrementAddress()
+	{
+		Address -= 6;
+		return this;
+	}
+
+	internal State IncrementAddress()
+	{
+		Address += 6;
+		return this;
+	}
+
+	internal static void PpmdSwap(State ptr1, State ptr2)
+	{
+		byte[] memory = ptr1.Memory;
+		byte[] memory2 = ptr2.Memory;
+		int num = 0;
+		int num2 = ptr1.Address;
+		int num3 = ptr2.Address;
+		while (num < 6)
+		{
+			byte b = memory[num2];
+			memory[num2] = memory2[num3];
+			memory2[num3] = b;
+			num++;
+			num2++;
+			num3++;
+		}
+	}
+
+	public override string ToString()
+	{
+		StringBuilder stringBuilder = new StringBuilder();
+		stringBuilder.Append("State[");
+		stringBuilder.Append("\n  Address=");
+		stringBuilder.Append(Address);
+		stringBuilder.Append("\n  size=");
+		stringBuilder.Append(6);
+		stringBuilder.Append("\n  symbol=");
+		stringBuilder.Append(Symbol);
+		stringBuilder.Append("\n  freq=");
+		stringBuilder.Append(Freq);
+		stringBuilder.Append("\n  successor=");
+		stringBuilder.Append(GetSuccessor());
+		stringBuilder.Append("\n]");
+		return stringBuilder.ToString();
+	}
+}

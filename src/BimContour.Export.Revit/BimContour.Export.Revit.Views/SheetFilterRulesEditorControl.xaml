@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="BimContour.Export.Revit.Views.SheetFilterRulesEditorControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" xmlns:views="clr-namespace:BimContour.Export.Revit.Views">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/SettingsCommonStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <ControlTemplate x:Key="SheetFilterDeleteIcon" TargetType="{x:Type ContentControl}">
+        <Viewbox Width="14" Height="14">
+          <Canvas Width="16" Height="16">
+            <Path Fill="{TemplateBinding Control.Foreground}" Data="M5.5,1 L10.5,1 L11,2 L14,2 L14,3.5 L2,3.5 L2,2 L5,2 L5.5,1 M3.5,4.5 L12.5,4.5 L11.9,14 L4.1,14 L3.5,4.5 M6,6.5 L6,12 L7,12 L7,6.5 L6,6.5 M9,6.5 L9,12 L10,12 L10,6.5 L9,6.5" />
+          </Canvas>
+        </Viewbox>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <StackPanel>
+    <TextBlock Margin="0 8 0 8" FontWeight="SemiBold" Foreground="{StaticResource secondary400}" Text="{Binding RulesTitle}" />
+    <ItemsControl ItemsSource="{Binding Rules}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Grid Margin="0 0 0 6" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="250" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="160" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="220" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="24" />
+            </Grid.ColumnDefinitions>
+            <Grid Column="0" Width="250">
+              <ComboBox IsEditable="True" Width="250" Height="24" HorizontalAlignment="Left" VerticalContentAlignment="Center" ToolTip="{Binding Parameter}" ItemsSource="{Binding DataContext.ParameterNames, RelativeSource={RelativeSource AncestorType=UserControl}}" Text="{Binding Parameter, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Margin="8 0 0 0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource gray400}" Text="{l:Localization SettingsSheetFilterParameterPlaceholder}">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Value="" Binding="{Binding Parameter}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                      <DataTrigger Binding="{Binding Parameter}" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </TextBlock>
+            </Grid>
+            <Grid Column="2" Width="160">
+              <ComboBox Width="160" Height="24" HorizontalAlignment="Left" VerticalContentAlignment="Center" SelectedValuePath="Value" DisplayMemberPath="DisplayName" ItemsSource="{Binding DataContext.ConditionOptions, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedValue="{Binding Condition, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock Margin="8 0 0 0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{StaticResource gray400}" Text="{l:Localization SettingsSheetFilterConditionPlaceholder}">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding Condition}" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </TextBlock>
+            </Grid>
+            <TextBox Grid.Column="4" Width="220" Height="24" HorizontalAlignment="Left" Padding="6 2" VerticalContentAlignment="Center" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" ToolTip="{l:Localization SettingsSheetFilterValueOrTooltip}" />
+            <Button Grid.Column="6" Width="24" Height="24" BorderThickness="0" Background="#00FFFFFF" Cursor="Hand" ToolTip="{l:Localization SettingsSheetFilterRemoveRule}" Command="{Binding DataContext.RemoveRuleCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}">
+              <ContentControl Template="{StaticResource SheetFilterDeleteIcon}" Foreground="{StaticResource gray400}" />
+            </Button>
+          </Grid>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Button Width="28" Height="28" HorizontalAlignment="Left" Margin="0 4 0 0" BorderBrush="{StaticResource gray300}" BorderThickness="1" Background="#FFFFFFFF" Cursor="Hand" FontSize="16" FontWeight="Bold" Content="+" ToolTip="{l:Localization SettingsSheetFilterAddRule}" Command="{Binding AddRuleCommand}" />
+  </StackPanel>
+</UserControl>

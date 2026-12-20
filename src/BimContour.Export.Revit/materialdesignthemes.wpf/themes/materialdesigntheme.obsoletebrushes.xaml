@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:colors="clr-namespace:MaterialDesignColors" xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options" xmlns:system="clr-namespace:System;assembly=mscorlib">
+  <system:Boolean x:Key="MaterialDesign.Resources.RecreateOnThemeChange">True</system:Boolean>
+  <colors:StaticResourceExtension x:Key="PrimaryHueLightBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Primary.Light" />
+  <colors:StaticResourceExtension x:Key="PrimaryHueLightForegroundBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Primary.Light.Foreground" />
+  <colors:StaticResourceExtension x:Key="PrimaryHueMidBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Primary" />
+  <colors:StaticResourceExtension x:Key="PrimaryHueMidForegroundBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Primary.Foreground" />
+  <colors:StaticResourceExtension x:Key="PrimaryHueDarkBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Primary.Dark" />
+  <colors:StaticResourceExtension x:Key="PrimaryHueDarkForegroundBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Primary.Dark.Foreground" />
+  <colors:StaticResourceExtension x:Key="SecondaryHueLightBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Secondary.Light" />
+  <colors:StaticResourceExtension x:Key="SecondaryHueLightForegroundBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Secondary.Light.Foreground" />
+  <colors:StaticResourceExtension x:Key="SecondaryHueMidBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Secondary" />
+  <colors:StaticResourceExtension x:Key="SecondaryHueMidForegroundBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Secondary.Foreground" />
+  <colors:StaticResourceExtension x:Key="SecondaryHueDarkBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Secondary.Dark" />
+  <colors:StaticResourceExtension x:Key="SecondaryHueDarkForegroundBrush" po:Freeze="True" ResourceKey="MaterialDesign.Brush.Secondary.Dark.Foreground" />
+  <SolidColorBrush x:Key="MaterialDesignLightBackground" Color="#FFFAFAFA" />
+  <SolidColorBrush x:Key="MaterialDesignLightForeground" Color="#DD000000" />
+  <SolidColorBrush x:Key="MaterialDesignDarkBackground" Color="#FF303030" />
+  <SolidColorBrush x:Key="MaterialDesignDarkForeground" Color="#FFFAFAFA" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignPaper" ResourceKey="MaterialDesign.Brush.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignFlatButtonClick" ResourceKey="MaterialDesign.Brush.Button.FlatClick" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignFlatButtonRipple" ResourceKey="MaterialDesign.Brush.Button.Ripple" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignSnackbarRipple" ResourceKey="MaterialDesign.Brush.Button.Ripple" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignBackground" ResourceKey="MaterialDesign.Brush.Card.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignCardBackground" ResourceKey="MaterialDesign.Brush.Card.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignCheckBoxDisabled" ResourceKey="MaterialDesign.Brush.CheckBox.Disabled" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignChipBackground" ResourceKey="MaterialDesign.Brush.Chip.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignDataGridRowHoverBackground" ResourceKey="MaterialDesign.Brush.DataGrid.RowHoverBackground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignBody" ResourceKey="MaterialDesign.Brush.Foreground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignBodyLight" ResourceKey="MaterialDesign.Brush.ForegroundLight" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignCheckBoxOff" ResourceKey="MaterialDesign.Brush.ForegroundLight" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignTextBoxBorder" ResourceKey="MaterialDesign.Brush.ForegroundLight" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignColumnHeader" ResourceKey="MaterialDesign.Brush.Header.Foreground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignTextAreaBorder" ResourceKey="MaterialDesign.Brush.Header.Foreground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignSnackbarBackground" ResourceKey="MaterialDesign.Brush.SnackBar.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignSnackbarMouseOver" ResourceKey="MaterialDesign.Brush.SnackBar.MouseOver" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignTextFieldBoxDisabledBackground" ResourceKey="MaterialDesign.Brush.TextBox.DisabledBackground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignTextFieldBoxBackground" ResourceKey="MaterialDesign.Brush.TextBox.FilledBackground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignTextFieldBoxHoverBackground" ResourceKey="MaterialDesign.Brush.TextBox.HoverBackground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignDivider" ResourceKey="MaterialDesign.Brush.TextBox.HoverBackground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignTextAreaInactiveBorder" ResourceKey="MaterialDesign.Brush.TextBox.OutlineInactiveBorder" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignToolBarBackground" ResourceKey="MaterialDesign.Brush.ToolBar.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignToolBackground" ResourceKey="MaterialDesign.Brush.ToolBar.Item.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignToolForeground" ResourceKey="MaterialDesign.Brush.ToolBar.Item.Foreground" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignToolTipBackground" ResourceKey="MaterialDesign.Brush.ToolTip.Background" />
+  <colors:StaticResourceExtension x:Key="MaterialDesignValidationErrorBrush" ResourceKey="MaterialDesign.Brush.ValidationError" />
+</ResourceDictionary>

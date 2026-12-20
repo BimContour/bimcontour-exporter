@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:converters="clr-namespace:MahApps.Metro.Converters" xmlns:mah="clr-namespace:MahApps.Metro.Controls">
+  <ControlTemplate x:Key="MahApps.Templates.WindowButtonCommands" TargetType="{x:Type mah:WindowButtonCommands}">
+    <StackPanel Orientation="Horizontal">
+      <Button Name="PART_Min" AutomationProperties.AutomationId="Minimize" AutomationProperties.Name="Minimize" Command="{x:Static SystemCommands.MinimizeWindowCommand}" Focusable="False" IsEnabled="{Binding IsMinButtonEnabled, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" ToolTip="{Binding Minimize, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <UIElement.Visibility>
+          <MultiBinding Converter="{x:Static converters:ResizeModeMinMaxButtonVisibilityConverter.Instance}" ConverterParameter="MIN">
+            <Binding Mode="OneWay" Path="ShowMinButton" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="UseNoneWindowStyle" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="ResizeMode" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+          </MultiBinding>
+        </UIElement.Visibility>
+        <Path Data="F1 M0,6 L0,9 L9,9 L9,6 L0,6" SnapsToDevicePixels="True" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+      </Button>
+      <Button Name="PART_Max" AutomationProperties.AutomationId="MaximizeRestore" AutomationProperties.Name="Maximize" Command="{x:Static SystemCommands.MaximizeWindowCommand}" Focusable="False" IsEnabled="{Binding IsMaxRestoreButtonEnabled, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" ToolTip="{Binding Maximize, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <UIElement.Visibility>
+          <MultiBinding Converter="{x:Static converters:ResizeModeMinMaxButtonVisibilityConverter.Instance}" ConverterParameter="MAX">
+            <Binding Mode="OneWay" Path="ShowMaxRestoreButton" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="UseNoneWindowStyle" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="ResizeMode" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+          </MultiBinding>
+        </UIElement.Visibility>
+        <Path Name="PART_MaxPath" Width="10" Height="10" Data="F1 M0,0 L0,9 L9,9 L9,0 L0,0 L0,3 L8,3 L8,8 L1,8 L1,3" SnapsToDevicePixels="True" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+      </Button>
+      <Button Name="PART_Close" AutomationProperties.AutomationId="Close" AutomationProperties.Name="Close" Command="{x:Static SystemCommands.CloseWindowCommand}" Focusable="False" RenderOptions.EdgeMode="Aliased" IsEnabled="{Binding Path=IsCloseButtonEnabled, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" ToolTip="{Binding Close, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <UIElement.Visibility>
+          <MultiBinding Converter="{x:Static converters:ResizeModeMinMaxButtonVisibilityConverter.Instance}" ConverterParameter="CLOSE">
+            <Binding Mode="OneWay" Path="ShowCloseButton" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="UseNoneWindowStyle" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+          </MultiBinding>
+        </UIElement.Visibility>
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Line SnapsToDevicePixels="True" StrokeThickness="2.5" X1="1" X2="9" Y1="1" Y2="9" Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+          <Line SnapsToDevicePixels="True" StrokeThickness="2.5" X1="1" X2="9" Y1="9" Y2="1" Stroke="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+        </Grid>
+      </Button>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Value="True" Binding="{Binding Path=IsCloseButtonEnabled, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" />
+          <Condition Value="True" Binding="{Binding Path=IsAnyDialogOpen, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" />
+          <Condition Value="False" Binding="{Binding Path=IsCloseButtonEnabledWithDialog, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="PART_Close" Property="UIElement.IsEnabled" Value="False" />
+      </MultiDataTrigger>
+      <DataTrigger Value="Maximized" Binding="{Binding Path=WindowState, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}">
+        <Setter TargetName="PART_Max" Property="AutomationProperties.Name" Value="Restore" />
+        <Setter TargetName="PART_Max" Value="{x:Static SystemCommands.RestoreWindowCommand}" Property="ButtonBase.Command" />
+        <Setter TargetName="PART_Max" Property="FrameworkElement.ToolTip" Value="{Binding Restore, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_MaxPath" Property="Path.Data" Value="F1 M0,10 L0,3 L3,3 L3,0 L10,0 L10,2 L4,2 L4,3 L7,3 L7,6 L6,6 L6,5 L1,5 L1,10 M1,10 L7,10 L7,7 L10,7 L10,2 L9,2 L9,6 L6,6 L6,9 L1,9" />
+      </DataTrigger>
+      <Trigger Property="mah:WindowButtonCommands.Theme" Value="Light">
+        <Setter TargetName="PART_Close" Property="FrameworkElement.Style" Value="{Binding Path=LightCloseButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Max" Property="FrameworkElement.Style" Value="{Binding Path=LightMaxButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Min" Property="FrameworkElement.Style" Value="{Binding Path=LightMinButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+      <Trigger Property="mah:WindowButtonCommands.Theme" Value="Dark">
+        <Setter TargetName="PART_Close" Property="FrameworkElement.Style" Value="{Binding Path=DarkCloseButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Max" Property="FrameworkElement.Style" Value="{Binding Path=DarkMaxButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Min" Property="FrameworkElement.Style" Value="{Binding Path=DarkMinButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="MahApps.Templates.WindowButtonCommands.Win10" TargetType="{x:Type mah:WindowButtonCommands}">
+    <StackPanel Orientation="Horizontal">
+      <Button Name="PART_Min" Width="46" AutomationProperties.AutomationId="Minimize" AutomationProperties.Name="Minimize" Command="{x:Static SystemCommands.MinimizeWindowCommand}" Focusable="False" UseLayoutRounding="True" IsEnabled="{Binding IsMinButtonEnabled, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" ToolTip="{Binding Minimize, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <UIElement.Visibility>
+          <MultiBinding Converter="{x:Static converters:ResizeModeMinMaxButtonVisibilityConverter.Instance}" ConverterParameter="MIN">
+            <Binding Mode="OneWay" Path="ShowMinButton" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="UseNoneWindowStyle" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="ResizeMode" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+          </MultiBinding>
+        </UIElement.Visibility>
+        <Path Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,0 L10,0 L10,1 L10,1 L1,1 L0,1" RenderOptions.EdgeMode="Aliased" SnapsToDevicePixels="True" Stretch="Uniform" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+      </Button>
+      <Button Name="PART_Max" Width="46" AutomationProperties.AutomationId="MaximizeRestore" AutomationProperties.Name="Maximize" Command="{x:Static SystemCommands.MaximizeWindowCommand}" Focusable="False" UseLayoutRounding="True" IsEnabled="{Binding IsMaxRestoreButtonEnabled, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" ToolTip="{Binding Maximize, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <UIElement.Visibility>
+          <MultiBinding Converter="{x:Static converters:ResizeModeMinMaxButtonVisibilityConverter.Instance}" ConverterParameter="MAX">
+            <Binding Mode="OneWay" Path="ShowMaxRestoreButton" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="UseNoneWindowStyle" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="ResizeMode" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+          </MultiBinding>
+        </UIElement.Visibility>
+        <Path Name="PART_MaxPath" Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M1,1 L1,11 L11,11 L11,1 M0,0 L12,0 L12,12 L0,12" RenderOptions.EdgeMode="Aliased" SnapsToDevicePixels="True" Stretch="Uniform" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+      </Button>
+      <Button Name="PART_Close" Width="46" AutomationProperties.AutomationId="Close" AutomationProperties.Name="Close" Command="{x:Static SystemCommands.CloseWindowCommand}" Focusable="False" UseLayoutRounding="True" IsEnabled="{Binding Path=IsCloseButtonEnabled, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" ToolTip="{Binding Close, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <UIElement.Visibility>
+          <MultiBinding Converter="{x:Static converters:ResizeModeMinMaxButtonVisibilityConverter.Instance}" ConverterParameter="CLOSE">
+            <Binding Mode="OneWay" Path="ShowCloseButton" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+            <Binding Mode="OneWay" Path="UseNoneWindowStyle" RelativeSource="{RelativeSource AncestorType={x:Type mah:MetroWindow}}" />
+          </MultiBinding>
+        </UIElement.Visibility>
+        <Path Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center" Data="F1 M8.583,8 L13,12.424 L12.424,13 L8,8.583 L3.576,13 L3,12.424 L7.417,8 L3,3.576 L3.576,3 L8,7.417 L12.424,3 L13,3.576" RenderOptions.EdgeMode="Aliased" SnapsToDevicePixels="True" Stretch="Uniform" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" />
+      </Button>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Value="True" Binding="{Binding Path=IsCloseButtonEnabled, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" />
+          <Condition Value="True" Binding="{Binding Path=IsAnyDialogOpen, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" />
+          <Condition Value="False" Binding="{Binding Path=IsCloseButtonEnabledWithDialog, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="PART_Close" Property="UIElement.IsEnabled" Value="False" />
+      </MultiDataTrigger>
+      <DataTrigger Value="Maximized" Binding="{Binding Path=WindowState, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}">
+        <Setter TargetName="PART_Max" Property="AutomationProperties.Name" Value="Restore" />
+        <Setter TargetName="PART_Max" Value="{x:Static SystemCommands.RestoreWindowCommand}" Property="ButtonBase.Command" />
+        <Setter TargetName="PART_Max" Property="FrameworkElement.ToolTip" Value="{Binding Restore, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_MaxPath" Property="Path.Data" Value="M1,4.56 L1,14.56 L11,14.56 L11,4.56 M4,1 L4,3.56 L12,3.56 L12,11 L14,11 L14,1 M3,0 L15,0 L15,12 L12,12 L12,15.56 L0,15.56 L0,3.56 L3,3.56" />
+      </DataTrigger>
+      <Trigger Property="mah:WindowButtonCommands.Theme" Value="Light">
+        <Setter TargetName="PART_Close" Property="FrameworkElement.Style" Value="{Binding Path=LightCloseButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Max" Property="FrameworkElement.Style" Value="{Binding Path=LightMaxButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Min" Property="FrameworkElement.Style" Value="{Binding Path=LightMinButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+      <Trigger Property="mah:WindowButtonCommands.Theme" Value="Dark">
+        <Setter TargetName="PART_Close" Property="FrameworkElement.Style" Value="{Binding Path=DarkCloseButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Max" Property="FrameworkElement.Style" Value="{Binding Path=DarkMaxButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_Min" Property="FrameworkElement.Style" Value="{Binding Path=DarkMinButtonStyle, RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="MahApps.Styles.WindowButtonCommands.Base" TargetType="{x:Type mah:WindowButtonCommands}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+    <Setter Property="mah:WindowButtonCommands.DarkCloseButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Dark}" />
+    <Setter Property="mah:WindowButtonCommands.DarkMaxButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Dark}" />
+    <Setter Property="mah:WindowButtonCommands.DarkMinButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Dark}" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="mah:WindowButtonCommands.LightCloseButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Light}" />
+    <Setter Property="mah:WindowButtonCommands.LightMaxButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Light}" />
+    <Setter Property="mah:WindowButtonCommands.LightMinButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Light}" />
+    <Setter Property="Template" Value="{StaticResource MahApps.Templates.WindowButtonCommands}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="MahApps.Styles.WindowButtonCommands" BasedOn="{StaticResource MahApps.Styles.WindowButtonCommands.Base}" TargetType="{x:Type mah:WindowButtonCommands}">
+    <Style.Triggers>
+      <DataTrigger Value="True" Binding="{Binding ParentWindow.ShowTitleBar, RelativeSource={RelativeSource Self}}">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}" />
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.WindowButtonCommands.Win10" BasedOn="{StaticResource MahApps.Styles.WindowButtonCommands}" TargetType="{x:Type mah:WindowButtonCommands}">
+    <Setter Property="mah:WindowButtonCommands.DarkCloseButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Close.Dark.Win10}" />
+    <Setter Property="mah:WindowButtonCommands.LightCloseButtonStyle" Value="{DynamicResource MahApps.Styles.Button.MetroWindow.Close.Light.Win10}" />
+    <Setter Property="Template" Value="{StaticResource MahApps.Templates.WindowButtonCommands.Win10}" />
+  </Style>
+</ResourceDictionary>

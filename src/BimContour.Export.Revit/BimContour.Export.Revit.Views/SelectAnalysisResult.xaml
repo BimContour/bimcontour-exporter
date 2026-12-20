@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.SelectAnalysisResult" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" xmlns:converters="clr-namespace:BimContour.Export.Revit.Utils.Converters" WindowStartupLocation="CenterScreen" Width="900" SizeToContent="Height" ResizeMode="NoResize" xmlns:views="clr-namespace:BimContour.Export.Revit.Views" Title="{l:Localization ImportAnalysisTitle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <converters:CountToVisibilityConverter x:Key="CountToVisibilityConverter" />
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="0 5">
+    <StackPanel>
+      <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" TextAlignment="Center" FontSize="13" Text="{l:Localization ImportSelectProject}" />
+      <StackPanel Margin="20 10">
+        <ComboBox DisplayMemberPath="Name" ItemsSource="{Binding AvailableProjects}" SelectedItem="{Binding SelectedProject}" />
+      </StackPanel>
+      <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" TextAlignment="Center" FontSize="13" Text="{l:Localization ImportSelectModel}" />
+      <StackPanel Margin="20 10">
+        <ComboBox Name="ModelComboBox" DisplayMemberPath="Name" ItemsSource="{Binding AvailableModels}" SelectedItem="{Binding SelectedModel, UpdateSourceTrigger=PropertyChanged}" />
+      </StackPanel>
+      <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" TextAlignment="Center" FontSize="13" Text="{l:Localization ImportSelectVersionAnalysis}" />
+      <StackPanel Margin="20 10">
+        <ComboBox Name="AnalysisComboBox" DisplayMemberPath="VersionDisplay" ItemsSource="{Binding AvailableAnalysis}" SelectedItem="{Binding SelectedAnalysis, UpdateSourceTrigger=PropertyChanged}" />
+      </StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Visible" Margin="15 10" Height="150" Visibility="{Binding DataContext.ModelMappings.Count, Converter={StaticResource CountToVisibilityConverter}, RelativeSource={RelativeSource AncestorType=Window}}">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Width="500">Модель Revit</TextBlock>
+            <TextBlock Width="300">Модель BimContourCore</TextBlock>
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding DataContext.ModelMappings, RelativeSource={RelativeSource AncestorType=Window}}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                  <TextBlock Width="500" Margin="5" Text="{Binding RevitModel.DisplayName}" />
+                  <ComboBox DisplayMemberPath="Name" Width="300" Margin="5" ItemsSource="{Binding DataContext.BimContourCoreModels, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding BimContourCoreModel, Mode=TwoWay}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <Button Name="okButton" Margin="0 10 0 10" Width="100" MinWidth="50" MinHeight="30" Cursor="Hand" Background="#eee" Command="{Binding OkCommand}">
+          <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{l:Localization Ok}" />
+        </Button>
+        <Button Name="cancelButton" Margin="0 10 0 10" Width="100" MinWidth="50" MinHeight="30" Cursor="Hand" Background="#eee" IsCancel="True">
+          <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{l:Localization Cancel}" />
+        </Button>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.SheetFilterSettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" xmlns:views="clr-namespace:BimContour.Export.Revit.Views" WindowStartupLocation="CenterOwner" SizeToContent="WidthAndHeight" MinWidth="690" ResizeMode="NoResize" Title="{l:Localization SettingsSheetFilterWindowTitle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/SettingsCommonStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <CheckBox HorizontalAlignment="Left" Grid.Row="0" Margin="0 0 0 8" IsChecked="{Binding ExportSheets, UpdateSourceTrigger=PropertyChanged}" Content="{Binding ExportSheetsCheckboxLabel}" />
+    <Border Grid.Row="1" Opacity="{Binding RulesOpacity}">
+      <views:SheetFilterRulesEditorControl DataContext="{Binding RulesEditor}" />
+    </Border>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 16 0 0">
+      <Border Margin="0 0 8 0" Width="100" MinHeight="30" CornerRadius="2" Cursor="Hand" Background="#eee" MouseLeftButtonUp="Cancel_OnClick">
+        <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{l:Localization Cancel}" />
+      </Border>
+      <Border Width="100" MinHeight="30" CornerRadius="2" Cursor="Hand" Background="{StaticResource primary400}" MouseLeftButtonUp="Ok_OnClick">
+        <TextBlock Foreground="#FFFFFFFF" TextAlignment="Center" VerticalAlignment="Center" Text="{l:Localization Ok}" />
+      </Border>
+    </StackPanel>
+  </Grid>
+</Window>

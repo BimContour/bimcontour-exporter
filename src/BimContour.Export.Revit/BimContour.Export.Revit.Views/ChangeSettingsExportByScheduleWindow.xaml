@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.ChangeSettingsExportByScheduleWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:local="clr-namespace:BimContour.Export.Revit.Views" xmlns:models="clr-namespace:BimContour.Export.Revit.Models.ExportBySchedule" xmlns:Controls="clr-namespace:MahApps.Metro.Controls" xmlns:i="http://schemas.microsoft.com/xaml/behaviors" xmlns:ei="http://schemas.microsoft.com/xaml/behaviors" xmlns:behaviors="clr-namespace:BimContour.Export.Revit.Behaviors" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" Title="BimContourCore - Автовыгрузка моделей" WindowStartupLocation="CenterScreen" Height="450" FontSize="12" MinHeight="450" MinWidth="1000" Width="1420">
+  <FrameworkElement.Resources>
+    <ResourceDictionary Source="Resources/ExportByScheduleStyles.xaml" />
+  </FrameworkElement.Resources>
+  <Grid Margin="24 16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="16" />
+      <RowDefinition Height="33" />
+      <RowDefinition Height="20" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="16" />
+      <RowDefinition Height="auto" />
+      <RowDefinition Height="auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="Bold" Text="Расписание автовыгрузки моделей" />
+    <DockPanel Grid.Row="0" Grid.Column="1" LastChildFill="False" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <TextBlock Text="Автоэкспорт" Margin="0 0 10 0" VerticalAlignment="Center" />
+      <ToggleButton Style="{StaticResource ToggleSwitchStyle}" VerticalAlignment="Center" Margin="0" IsChecked="{Binding Settings.ExportByScheduleIsActive}" IsHitTestVisible="{Binding IsUserCanSendModel}" />
+    </DockPanel>
+    <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Height="33">
+      <Label Content="Персональный токен" VerticalContentAlignment="Center" VerticalAlignment="Center" Height="33" Margin="0 0 10 0" />
+      <Border BorderBrush="{StaticResource gray200}" Height="33" BorderThickness="1" VerticalAlignment="Center" Visibility="{Binding IsEditingToken, Converter={StaticResource BoolInvertToVisibilityConverter}}">
+        <TextBlock Width="200" Padding="15,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Settings.PersonalAccessToken, Converter={StaticResource TokenMaskConverter}}" />
+      </Border>
+      <Border BorderBrush="{StaticResource gray200}" Height="33" BorderThickness="1" VerticalAlignment="Center" Visibility="{Binding IsEditingToken, Converter={StaticResource BoolToVisibilityConverter}}">
+        <PasswordBox Name="PersonalTokenPasswordBox" Width="200" Padding="15,0" Height="33" VerticalContentAlignment="Center" VerticalAlignment="Center" behaviors:PasswordBoxAttachedBinding.Password="{Binding Settings.PersonalAccessToken, UpdateSourceTrigger=PropertyChanged}" />
+      </Border>
+      <Button Background="#00FFFFFF" BorderBrush="#00FFFFFF" Command="{Binding EditTokenCommand}" Visibility="{Binding IsEditingToken, Converter={StaticResource BoolInvertToVisibilityConverter}}">
+        <ContentControl Template="{StaticResource EditIcon}" Foreground="#FF000000" />
+      </Button>
+      <Button Background="#00FFFFFF" BorderBrush="#00FFFFFF" Command="{Binding ConfirmEditTokenCommand}" Visibility="{Binding IsEditingToken, Converter={StaticResource BoolToVisibilityConverter}}">
+        <ContentControl Template="{StaticResource ConfirmEditIcon}" Foreground="#FF000000" />
+      </Button>
+      <Button Background="#00FFFFFF" BorderBrush="#00FFFFFF" Command="{Binding CancelEditTokenCommand}" Visibility="{Binding IsEditingToken, Converter={StaticResource BoolToVisibilityConverter}}">
+        <ContentControl Template="{StaticResource CancelEditIcon}" Foreground="#FF000000" />
+      </Button>
+      <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="5,0,0,0" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000">
+        <FrameworkElement.ToolTip>
+          <ToolTip MaxWidth="300">
+            <TextBlock TextWrapping="Wrap" TextAlignment="Left">
+              <Run Text="Перейдите в личный кабинет BimContourCore в раздел &quot;Управление токенами&quot;, нажмите &quot;Создать токен&quot;, введите название токена и установите срок его действия." />
+              <LineBreak />
+              <LineBreak />
+              <Run Text="Срок действия токена задает период времени, в течение которого вам не нужно будет повторно авторизовываться в BimContourCore. Если вы хотите, чтобы автоэкспорт работал всегда без вашего участия, установите неограниченный срок действия. Если вам необходимо ограничить доступ плагина к автоэкспорту моделей, установите необходимый срок." />
+            </TextBlock>
+          </ToolTip>
+        </FrameworkElement.ToolTip>
+        <ContentControl Template="{StaticResource InfoIcon}" Foreground="#FF000000" />
+      </Border>
+    </StackPanel>
+    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" Height="33">
+      <CheckBox HorizontalAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center" IsChecked="{Binding Settings.AllowUpgradeFromOlderModel}" IsEnabled="{Binding IsUserCanSendModel}">
+        <TextBlock Text="Экспортировать модели ранних версий" />
+      </CheckBox>
+      <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="5,0,0,0" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000">
+        <FrameworkElement.ToolTip>
+          <ToolTip MaxWidth="300" StaysOpen="True">
+            <TextBlock TextWrapping="Wrap">
+              <Run Text="Если настройка активна, то при получении моделей более ранних версий, чем версии открытых на ПК Revit, такие модели будут открыты в более поздней по отношению к ним версии Revit и экспортированы в BimContourCore." />
+              <LineBreak />
+              <LineBreak />
+              <Run Text="Если настройка не активна, то модели более ранних версий, чем версии открытых на ПК Revit, будут проигнорированы." />
+            </TextBlock>
+          </ToolTip>
+        </FrameworkElement.ToolTip>
+        <ContentControl Template="{StaticResource InfoIcon}" Foreground="#FF000000" />
+      </Border>
+    </StackPanel>
+    <Grid Row="3" Height="20" Column="0" ColumnSpan="2">
+      <TextBlock Margin="5 0 0 0" Foreground="#FFFF0000" Text="{Binding ErrorTokenMessage}" />
+    </Grid>
+    <DataGrid Grid.Row="4" HeadersVisibility="Column" SelectionMode="Single" SelectionUnit="Cell" Grid.Column="0" Grid.ColumnSpan="2" Background="#00FFFFFF" AutoGenerateColumns="False" CanUserAddRows="False" CanUserReorderColumns="False" CanUserDeleteRows="False" CanUserResizeColumns="True" ScrollViewer.HorizontalScrollBarVisibility="Auto" IsHitTestVisible="{Binding IsUserCanSendModel}" ItemsSource="{Binding Settings.ExportEntities}">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn SortMemberPath="Path" Width="380" MinWidth="160" CanUserResize="True" IsReadOnly="True">
+          <DataGridColumn.Header>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock>Путь</TextBlock>
+              <ContentControl Template="{StaticResource SortIcon}" Foreground="#FF000000" />
+            </StackPanel>
+          </DataGridColumn.Header>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Margin="0,0,5,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Grid.Column="0" Text="{Binding Path}" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1">
+                  <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="2,0,0,0" ToolTip="Указанного пути не существует" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000" Visibility="{Binding IsPathExist, Converter={StaticResource BoolInvertToVisibilityConverter}}">
+                    <ContentControl Template="{StaticResource WarningIcon}" Foreground="#FF4500" />
+                  </Border>
+                  <Button Style="{StaticResource BlackButtonStyle}" IsHitTestVisible="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.EditPathCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                    <ContentControl Template="{StaticResource EditIcon}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                  <Button Style="{StaticResource BlackButtonStyle}" IsHitTestVisible="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.CopyPathCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                    <ContentControl Template="{StaticResource CopyPathIcon}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="80" CanUserResize="False" SortMemberPath="IsExportActive">
+          <DataGridColumn.Header>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock>Выкл/Вкл</TextBlock>
+              <ContentControl Template="{StaticResource SortIcon}" Foreground="#FF000000" />
+            </StackPanel>
+          </DataGridColumn.Header>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ToggleButton Style="{StaticResource ToggleSwitchStyle}" VerticalAlignment="Center" HorizontalAlignment="Center" IsChecked="{Binding IsExportActive, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="130" CanUserResize="False">
+          <DataGridColumn.Header>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock>Периодичность</TextBlock>
+            </StackPanel>
+          </DataGridColumn.Header>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ComboBox Style="{StaticResource ComboBoxStyle}" ItemsSource="{Binding DataContext.ExportFrequencies, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding Frequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock Text="{Binding ., Converter={StaticResource ExportFrequencyToStringConverter}}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ComboBox>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="100" CanUserResize="False">
+          <DataGridColumn.Header>
+            <TextBlock>Дни недели</TextBlock>
+          </DataGridColumn.Header>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Grid Visibility="{Binding Frequency, Converter={StaticResource WeeklyFrequencyToVisibilityConverter}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding SelectedDaysShortDescription}" ToolTip="{Binding SelectedDaysDescription}" />
+                <ToggleButton Name="DaysToggleButton" Grid.Column="1" Background="#00FFFFFF" BorderBrush="#00FFFFFF">
+                  <ContentControl Template="{StaticResource EditIcon}" Foreground="#FF000000" />
+                </ToggleButton>
+                <Popup Name="DaysPopup" StaysOpen="False" Placement="Bottom" Width="180" AllowsTransparency="True" PopupAnimation="Fade" IsOpen="{Binding IsChecked, ElementName=DaysToggleButton}">
+                  <Border Background="#FFFFFFFF" BorderBrush="#CCC" BorderThickness="1" CornerRadius="3" Padding="10">
+                    <StackPanel>
+                      <TextBlock Text="Выберите дни недели:" FontWeight="SemiBold" Margin="0,0,0,10" />
+                      <ItemsControl ItemsSource="{Binding DaysOfWeekItems}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate>
+                            <CheckBox HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3" Content="{Binding LongName}" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Button Content="Готово" HorizontalAlignment="Right" Margin="0,10,0,0" Padding="15,3" Background="{StaticResource primary400}" Foreground="#FFFFFFFF" Command="{Binding DataContext.CloseDaysPopupCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding ElementName=DaysPopup}" Click="CloseDaysPopupButton_Click" />
+                    </StackPanel>
+                  </Border>
+                </Popup>
+              </Grid>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="90" CanUserResize="False">
+          <DataGridColumn.Header>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock>День месяца</TextBlock>
+            </StackPanel>
+          </DataGridColumn.Header>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Grid Visibility="{Binding Frequency, Converter={StaticResource MonthlyFrequencyToVisibilityConverter}}">
+                <ComboBox VerticalAlignment="Center" Height="24" Margin="2,0" ItemsSource="{Binding DataContext.MonthDays, RelativeSource={RelativeSource AncestorType=Window}}" SelectedItem="{Binding ExportDayForMonthFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" />
+              </Grid>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="80" CanUserResize="False" SortMemberPath="Interval">
+          <DataGridColumn.Header>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock>Интервал</TextBlock>
+              <ContentControl Template="{StaticResource SortIcon}" Foreground="#FF000000" />
+            </StackPanel>
+          </DataGridColumn.Header>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock VerticalAlignment="Center" TextAlignment="Center" Text="{Binding Interval}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+          <DataGridTemplateColumn.CellEditingTemplate>
+            <DataTemplate>
+              <TextBox VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Text="{Binding Interval, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" IsEnabled="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" LostFocus="IntervalTextBox_LostFocus" TextChanged="IntervalTextBox_TextChanged" PreviewKeyDown="IntervalTextBox_PreviewKeyDown" PreviewTextInput="IntervalTextBox_PreviewTextInput" DataObject.Pasting="IntervalTextBox_Pasting" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellEditingTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Время по UTC" Width="100" CanUserResize="False">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding TimeOfSent, StringFormat='hh\\:mm'}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+          <DataGridTemplateColumn.CellEditingTemplate>
+            <DataTemplate>
+              <TextBox ToolTip="Формат: HH:mm" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" MaxLength="5" Text="{Binding TimeOfSent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource TimeSpanConverter}}" IsEnabled="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" LostFocus="TimeOfSentTextBox_LostFocus" PreviewKeyDown="IntervalTextBox_PreviewKeyDown" PreviewTextInput="TimeOfSentTextBox_PreviewTextInput" DataObject.Pasting="TimeOfSentTextBox_Pasting" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellEditingTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="150" CanUserResize="False" SortMemberPath="NextExportDateTime">
+          <DataGridColumn.Header>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock>Следующий экспорт</TextBlock>
+              <ContentControl Template="{StaticResource SortIcon}" Foreground="#FF000000" />
+            </StackPanel>
+          </DataGridColumn.Header>
+          <DataGridColumn.HeaderStyle>
+            <Style TargetType="{x:Type DataGridColumnHeader}">
+              <Setter Property="HorizontalContentAlignment" Value="Center" />
+            </Style>
+          </DataGridColumn.HeaderStyle>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <Grid HorizontalAlignment="Stretch" Visibility="{Binding IsExportActive, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="20" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="20" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Text="{Binding NextExportDateTime, StringFormat=dd.MM.yyyy}" ToolTip="{Binding NextExportDateTime, Converter={StaticResource Time24HourConverter}}" ToolTipService.IsEnabled="{Binding IsAdmin}" />
+                <Border Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Background="#00FFFFFF" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000" Visibility="{Binding ExportTimeSettingsChangedByUser, Converter={StaticResource BoolToVisibilityConverter}}">
+                  <FrameworkElement.ToolTip>
+                    <ToolTip MaxWidth="300" StaysOpen="True">
+                      <TextBlock TextWrapping="Wrap">
+                        <Run Text="После сохранения изменений для данной директории интервал и время экспорта начнут отсчитываться от момента сохранения новых настроек" />
+                      </TextBlock>
+                    </ToolTip>
+                  </FrameworkElement.ToolTip>
+                  <ContentControl Template="{StaticResource WarningIcon}" Foreground="#FF4500" />
+                </Border>
+              </Grid>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="70" CanUserResize="False">
+          <DataGridColumn.HeaderTemplate>
+            <DataTemplate>
+              <Grid Width="70" Height="Auto" Background="#00FFFFFF" ToolTip="Экспорт файлов из вложенных папок" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ContentControl Template="{StaticResource IncludeSubfolderIcon}" Foreground="#FF000000" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </DataGridColumn.HeaderTemplate>
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ToggleButton Style="{StaticResource ToggleSwitchStyle}" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0" IsChecked="{Binding IncludeSubfolders, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsHitTestVisible="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" Visibility="{Binding Converter={StaticResource TypeToVisibilityConverter}}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Width="84" CanUserResize="False">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button Width="24" Height="24" Padding="0" Margin="0,0,2,0" BorderBrush="#00FFFFFF" Background="#00FFFFFF" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Style="{StaticResource BlackButtonStyle}" ToolTipService.InitialShowDelay="300" ToolTip="{l:Localization SettingsSheetFilterIconTooltipSchedule}" IsHitTestVisible="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.EditSheetFilterRulesCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                  <ContentControl Template="{StaticResource SheetFilterSettingsIcon}" Width="15" Height="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <FrameworkElement.Style>
+                      <Style TargetType="{x:Type ContentControl}">
+                        <Setter Property="Foreground" Value="{StaticResource gray400}" />
+                        <Style.Triggers>
+                          <DataTrigger Value="True" Binding="{Binding ExportSheets}">
+                            <Setter Property="Foreground" Value="{StaticResource primary400}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </FrameworkElement.Style>
+                  </ContentControl>
+                </Button>
+                <Button Width="24" Height="24" Padding="0" Margin="0,0,2,0" BorderBrush="#00FFFFFF" Background="#00FFFFFF" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Style="{StaticResource BlackButtonStyle}" ToolTipService.InitialShowDelay="300" ToolTip="{l:Localization DestScheduleConfigureTooltip}" Visibility="{Binding DataContext.ShowDestinationSettingsButton, Converter={StaticResource BoolToVisibilityConverter}, RelativeSource={RelativeSource AncestorType=Window}}" IsHitTestVisible="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.ConfigureDestinationsCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                  <ContentControl Template="{StaticResource DestinationFolderIcon}" Width="13" Height="13" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                </Button>
+                <Button Width="24" Height="24" Padding="0" BorderBrush="#00FFFFFF" Background="#00FFFFFF" VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Style="{StaticResource BlackButtonStyle}" IsHitTestVisible="{Binding DataContext.IsUserCanSendModel, RelativeSource={RelativeSource AncestorType=Window}}" Command="{Binding DataContext.DeleteExportEntityCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                  <ContentControl Template="{StaticResource DeleteIcon}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                </Button>
+              </StackPanel>
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <StackPanel Grid.Row="6" Grid.Column="0" HorizontalAlignment="Left" Orientation="Horizontal">
+      <Button Style="{StaticResource ButtonStyle}" Command="{Binding AddFolderCommand}" IsHitTestVisible="{Binding IsUserCanSendModel}">
+        <ContentControl.Content>
+          <StackPanel Orientation="Horizontal">
+            <ContentControl Template="{StaticResource SelectFolderIcon}" Margin="6" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock TextDecorations="Underline" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}">Добавить путь к папке</TextBlock>
+          </StackPanel>
+        </ContentControl.Content>
+      </Button>
+      <Button Style="{StaticResource ButtonStyle}" Command="{Binding AddModelCommand}" IsHitTestVisible="{Binding IsUserCanSendModel}">
+        <ContentControl.Content>
+          <StackPanel Orientation="Horizontal">
+            <ContentControl Template="{StaticResource SelectModelIcon}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+            <TextBlock TextDecorations="Underline" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}">Добавить путь к модели</TextBlock>
+          </StackPanel>
+        </ContentControl.Content>
+      </Button>
+      <Button Margin="16,0,0,0" Command="{Binding ShowAutoExportHistoryCommand}" IsEnabled="{Binding IsAutoExportHistoryEnabled}">
+        <FrameworkElement.Style>
+          <Style BasedOn="{StaticResource ButtonStyle}" TargetType="{x:Type Button}">
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+            <Style.Triggers>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="FrameworkElement.ToolTip">
+                  <Setter.Value>
+                    <ToolTip>
+                      <TextBlock MaxWidth="320" TextWrapping="Wrap" Text="Журнал для этой версии Revit и выбранной компании." />
+                    </ToolTip>
+                  </Setter.Value>
+                </Setter>
+              </Trigger>
+            </Style.Triggers>
+          </Style>
+        </FrameworkElement.Style>
+        <TextBlock TextDecorations="Underline" VerticalAlignment="Center">Журнал автоэкспорта</TextBlock>
+      </Button>
+    </StackPanel>
+    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Height="24" Padding="8 3" Margin="0 0 4  0" Background="#00FFFFFF" BorderBrush="#FF808080" BorderThickness="1" Command="{Binding CancelCommand}">Отменить</Button>
+      <Button Height="24" Background="{StaticResource primary400}" Foreground="#FFFFFFFF" Padding="8 3" Command="{Binding SaveCommand}">Сохранить</Button>
+    </StackPanel>
+  </Grid>
+</Window>

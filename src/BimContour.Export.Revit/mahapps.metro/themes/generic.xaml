@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs" xmlns:mah="clr-namespace:MahApps.Metro.Controls" xmlns:theming="clr-namespace:MahApps.Metro.Theming">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Styles/Fonts.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/Underline.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/Badged.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/DateTimePicker.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/DropDownButton.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/FlipView.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/Flyout.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/FlyoutsControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/FontIcon.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroAnimatedSingleRowTabControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroAnimatedTabControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroContentControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroHeader.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroProgressBar.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroTabControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroTabItem.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/MetroWindow.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/NumericUpDown.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/Pivot.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ProgressRing.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/RangeSlider.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/SplitButton.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/SplitView.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/HamburgerMenu.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/Tile.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ToggleSwitch.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/TransitioningContentControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/WindowButtonCommands.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/WindowCommands.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/HotKeyBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ContentControlEx.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/Dialogs/BaseMetroDialog.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ColorPicker/ColorEyeDropper.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ColorPicker/ColorCanvas.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ColorPicker/ColorPalette.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Themes/ColorPicker/ColorPicker.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <theming:MahAppsLibraryThemeProvider x:Key="{x:Static theming:MahAppsLibraryThemeProvider.DefaultInstance}" />
+  <Style x:Key="{x:Type mah:Flyout}" BasedOn="{StaticResource MahApps.Styles.Flyout}" TargetType="{x:Type mah:Flyout}" />
+  <Style x:Key="{x:Type mah:ToggleSwitch}" BasedOn="{StaticResource MahApps.Styles.ToggleSwitch}" TargetType="{x:Type mah:ToggleSwitch}" />
+  <Style x:Key="{x:Type mah:ContentControlEx}" BasedOn="{StaticResource MahApps.Styles.ContentControlEx}" TargetType="{x:Type mah:ContentControlEx}" />
+  <Style x:Key="{x:Type mah:MetroThumbContentControl}" BasedOn="{StaticResource MahApps.Styles.MetroThumbContentControl}" TargetType="{x:Type mah:MetroThumbContentControl}" />
+  <Style x:Key="{x:Type mah:WindowCommandsItem}" BasedOn="{StaticResource MahApps.Styles.WindowCommandsItem}" TargetType="{x:Type mah:WindowCommandsItem}" />
+  <Style x:Key="{x:Type mah:WindowCommands}" BasedOn="{StaticResource MahApps.Styles.WindowCommands}" TargetType="{x:Type mah:WindowCommands}" />
+  <Style x:Key="{x:Type mah:WindowButtonCommands}" BasedOn="{StaticResource MahApps.Styles.WindowButtonCommands.Win10}" TargetType="{x:Type mah:WindowButtonCommands}" />
+  <Style x:Key="{x:Type mah:HamburgerMenuListBox}" BasedOn="{StaticResource MahApps.Styles.HamburgerMenuListBox}" TargetType="{x:Type mah:HamburgerMenuListBox}" />
+  <Style x:Key="{x:Type mah:HamburgerMenu}" BasedOn="{StaticResource MahApps.Styles.HamburgerMenu}" TargetType="{x:Type mah:HamburgerMenu}" />
+  <Style x:Key="{x:Type mah:MetroHeader}" BasedOn="{StaticResource MahApps.Styles.MetroHeader}" TargetType="{x:Type mah:MetroHeader}" />
+  <Style x:Key="{x:Type dialogs:BaseMetroDialog}" BasedOn="{StaticResource MahApps.Styles.BaseMetroDialog}" TargetType="{x:Type dialogs:BaseMetroDialog}" />
+  <Style x:Key="{x:Type mah:RangeSlider}" BasedOn="{StaticResource MahApps.Styles.RangeSlider.Win10}" TargetType="{x:Type mah:RangeSlider}" />
+  <Style x:Key="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource MahApps.Styles.MetroProgressBar}" TargetType="{x:Type mah:MetroProgressBar}" />
+  <Style x:Key="{x:Type mah:FlipViewItem}" BasedOn="{StaticResource MahApps.Styles.FlipViewItem}" TargetType="{x:Type mah:FlipViewItem}" />
+  <Style x:Key="{x:Type mah:FlipView}" BasedOn="{StaticResource MahApps.Styles.FlipView}" TargetType="{x:Type mah:FlipView}" />
+  <Style x:Key="{x:Type mah:ColorCanvas}" BasedOn="{StaticResource MahApps.Styles.ColorCanvas}" TargetType="{x:Type mah:ColorCanvas}" />
+  <Style x:Key="{x:Type mah:ColorEyeDropper}" BasedOn="{StaticResource MahApps.Styles.ColorEyeDropper}" TargetType="{x:Type mah:ColorEyeDropper}" />
+  <Style x:Key="{x:Type mah:ColorPalette}" BasedOn="{StaticResource MahApps.Styles.ColorPalette}" TargetType="{x:Type mah:ColorPalette}" />
+  <Style x:Key="{x:Type mah:ColorPicker}" BasedOn="{StaticResource MahApps.Styles.ColorPicker}" TargetType="{x:Type mah:ColorPicker}" />
+</ResourceDictionary>

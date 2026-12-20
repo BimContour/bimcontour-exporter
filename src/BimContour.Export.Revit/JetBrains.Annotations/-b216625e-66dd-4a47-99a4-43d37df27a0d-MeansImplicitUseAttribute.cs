@@ -1,0 +1,36 @@
+using System;
+using System.Diagnostics;
+
+namespace JetBrains.Annotations;
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Parameter | AttributeTargets.GenericParameter)]
+[Conditional("JETBRAINS_ANNOTATIONS")]
+internal sealed class _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EMeansImplicitUseAttribute : Attribute
+{
+	[_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitly]
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags UseKindFlags { get; }
+
+	[_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitly]
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags TargetFlags { get; }
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EMeansImplicitUseAttribute()
+		: this(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags.Default, _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags.Default)
+	{
+	}
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EMeansImplicitUseAttribute(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags useKindFlags)
+		: this(useKindFlags, _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags.Default)
+	{
+	}
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EMeansImplicitUseAttribute(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags targetFlags)
+		: this(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags.Default, targetFlags)
+	{
+	}
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EMeansImplicitUseAttribute(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags useKindFlags, _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags targetFlags)
+	{
+		UseKindFlags = useKindFlags;
+		TargetFlags = targetFlags;
+	}
+}

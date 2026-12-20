@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>BimContour Exporter</Name>
+    <Assembly>BimContour.Export.Revit\BimContour.Export.Revit.dll</Assembly>
+    <AddInId>D1E198EF-DCF2-4635-B6D3-711AC172A895</AddInId>
+    <FullClassName>BimContour.Export.Revit.App</FullClassName>
+    <VendorId>BimContour</VendorId>
+    <VendorDescription>BimContour open-source Revit plugins</VendorDescription>
+  </AddIn>
+</RevitAddIns>

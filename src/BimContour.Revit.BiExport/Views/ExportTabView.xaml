@@ -9,7 +9,7 @@
     d:DataContext="{d:DesignInstance viewModels:ExportTabViewModel}"
     d:DesignHeight="620"
     d:DesignWidth="900">
-    <Grid Margin="16">
+    <Grid Margin="20,16,20,18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -18,52 +18,52 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="#F7F9FC" BorderBrush="#D9E2F3" BorderThickness="1" CornerRadius="4" Padding="12,10">
+        <Border Grid.Row="0" Background="{DynamicResource ControlFillColorDefaultBrush}" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="16,12">
             <StackPanel>
-                <TextBlock Text="{Binding DocumentTitle}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="{Binding DocumentPath}" Foreground="#666666" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                <TextBlock Text="{Binding DocumentTitle}" Foreground="{DynamicResource TextFillColorPrimaryBrush}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding DocumentPath}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"
                            ToolTip="{Binding DocumentPath}" />
-                <TextBlock Text="{Binding ActiveViewName}" Foreground="#12239E" FontWeight="SemiBold" Margin="0,6,0,0" TextWrapping="Wrap"
+                <TextBlock Text="{Binding ActiveViewName}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" FontWeight="SemiBold" Margin="0,8,0,0" TextWrapping="Wrap"
                            ToolTip="Состав выгрузки ограничен элементами, видимыми на активном виде Revit. Скрытые элементы, отключённые категории, фильтры вида и временное скрытие/изоляция не выгружаются." />
             </StackPanel>
         </Border>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,14,0,0">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,0">
             <Button
                 Content="Выгрузить в BimContour Storage"
                 Command="{Binding ExportCommand}"
-                Padding="16,6"
+                Padding="18,8"
                 FontWeight="SemiBold"
-                Background="#118DFF"
-                Foreground="White"
+                Background="{DynamicResource AccentFillColorDefaultBrush}"
+                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
                 BorderThickness="0" />
             <Button
                 Content="Отменить"
                 Command="{Binding CancelCommand}"
-                Padding="14,6"
-                Margin="8,0,0,0" />
+                Padding="16,8"
+                Margin="10,0,0,0" />
             <TextBlock
                 Text="{Binding Stage}"
-                Margin="14,0,0,0"
+                Margin="16,0,0,0"
                 VerticalAlignment="Center"
-                Foreground="#444444"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                 TextTrimming="CharacterEllipsis" />
         </StackPanel>
 
         <ProgressBar
             Grid.Row="2"
             Margin="0,12,0,0"
-            Height="8"
+            Height="6"
             Minimum="0"
             Maximum="100"
             Value="{Binding ProgressPercent}" />
 
         <StackPanel Grid.Row="3" Margin="0,10,0,8">
-            <TextBlock Text="{Binding LastResultSummary}" FontWeight="SemiBold" Foreground="#12239E" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding LastResultSummary}" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" TextWrapping="Wrap" />
             <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,4,0,0">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
-                        <Setter Property="Foreground" Value="#0B6FCB" />
+                        <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding IsStatusError}" Value="True">
                                 <Setter Property="Foreground" Value="#A4262C" />
@@ -83,9 +83,10 @@
             HorizontalScrollBarVisibility="Disabled"
             FontFamily="Consolas"
             FontSize="12"
-            Padding="8"
-            Background="#FAFAFA"
-            BorderBrush="#DDDDDD"
+            Padding="10"
+            Background="{DynamicResource ControlFillColorDefaultBrush}"
+            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
             AcceptsReturn="True" />
     </Grid>
 </UserControl>

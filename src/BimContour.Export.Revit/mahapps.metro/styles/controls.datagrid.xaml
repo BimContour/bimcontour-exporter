@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mah="clr-namespace:MahApps.Metro.Controls">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Styles/Controls.CheckBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Styles/Controls.ComboBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Styles/Controls.TextBlock.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Styles/Controls.TextBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MahApps.Metro/Styles/Controls.Expander.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+  <Style x:Key="MahApps.Styles.CheckBox.DataGrid" BasedOn="{StaticResource MahApps.Styles.CheckBox}" TargetType="{x:Type CheckBox}">
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Style.Triggers>
+      <DataTrigger Value="True" Binding="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=DataGridCell}}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+      </DataTrigger>
+      <DataTrigger Value="False" Binding="{Binding Path=IsEditing, RelativeSource={RelativeSource AncestorType=DataGridCell}}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.CheckBox.DataGrid.Win10" BasedOn="{StaticResource MahApps.Styles.CheckBox.Win10}" TargetType="{x:Type CheckBox}">
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Margin" Value="12 0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Style.Triggers>
+      <DataTrigger Value="True" Binding="{Binding Path=IsReadOnly, RelativeSource={RelativeSource AncestorType=DataGridCell}}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+      </DataTrigger>
+      <DataTrigger Value="False" Binding="{Binding Path=IsEditing, RelativeSource={RelativeSource AncestorType=DataGridCell}}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.ComboBox.DataGrid" BasedOn="{StaticResource MahApps.Styles.ComboBox}" TargetType="{x:Type ComboBox}">
+    <Setter Property="Foreground" Value="{Binding Path=Foreground, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridCell}}}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Selector.IsSynchronizedWithCurrentItem" Value="False" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="MinHeight" Value="22" />
+    <Setter Property="Padding" Value="4 0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBox}">
+          <ContentPresenter Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ComboBox.SelectionBoxItem}" ContentStringFormat="{TemplateBinding ComboBox.SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding ComboBox.SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemsControl.ItemTemplateSelector}" IsHitTestVisible="false" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+  <Style x:Key="MahApps.Styles.ComboBox.DataGrid.Editing" BasedOn="{StaticResource MahApps.Styles.ComboBox.Virtualized}" TargetType="{x:Type ComboBox}">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Selector.IsSynchronizedWithCurrentItem" Value="False" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="MinHeight" Value="22" />
+    <Setter Property="Padding" Value="3 4" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="mah:ControlsHelper.CornerRadius" Value="0" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ComboBox.IsEditable" Value="False" />
+          <Condition Property="UIElement.IsMouseOver" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray6}" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.TextBlock.DataGrid" BasedOn="{StaticResource MahApps.Styles.TextBlock}" TargetType="{x:Type TextBlock}">
+    <Setter Property="Margin" Value="4 0" />
+  </Style>
+  <Style x:Key="MahApps.Styles.TextBox.DataGrid.Editing" BasedOn="{StaticResource MahApps.Styles.TextBox}" TargetType="{x:Type TextBox}">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="2 4" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="mah:ControlsHelper.CornerRadius" Value="0" />
+    <Setter Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
+  </Style>
+  <Style x:Key="MahApps.Styles.Hyperlink.DataGrid" BasedOn="{StaticResource MahApps.Styles.TextBlock}" TargetType="{x:Type TextBlock}">
+    <Style.Resources>
+      <ResourceDictionary>
+        <Style x:Key="{x:Type Hyperlink}" TargetType="{x:Type Hyperlink}">
+          <Setter Property="FrameworkContentElement.OverridesDefaultStyle" Value="True" />
+          <Setter Property="Inline.TextDecorations" Value="Underline" />
+          <Style.Triggers>
+            <Trigger Property="ContentElement.IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Highlight}" />
+            </Trigger>
+            <Trigger Property="ContentElement.IsEnabled" Value="False">
+              <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+            </Trigger>
+            <Trigger Property="ContentElement.IsEnabled" Value="True">
+              <Setter Property="FrameworkContentElement.Cursor" Value="Hand" />
+              <Setter Property="FrameworkContentElement.ForceCursor" Value="True" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="Margin" Value="4 0" />
+  </Style>
+  <Style x:Key="MahApps.Styles.NumericUpDown.DataGrid" BasedOn="{StaticResource {x:Type mah:NumericUpDown}}" TargetType="{x:Type mah:NumericUpDown}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="mah:NumericUpDown.HideUpDownButtons" Value="True" />
+    <Setter Property="mah:NumericUpDown.InterceptArrowKeys" Value="True" />
+    <Setter Property="mah:NumericUpDown.InterceptMouseWheel" Value="True" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="mah:NumericUpDown.Speedup" Value="True" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="mah:ControlsHelper.CornerRadius" Value="0" />
+  </Style>
+  <Style x:Key="MahApps.Styles.NumericUpDown.DataGrid.Editing" BasedOn="{StaticResource MahApps.Styles.NumericUpDown.DataGrid}" TargetType="{x:Type mah:NumericUpDown}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}" />
+    <Setter Property="mah:NumericUpDown.HideUpDownButtons" Value="False" />
+  </Style>
+  <Style x:Key="{ComponentResourceKey ResourceId=MetroDataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}" TargetType="{x:Type Button}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Grid>
+            <Rectangle Name="Border" Fill="{DynamicResource MahApps.Brushes.Gray7}" />
+            <Polygon Name="Arrow" Margin="8 8 3 3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="{DynamicResource MahApps.Brushes.Gray1}" Opacity="0.15" Points="0,10 10,10 10,0" Stretch="Uniform" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Border" Value="{DynamicResource MahApps.Brushes.Accent2}" Property="Shape.Fill" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Arrow" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MahApps.Styles.Thumb.ColumnHeaderGripper" TargetType="{x:Type Thumb}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+    <Setter Property="FrameworkElement.Cursor" Value="SizeWE" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Thumb}">
+          <Border Margin="{TemplateBinding Control.Padding}" Background="#00FFFFFF" BorderBrush="{TemplateBinding Control.Background}" BorderThickness="0 0 1 0" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Width" Value="8" />
+  </Style>
+  <Style x:Key="MahApps.Styles.Thumb.RowHeaderGripper" TargetType="{x:Type Thumb}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+    <Setter Property="FrameworkElement.Cursor" Value="SizeNS" />
+    <Setter Property="Height" Value="6" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Thumb}">
+          <Border Margin="{TemplateBinding Control.Padding}" Background="#00FFFFFF" BorderBrush="{TemplateBinding Control.Background}" BorderThickness="0 0 0 1" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridColumnHeader" TargetType="{x:Type DataGridColumnHeader}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+    <Setter Property="BorderThickness" Value="0 0 0 3" />
+    <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="MinHeight" Value="25" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="{Binding Path=(mah:DataGridHelper.ColumnHeaderPadding), FallbackValue=0, TargetNullValue=0, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Name="BackgroundBorder" Grid.ColumnSpan="2" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" />
+            <mah:ContentControlEx x:Name="HeaderContent" Grid.Column="0" Margin="{TemplateBinding Control.BorderThickness}" Padding="{TemplateBinding Control.Padding}" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentCharacterCasing="{Binding Path=(mah:ControlsHelper.ContentCharacterCasing), RelativeSource={RelativeSource TemplatedParent}}" />
+            <Path Name="SortArrow" Grid.Column="1" Width="8" Height="10" Margin="0 0 8 2" VerticalAlignment="Center" Fill="{DynamicResource MahApps.Brushes.Gray2}" RenderTransformOrigin="0.5,0.5" Stretch="Fill" Visibility="Collapsed" />
+            <Thumb Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Background="#00FFFFFF" Style="{StaticResource MahApps.Styles.Thumb.ColumnHeaderGripper}" />
+            <Thumb Name="PART_RightHeaderGripper" Grid.Column="1" HorizontalAlignment="Right" Style="{StaticResource MahApps.Styles.Thumb.ColumnHeaderGripper}" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="DataGridColumnHeader.SortDirection" Value="Ascending">
+              <Setter TargetName="SortArrow" Property="Path.Data" Value="F1 M34,57 L42,57 L42,32.25 L52,42.25 L52,31.75 L38,17.75 L24,31.75 L24,42.25 L34,32.25 L34,57" />
+              <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="DataGridColumnHeader.SortDirection" Value="Descending">
+              <Setter TargetName="SortArrow" Property="Path.Data" Value="F1 M42,19.0002 L34,19.0002 L34,43.7502 L24,33.7502 L24,44.2502 L38,58.2502 L52,44.2502 L52,33.7502 L42,43.7502 L42,19.0002" />
+              <Setter TargetName="SortArrow" Property="Margin" Value="0 0 8 0" />
+              <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="DataGridColumnHeader.DisplayIndex" Value="0">
+              <Setter TargetName="PART_LeftHeaderGripper" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="mah:ControlsHelper.ContentCharacterCasing" Value="Upper" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="UIElement.IsMouseOver" Value="True" />
+          <Condition Property="DataGridColumnHeader.SortDirection" Value="{x:Null}" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray8}" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridRowHeader" TargetType="{x:Type DataGridRowHeader}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+    <Setter Property="BorderThickness" Value="0 0 1 0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridRowHeader}">
+          <Grid>
+            <Border Margin="{TemplateBinding FrameworkElement.Margin}" Padding="{TemplateBinding Control.Padding}" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                <Control Grid.Column="1" Focusable="False" SnapsToDevicePixels="False" Template="{Binding ValidationErrorTemplate, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" Visibility="{Binding (Validation.HasError), Converter={StaticResource BooleanToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" />
+              </Grid>
+            </Border>
+            <Thumb Name="PART_TopHeaderGripper" VerticalAlignment="Top" Background="#00FFFFFF" Style="{StaticResource MahApps.Styles.Thumb.RowHeaderGripper}" />
+            <Thumb Name="PART_BottomHeaderGripper" VerticalAlignment="Bottom" Style="{StaticResource MahApps.Styles.Thumb.RowHeaderGripper}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style.Triggers>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent3}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridCell" TargetType="{x:Type DataGridCell}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="{Binding Path=(mah:DataGridHelper.CellPadding), FallbackValue=0, TargetNullValue=0, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridCell}">
+          <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+            <ContentPresenter Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="mah:DataGridHelper.SelectionUnit" Value="{Binding Path=(mah:DataGridHelper.SelectionUnit), FallbackValue={x:Static DataGridSelectionUnit.FullRow}, TargetNullValue={x:Static DataGridSelectionUnit.FullRow}, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" />
+    <Style.Triggers>
+      <Trigger Property="DataGridCell.IsSelected" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="Cell" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="CellOrRowHeader" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="Cell" />
+          <Condition Property="UIElement.IsKeyboardFocusWithin" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Focus}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="CellOrRowHeader" />
+          <Condition Property="UIElement.IsKeyboardFocusWithin" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Focus}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text.Inactive}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="Cell" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.Inactive}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Inactive}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="CellOrRowHeader" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.Inactive}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Inactive}" />
+      </MultiTrigger>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text.MouseOver}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="Cell" />
+          <Condition Property="UIElement.IsMouseOver" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.MouseOver}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.MouseOver}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="CellOrRowHeader" />
+          <Condition Property="UIElement.IsMouseOver" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.MouseOver}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.MouseOver}" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsEnabled" Value="False" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text.Disabled}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="Cell" />
+          <Condition Property="IsEnabled" Value="False" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.Disabled}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Disabled}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="CellOrRowHeader" />
+          <Condition Property="IsEnabled" Value="False" />
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.Disabled}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Disabled}" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+  <ControlTemplate x:Key="MahApps.Templates.DataGridRow.ValidationError">
+    <Grid Margin="2 0 2 0" VerticalAlignment="Center" DataContext="{Binding Path=(Validation.Errors).CurrentItem, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridRow}}}" ToolTip="{Binding Path=DataContext.ErrorContent, RelativeSource={RelativeSource Self}}">
+      <Path Width="20" Height="20" Data="M31.630585,39.233818 L56.261485,14.603017999999999 C56.879785,13.984618 57.882285,13.984618 58.500685,14.603017999999999 L83.131485,39.233818 C83.74988499999999,39.852218 83.74988499999999,40.854718 83.131485,41.473017999999996 L58.500685,66.103918 C57.882385,66.722218 56.879785,66.722218 56.261485,66.103918 L31.630585,41.473017999999996 C31.012285,40.854718 31.012285,39.85221799999999 31.630585,39.233818" Fill="{DynamicResource MahApps.Brushes.Control.Validation}" Stretch="Uniform" />
+      <Path Width="10" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M53.781741,31.196677 C51.544017,31.196677 49.719241,33.021453 49.719241,35.259177 C49.719241,37.496901 51.544017,39.321677 53.781741,39.321677 C56.019465,39.321677 57.844241,37.496901 57.844241,35.259177 C57.844241,33.021453 56.019465,31.196677 53.781741,31.196677 M49.687991,9.821677000000001 L49.719241,10.352927000000001 L50.937991,29.821677 L56.625491,29.821677 L57.875491,9.821677000000001 L49.687991,9.821677000000001" Fill="{DynamicResource MahApps.Brushes.Text.Validation}" Stretch="Uniform" />
+    </Grid>
+  </ControlTemplate>
+  <Style x:Key="MahApps.Styles.DataGridRow" TargetType="{x:Type DataGridRow}">
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridRow}">
+          <Border Name="DGR_Border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+            <SelectiveScrollingGrid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <DataGridCellsPresenter Grid.Column="1" ItemsPanel="{TemplateBinding DataGridRow.ItemsPanel}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" Visibility="{TemplateBinding DataGridRow.DetailsVisibility}" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding Path=AreRowDetailsFrozen, FallbackValue={x:Static SelectiveScrollingOrientation.Both}, TargetNullValue={x:Static SelectiveScrollingOrientation.Both}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+              <DataGridRowHeader Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding Path=HeadersVisibility, FallbackValue={x:Static Visibility.Visible}, TargetNullValue={x:Static Visibility.Visible}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+            </SelectiveScrollingGrid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+    <Setter Property="DataGridRow.ValidationErrorTemplate" Value="{StaticResource MahApps.Templates.DataGridRow.ValidationError}" />
+    <Setter Property="mah:DataGridHelper.CellPadding" Value="{Binding Path=(mah:DataGridHelper.CellPadding), FallbackValue=0, TargetNullValue=0, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+    <Setter Property="mah:DataGridHelper.SelectionUnit" Value="{Binding Path=SelectionUnit, FallbackValue={x:Static DataGridSelectionUnit.FullRow}, TargetNullValue={x:Static DataGridSelectionUnit.FullRow}, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+    <Style.Triggers>
+      <Trigger Property="DataGridRow.IsNewItem" Value="True">
+        <Setter Property="Margin" Value="{Binding Path=NewItemMargin, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="FullRow" />
+          <Condition Property="DataGridRow.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="FullRow" />
+          <Condition Property="DataGridRow.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.Inactive}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Inactive}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text.Inactive}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="FullRow" />
+          <Condition Property="UIElement.IsMouseOver" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.MouseOver}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.MouseOver}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text.MouseOver}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="FullRow" />
+          <Condition Property="IsEnabled" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="mah:DataGridHelper.SelectionUnit" Value="FullRow" />
+          <Condition Property="IsEnabled" Value="False" />
+          <Condition Property="DataGridRow.IsSelected" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Background.Disabled}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.BorderBrush.Disabled}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.DataGrid.Selection.Text.Disabled}" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGrid" TargetType="{x:Type DataGrid}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="DataGrid.CellStyle" Value="{StaticResource MahApps.Styles.DataGridCell}" />
+    <Setter Property="DataGrid.ColumnHeaderStyle" Value="{StaticResource MahApps.Styles.DataGridColumnHeader}" />
+    <Setter Property="DataGrid.DropLocationIndicatorStyle">
+      <Setter.Value>
+        <Style TargetType="{x:Type Separator}">
+          <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Gray7}" />
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type Separator}">
+                <Rectangle Width="{TemplateBinding FrameworkElement.Width}" Height="{TemplateBinding FrameworkElement.Height}" Fill="{TemplateBinding Control.Background}" />
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+          <Setter Property="Width" Value="2" />
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="DataGrid.GridLinesVisibility" Value="None" />
+    <Setter Property="DataGrid.HeadersVisibility" Value="Column" />
+    <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="{DynamicResource MahApps.Brushes.Gray7}" />
+    <Setter Property="DataGrid.MinRowHeight" Value="25" />
+    <Setter Property="DataGrid.RowHeaderStyle" Value="{StaticResource MahApps.Styles.DataGridRowHeader}" />
+    <Setter Property="DataGrid.RowStyle" Value="{StaticResource MahApps.Styles.DataGridRow}" />
+    <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGrid}">
+          <Border Padding="{TemplateBinding Control.Padding}" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}" SnapsToDevicePixels="True">
+            <ScrollViewer Name="DG_ScrollViewer" Focusable="False">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Button Command="{x:Static DataGrid.SelectAllCommand}" Focusable="False" Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" Style="{DynamicResource {ComponentResourceKey ResourceId=MetroDataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}}" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.All}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                    <DataGridColumnHeadersPresenter Name="PART_ColumnHeadersPresenter" Grid.Row="0" Grid.Column="1" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                    <ScrollContentPresenter Name="PART_ScrollContentPresenter" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" />
+                    <ScrollBar Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="2" Maximum="{TemplateBinding ScrollViewer.ScrollableHeight}" Orientation="Vertical" ViewportSize="{TemplateBinding ScrollViewer.ViewportHeight}" Visibility="{TemplateBinding ScrollViewer.ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Grid Row="2" Column="1">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding NonFrozenColumnsViewportHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <ScrollBar Name="PART_HorizontalScrollBar" Grid.Column="1" Maximum="{TemplateBinding ScrollViewer.ScrollableWidth}" Orientation="Horizontal" ViewportSize="{TemplateBinding ScrollViewer.ViewportWidth}" Visibility="{TemplateBinding ScrollViewer.ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    </Grid>
+                  </Grid>
+                </ControlTemplate>
+              </Control.Template>
+              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            </ScrollViewer>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="DataGrid.VerticalGridLinesBrush" Value="{DynamicResource MahApps.Brushes.Gray7}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedCheckBoxColumnEditingStyle" Value="{StaticResource MahApps.Styles.CheckBox.DataGrid}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedCheckBoxColumnStyle" Value="{StaticResource MahApps.Styles.CheckBox.DataGrid}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedComboBoxColumnEditingStyle" Value="{StaticResource MahApps.Styles.ComboBox.DataGrid.Editing}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedComboBoxColumnStyle" Value="{StaticResource MahApps.Styles.ComboBox.DataGrid}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedHyperlinkColumnEditingStyle" Value="{StaticResource MahApps.Styles.TextBox.DataGrid.Editing}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedHyperlinkColumnStyle" Value="{StaticResource MahApps.Styles.Hyperlink.DataGrid}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedNumericUpDownColumnEditingStyle" Value="{StaticResource MahApps.Styles.NumericUpDown.DataGrid.Editing}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedNumericUpDownColumnStyle" Value="{StaticResource MahApps.Styles.NumericUpDown.DataGrid}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedTextColumnEditingStyle" Value="{StaticResource MahApps.Styles.TextBox.DataGrid.Editing}" />
+    <Setter Property="mah:DataGridHelper.AutoGeneratedTextColumnStyle" Value="{StaticResource MahApps.Styles.TextBlock.DataGrid}" />
+    <Setter Property="mah:DataGridHelper.ColumnStylesHelper" Value="{mah:DataGridColumnStylesHelper}" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ItemsControl.IsGrouping" Value="true" />
+          <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false" />
+        </MultiTrigger.Conditions>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.ToggleButton.ExpanderHeader.Down.DataGrid.GroupItem" BasedOn="{StaticResource MahApps.Styles.ToggleButton.ExpanderHeader.Down}" TargetType="{x:Type ToggleButton}">
+    <Setter Property="MinHeight" Value="25" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToggleButton}">
+          <Grid Background="{TemplateBinding Control.Background}">
+            <Grid Name="RowGroupHeaderRoot" Margin="{TemplateBinding Control.Padding}" Background="#00FFFFFF" SnapsToDevicePixels="False">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="22" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Path Name="Arrow" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M1,1.5 L4.5,5 L8,1.5" SnapsToDevicePixels="False" Stroke="{TemplateBinding Control.Foreground}" StrokeThickness="2" />
+              <mah:ContentControlEx Grid.Column="1" Margin="4 0 0 0" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentCharacterCasing="{Binding Path=(mah:ControlsHelper.ContentCharacterCasing), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Grid>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="ToggleButton.IsChecked" Value="true">
+              <Setter TargetName="Arrow" Property="Path.Data" Value="M1,4.5 L4.5,1 L8,4.5" />
+            </Trigger>
+            <Trigger Property="UIElement.IsMouseOver" Value="true">
+              <Setter Value="{DynamicResource MahApps.Brushes.Gray8}" Property="Background" />
+              <Setter TargetName="Arrow" Value="{DynamicResource MahApps.Brushes.Gray2}" Property="Shape.Stroke" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="true">
+              <Setter Value="{DynamicResource MahApps.Brushes.Gray9}" Property="Background" />
+              <Setter TargetName="Arrow" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" Property="Shape.Stroke" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MahApps.Styles.GroupItem.DataGrid" TargetType="{x:Type GroupItem}">
+    <Setter Property="MinHeight" Value="25" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type GroupItem}">
+          <Expander Name="PART_Header" Padding="0" mah:HeaderedControlHelper.HeaderBackground="{DynamicResource MahApps.Brushes.Gray8}" BorderThickness="0" Header="{TemplateBinding ContentControl.Content}" HeaderStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" HeaderTemplate="{TemplateBinding ContentControl.ContentTemplate}" HeaderTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" IsExpanded="True" mah:ExpanderHelper.HeaderDownStyle="{StaticResource MahApps.Styles.ToggleButton.ExpanderHeader.Down.DataGrid.GroupItem}" mah:ExpanderHelper.CollapseStoryboard="{x:Null}" mah:ExpanderHelper.ExpandStoryboard="{x:Null}">
+            <ItemsPresenter Name="ItemsPresenter" />
+          </Expander>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridColumnHeader.Azure" BasedOn="{StaticResource MahApps.Styles.DataGridColumnHeader}" TargetType="{x:Type DataGridColumnHeader}">
+    <Setter Property="Margin" Value="0 0 0 10" />
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridRowHeader.Azure" BasedOn="{StaticResource MahApps.Styles.DataGridRowHeader}" TargetType="{x:Type DataGridRowHeader}">
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridCell.Azure" BasedOn="{StaticResource MahApps.Styles.DataGridCell}" TargetType="{x:Type DataGridCell}">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridCell}">
+          <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+            <ContentPresenter Margin="1" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <DataTrigger Value="0" Binding="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=Column.DisplayIndex}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent4}" />
+      </DataTrigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Value="0" Binding="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=Column.DisplayIndex}" />
+          <Condition Value="True" Binding="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=IsSelected}" />
+        </MultiDataTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent2}" />
+      </MultiDataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGridRow.Azure" BasedOn="{StaticResource MahApps.Styles.DataGridRow}" TargetType="{x:Type DataGridRow}" />
+  <Style x:Key="MahApps.Styles.DataGridRow.AzureWithMargin" BasedOn="{StaticResource MahApps.Styles.DataGridRow.Azure}" TargetType="{x:Type DataGridRow}">
+    <Setter Property="Margin" Value="0 0 0 1" />
+  </Style>
+  <Style x:Key="MahApps.Styles.DataGrid.Azure" BasedOn="{StaticResource MahApps.Styles.DataGrid}" TargetType="{x:Type DataGrid}">
+    <Setter Property="DataGrid.CellStyle" Value="{StaticResource MahApps.Styles.DataGridCell.Azure}" />
+    <Setter Property="DataGrid.ColumnHeaderStyle" Value="{StaticResource MahApps.Styles.DataGridColumnHeader.Azure}" />
+    <Setter Property="DataGrid.RowHeaderStyle" Value="{StaticResource MahApps.Styles.DataGridRowHeader.Azure}" />
+    <Setter Property="DataGrid.RowStyle" Value="{StaticResource MahApps.Styles.DataGridRow.Azure}" />
+    <Style.Triggers>
+      <Trigger Property="DataGrid.GridLinesVisibility" Value="None">
+        <Setter Property="DataGrid.RowStyle" Value="{StaticResource MahApps.Styles.DataGridRow.AzureWithMargin}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

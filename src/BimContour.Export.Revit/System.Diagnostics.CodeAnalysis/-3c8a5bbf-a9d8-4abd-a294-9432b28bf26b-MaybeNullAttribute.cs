@@ -1,0 +1,6 @@
+namespace System.Diagnostics.CodeAnalysis;
+
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter | AttributeTargets.ReturnValue, Inherited = false)]
+internal sealed class _003C3c8a5bbf_002Da9d8_002D4abd_002Da294_002D9432b28bf26b_003EMaybeNullAttribute : Attribute
+{
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.DataProjectView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:tree="clr-namespace:BimContour.Export.Revit.Models.Tree" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" x:Name="_window" WindowStartupLocation="CenterScreen" WindowStyle="ToolWindow" MinHeight="450" MinWidth="320" Height="450" Width="320" xmlns:views="clr-namespace:BimContour.Export.Revit.Views" Title="{l:Localization SelectProjectOrFolder}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/BimContourColors.xaml" />
+        <ResourceDictionary Source="Resources/DataProjectTreeStyles.xaml" />
+        <ResourceDictionary Source="Resources/DataProjectTreeItemsStyle.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="5">
+    <DockPanel LastChildFill="True">
+      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button IsCancel="True" Height="24" Width="74" Margin="0,0,5,0" Content="{l:Localization Cancel}" Command="{Binding CancelCommand}" CommandParameter="{Binding ElementName=_window}" />
+        <Button Background="{StaticResource primary400}" Foreground="#FFFFFFFF" IsDefault="True" Height="24" Width="74" Content="{l:Localization Send}" Command="{Binding OkCommand}" CommandParameter="{Binding ElementName=_treeList}" />
+      </StackPanel>
+      <Separator DockPanel.Dock="Bottom" Margin="0,5,0,5" />
+      <tree:TreeList x:Name="_treeList" ItemContainerStyle="{StaticResource TreeListItemNodeStyle}" ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.CanContentScroll="True" BorderThickness="0" Model="{Binding Tree, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border>
+              <UIElement.InputBindings>
+                <MouseBinding Gesture="LeftDoubleClick" Command="{Binding DataContext.OkCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}" CommandParameter="{Binding ElementName=_treeList}" />
+              </UIElement.InputBindings>
+              <StackPanel Orientation="Horizontal">
+                <Control Name="TreeLine" HorizontalContentAlignment="Stretch" HorizontalAlignment="Left" />
+              </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+              <DataTrigger Value="dataproject" Binding="{Binding Type}">
+                <Setter TargetName="TreeLine" Value="{StaticResource DataProjectStyle}" Property="FrameworkElement.Style" />
+              </DataTrigger>
+              <DataTrigger Value="folder" Binding="{Binding Type}">
+                <Setter TargetName="TreeLine" Value="{StaticResource FolderStyle}" Property="FrameworkElement.Style" />
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </tree:TreeList>
+    </DockPanel>
+  </Grid>
+</Window>

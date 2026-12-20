@@ -9,30 +9,30 @@
     d:DataContext="{d:DesignInstance viewModels:SettingsTabViewModel}"
     d:DesignHeight="420"
     d:DesignWidth="760">
-    <StackPanel Margin="16">
+    <StackPanel Margin="20,16,20,18">
         <TextBlock Text="Адрес BimContour Storage" FontWeight="SemiBold" Margin="0,0,0,4" />
         <TextBox Text="{Binding ServerUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="420" HorizontalAlignment="Left" Padding="4" />
-        <TextBlock Text="Например, http://127.0.0.1:8788 — адрес локального сервиса bimcontour-storage без /api." Foreground="#666666" Margin="0,3,0,0" />
+        <TextBlock Text="Например, http://127.0.0.1:8788 — адрес локального сервиса bimcontour-storage без /api." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" />
 
         <TextBlock Text="Токен выгрузки (необязательно)" FontWeight="SemiBold" Margin="0,16,0,4" />
         <TextBox Text="{Binding UploadToken, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="420" HorizontalAlignment="Left" Padding="4" />
-        <TextBlock Text="Нужен только если на сервере хранилища задан BIMCONTOUR_STORAGE_TOKEN." Foreground="#666666" Margin="0,3,0,0" />
+        <TextBlock Text="Нужен только если на сервере хранилища задан BIMCONTOUR_STORAGE_TOKEN." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" />
 
         <TextBlock Text="Элементов в одной порции" FontWeight="SemiBold" Margin="0,16,0,4" />
         <TextBox Text="{Binding BatchSizeText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="120" HorizontalAlignment="Left" Padding="4" />
-        <TextBlock Text="От 1 до 5000. Меньшие порции надёжнее для больших моделей и медленных сетей." Foreground="#666666" Margin="0,3,0,0" />
+        <TextBlock Text="От 1 до 5000. Меньшие порции надёжнее для больших моделей и медленных сетей." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" />
 
         <CheckBox
             Content="Передавать 3D-геометрию для BimContour Viewer (триангулированные меши элементов)"
             IsChecked="{Binding ExportGeometry, Mode=TwoWay}"
             Margin="0,18,0,0" />
-        <TextBlock Text="Отключение уменьшает объём выгрузки, но 3D-просмотр модели BimContour будет недоступен." Foreground="#666666" Margin="0,3,0,0" />
+        <TextBlock Text="Отключение уменьшает объём выгрузки, но 3D-просмотр модели BimContour будет недоступен." Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" />
 
-        <Button Content="Сохранить" Command="{Binding SaveCommand}" Padding="16,5" Margin="0,20,0,0" HorizontalAlignment="Left" FontWeight="SemiBold" />
+        <Button Content="Сохранить" Command="{Binding SaveCommand}" Padding="18,8" Margin="0,22,0,0" HorizontalAlignment="Left" FontWeight="SemiBold" />
         <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Margin="0,12,0,0">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
-                    <Setter Property="Foreground" Value="#0B6FCB" />
+                    <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding IsStatusError}" Value="True">
                             <Setter Property="Foreground" Value="#A4262C" />
@@ -41,7 +41,7 @@
                 </Style>
             </TextBlock.Style>
         </TextBlock>
-        <TextBlock Foreground="#888888" Margin="0,24,0,0" TextWrapping="Wrap"
+        <TextBlock Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="0,24,0,0" TextWrapping="Wrap"
                    Text="Настройки хранятся локально в C:\Users\Public\Documents\BimContour\BiExport\settings.json. В репозиторий и в модель Revit они не записываются." />
     </StackPanel>
 </UserControl>

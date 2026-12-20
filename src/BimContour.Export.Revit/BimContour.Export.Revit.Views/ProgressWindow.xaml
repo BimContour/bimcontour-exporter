@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.ProgressWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:localization="clr-namespace:BimContour.Export.Revit.Localization" WindowStartupLocation="CenterScreen" Topmost="True" MinWidth="400" SizeToContent="WidthAndHeight" xmlns:views="clr-namespace:BimContour.Export.Revit.Views" Title="{localization:Localization ProgressTitle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../Resources/ProgressBar.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="0 5">
+    <StackPanel>
+      <TextBlock HorizontalAlignment="Center" Foreground="#333" FontSize="16" TextAlignment="Center" Margin="30" Text="{Binding FileName}" />
+      <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" TextAlignment="Center" FontSize="13" Text="{Binding Message}" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" Width="100" TextAlignment="Right" FontSize="20" Text="{Binding Count}" />
+        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" FontSize="20" Text="/" />
+        <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" Width="100" TextAlignment="Left" FontSize="20" Text="{Binding Total}" />
+      </StackPanel>
+      <ProgressBar Name="ProgressBar" Style="{StaticResource Progress}" SnapsToDevicePixels="True" Minimum="0" Maximum="1" Value="0.5" />
+      <Border Margin="0 15 0 10" Width="100" CornerRadius="2" MinWidth="50" MinHeight="30" Cursor="Hand" Background="#eee" MouseLeftButtonUp="UIElement_OnMouseLeftButtonUp">
+        <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{localization:Localization Cancel}" />
+      </Border>
+    </StackPanel>
+  </Grid>
+</Window>

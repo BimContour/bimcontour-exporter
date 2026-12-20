@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:converters="clr-namespace:MahApps.Metro.Converters" xmlns:mah="clr-namespace:MahApps.Metro.Controls">
+  <converters:ThicknessBindingConverter x:Key="ThicknessBindingConverter" />
+  <converters:CornerRadiusBindingConverter x:Key="CornerRadiusBindingConverter" />
+  <Thickness x:Key="GroupBoxHeaderThemePadding">4</Thickness>
+  <Style x:Key="MahApps.Styles.GroupBox" TargetType="{x:Type GroupBox}">
+    <Setter Property="BorderBrush" Value="{DynamicResource MahApps.Brushes.Accent}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type GroupBox}">
+          <Grid Name="GroupBoxRoot">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Border Name="HeaderSite" Grid.Row="0" Background="{TemplateBinding mah:HeaderedControlHelper.HeaderBackground}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" UseLayoutRounding="True" CornerRadius="{Binding Path=(mah:ControlsHelper.CornerRadius), ConverterParameter={x:Static converters:RadiusType.Bottom}, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusBindingConverter}}">
+              <mah:ContentControlEx x:Name="HeaderContent" Margin="{DynamicResource GroupBoxHeaderThemePadding}" HorizontalAlignment="{TemplateBinding mah:HeaderedControlHelper.HeaderHorizontalContentAlignment}" VerticalAlignment="{TemplateBinding mah:HeaderedControlHelper.HeaderVerticalContentAlignment}" Content="{TemplateBinding HeaderedContentControl.Header}" ContentStringFormat="{TemplateBinding HeaderedContentControl.HeaderStringFormat}" ContentTemplate="{TemplateBinding HeaderedContentControl.HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderedContentControl.HeaderTemplateSelector}" FontFamily="{TemplateBinding mah:HeaderedControlHelper.HeaderFontFamily}" FontSize="{TemplateBinding mah:HeaderedControlHelper.HeaderFontSize}" FontStretch="{TemplateBinding mah:HeaderedControlHelper.HeaderFontStretch}" FontWeight="{TemplateBinding mah:HeaderedControlHelper.HeaderFontWeight}" RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" UseLayoutRounding="False" ContentCharacterCasing="{Binding Path=(mah:ControlsHelper.ContentCharacterCasing), RelativeSource={RelativeSource TemplatedParent}}">
+                <TextElement.Foreground>
+                  <MultiBinding Converter="{x:Static converters:BackgroundToForegroundConverter.Instance}">
+                    <Binding Mode="OneWay" Path="(mah:HeaderedControlHelper.HeaderBackground)" RelativeSource="{RelativeSource TemplatedParent}" />
+                    <Binding Mode="OneWay" Path="(mah:HeaderedControlHelper.HeaderForeground)" RelativeSource="{RelativeSource TemplatedParent}" />
+                  </MultiBinding>
+                </TextElement.Foreground>
+              </mah:ContentControlEx>
+            </Border>
+            <Border Grid.Row="1" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" UseLayoutRounding="True" BorderThickness="{Binding Path=BorderThickness, ConverterParameter={x:Static converters:ThicknessSideType.Top}, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessBindingConverter}}" CornerRadius="{Binding Path=(mah:ControlsHelper.CornerRadius), ConverterParameter={x:Static converters:RadiusType.Top}, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusBindingConverter}}">
+              <ContentPresenter Margin="{TemplateBinding Control.Padding}" Content="{TemplateBinding ContentControl.Content}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" Cursor="{TemplateBinding FrameworkElement.Cursor}" UseLayoutRounding="False" />
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="mah:ControlsHelper.ContentCharacterCasing" Value="Upper" />
+    <Setter Property="mah:HeaderedControlHelper.HeaderBackground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+    <Setter Property="mah:HeaderedControlHelper.HeaderFontSize" Value="{DynamicResource MahApps.Font.Size.Content}" />
+    <Setter Property="mah:HeaderedControlHelper.HeaderForeground" Value="{x:Null}" />
+  </Style>
+</ResourceDictionary>

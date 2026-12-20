@@ -1,0 +1,36 @@
+using System;
+using System.Diagnostics;
+
+namespace JetBrains.Annotations;
+
+[AttributeUsage(AttributeTargets.All)]
+[Conditional("JETBRAINS_ANNOTATIONS")]
+internal sealed class _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitlyAttribute : Attribute
+{
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags UseKindFlags { get; }
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags TargetFlags { get; }
+
+	public string Reason { get; set; }
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitlyAttribute()
+		: this(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags.Default, _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags.Default)
+	{
+	}
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitlyAttribute(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags useKindFlags)
+		: this(useKindFlags, _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags.Default)
+	{
+	}
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitlyAttribute(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags targetFlags)
+		: this(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags.Default, targetFlags)
+	{
+	}
+
+	public _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EUsedImplicitlyAttribute(_003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseKindFlags useKindFlags, _003Cb216625e_002D66dd_002D4a47_002D99a4_002D43d37df27a0d_003EImplicitUseTargetFlags targetFlags)
+	{
+		UseKindFlags = useKindFlags;
+		TargetFlags = targetFlags;
+	}
+}

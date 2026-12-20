@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mah="clr-namespace:MahApps.Metro.Controls">
+  <ControlTemplate x:Key="MahApps.Templates.Button.WindowCommands" TargetType="{x:Type Button}">
+    <Grid Background="{TemplateBinding Control.Background}">
+      <mah:ContentControlEx x:Name="PART_ContentControlEx" Padding="{TemplateBinding Control.Padding}" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentCharacterCasing="{Binding Path=(mah:ControlsHelper.ContentCharacterCasing), RelativeSource={RelativeSource TemplatedParent}}" />
+    </Grid>
+  </ControlTemplate>
+  <ControlTemplate x:Key="MahApps.Templates.ToggleButton.WindowCommands" TargetType="{x:Type ToggleButton}">
+    <Grid Background="{TemplateBinding Control.Background}">
+      <mah:ContentControlEx x:Name="PART_ContentControlEx" Padding="{TemplateBinding Control.Padding}" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" ContentCharacterCasing="{Binding Path=(mah:ControlsHelper.ContentCharacterCasing), RelativeSource={RelativeSource TemplatedParent}}" />
+    </Grid>
+  </ControlTemplate>
+  <Style x:Key="MahApps.Styles.Control.WindowCommands" TargetType="{x:Type Control}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+    <Setter Property="Foreground" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="UIElement.Opacity" Value="0.5" />
+    <Setter Property="Padding" Value="8 0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style.Triggers>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="UIElement.Opacity" Value="1" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray9}" />
+        <Setter Property="UIElement.Opacity" Value="1" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.Button.WindowCommands" BasedOn="{StaticResource MahApps.Styles.Control.WindowCommands}" TargetType="{x:Type ButtonBase}">
+    <Setter Property="Template" Value="{StaticResource MahApps.Templates.Button.WindowCommands}" />
+  </Style>
+  <Style x:Key="MahApps.Styles.ToggleButton.WindowCommands" BasedOn="{StaticResource MahApps.Styles.Control.WindowCommands}" TargetType="{x:Type ToggleButton}">
+    <Setter Property="Template" Value="{StaticResource MahApps.Templates.ToggleButton.WindowCommands}" />
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="UIElement.Opacity" Value="0.8" />
+      </Trigger>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="UIElement.Opacity" Value="1" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.SplitButton.Button.WindowCommands" BasedOn="{StaticResource MahApps.Styles.Control.WindowCommands}" TargetType="{x:Type Control}">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="4 0 0 0" />
+    <Setter Property="Template" Value="{StaticResource MahApps.Templates.Button.WindowCommands}" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="1" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.SplitButton.ButtonArrow.WindowCommands" BasedOn="{StaticResource MahApps.Styles.SplitButton.Button.WindowCommands}" TargetType="{x:Type Control}">
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="0 0 4 0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="MahApps.Styles.SplitButton.WindowCommands" TargetType="{x:Type mah:SplitButton}">
+    <Setter Property="mah:SplitButton.ArrowBrush" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="mah:SplitButton.ArrowMouseOverBrush" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="mah:SplitButton.ArrowPressedBrush" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="mah:SplitButton.ButtonArrowStyle" Value="{StaticResource MahApps.Styles.SplitButton.ButtonArrow.WindowCommands}" />
+    <Setter Property="mah:SplitButton.ButtonStyle" Value="{StaticResource MahApps.Styles.SplitButton.Button.WindowCommands}" />
+    <Setter Property="Foreground" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="4 0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="mah:SplitButton.ArrowBrush" Value="{DynamicResource MahApps.Brushes.Gray9}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray9}" />
+        <Setter Property="UIElement.Opacity" Value="1" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.DropDownButton.Button.WindowCommands" BasedOn="{StaticResource MahApps.Styles.SplitButton.Button.WindowCommands}" TargetType="{x:Type Control}">
+    <Setter Property="Padding" Value="4 0 4 0" />
+  </Style>
+  <Style x:Key="MahApps.Styles.DropDownButton.WindowCommands" TargetType="{x:Type mah:DropDownButton}">
+    <Setter Property="mah:DropDownButton.ArrowBrush" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="mah:DropDownButton.ArrowMouseOverBrush" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="mah:DropDownButton.ArrowPressedBrush" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="mah:DropDownButton.ButtonStyle" Value="{StaticResource MahApps.Styles.DropDownButton.Button.WindowCommands}" />
+    <Setter Property="Foreground" Value="{Binding Path=(TextElement.Foreground), Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="4 0 8 0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="mah:DropDownButton.ArrowBrush" Value="{DynamicResource MahApps.Brushes.Gray9}" />
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray9}" />
+        <Setter Property="UIElement.Opacity" Value="1" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="MahApps.Styles.ToggleButton.ToolBarOverflow" TargetType="{x:Type ToggleButton}">
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="true" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="true" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToggleButton}">
+          <Grid Name="Bd" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}">
+            <Path Name="Arrow" Width="7" Margin="4" HorizontalAlignment="Center" VerticalAlignment="Bottom" Data="M16.59,5.59 L18,7 L12,13 L6,7 L7.41,5.59 L12,10.17 L16.59,5.59 M16.59,11.59 L18,13 L12,19 L6,13 L7.41,11.59 L12,16.17 L16.59,11.59" Fill="{TemplateBinding Control.Foreground}" Opacity="0.75" Stretch="Uniform" />
+            <ContentPresenter />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="true">
+              <Setter TargetName="Arrow" Property="UIElement.Opacity" Value="1" />
+              <Setter TargetName="Bd" Value="{DynamicResource MahApps.Brushes.Gray2}" Property="Panel.Background" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="true">
+              <Setter TargetName="Bd" Value="{DynamicResource MahApps.Brushes.Gray2}" Property="Panel.Background" />
+            </Trigger>
+            <Trigger Property="ToggleButton.IsChecked" Value="true">
+              <Setter TargetName="Bd" Value="{DynamicResource MahApps.Brushes.Gray2}" Property="Panel.Background" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <ControlTemplate x:Key="MahApps.Templates.WindowCommands" TargetType="{x:Type mah:WindowCommands}">
+    <DockPanel>
+      <ToggleButton Name="PART_ToggleButton" AutomationProperties.Name="OverflowToggleButton" ClickMode="Press" Foreground="{TemplateBinding Control.Foreground}" IsEnabled="false" Visibility="Collapsed" Style="{StaticResource MahApps.Styles.ToggleButton.ToolBarOverflow}" DockPanel.Dock="{Binding Path=(DockPanel.Dock), Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" IsChecked="{Binding Path=IsOverflowOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+        <Popup Name="OverflowPopup" AllowsTransparency="true" Focusable="false" Placement="Bottom" PopupAnimation="Slide" StaysOpen="false" IsOpen="{Binding Path=IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}">
+          <Grid Name="DropDownBorder" Background="{Binding Path=Background, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:MetroWindow}}}">
+            <ToolBarOverflowPanel Name="PART_ToolBarOverflowPanel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Focusable="true" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" Background="{Binding Path=WindowTitleBrush, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:MetroWindow}}}" FocusVisualStyle="{x:Null}" />
+          </Grid>
+        </Popup>
+      </ToggleButton>
+      <ToolBarPanel Name="PART_ToolBarPanel" Margin="0" Background="{TemplateBinding Control.Background}" IsItemsHost="true" />
+    </DockPanel>
+    <ControlTemplate.Triggers>
+      <Trigger Property="ToolBar.HasOverflowItems" Value="true">
+        <Setter TargetName="PART_ToggleButton" Property="UIElement.IsEnabled" Value="true" />
+        <Setter TargetName="PART_ToggleButton" Property="UIElement.Visibility" Value="Visible" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="MahApps.Styles.WindowCommandsItem" TargetType="{x:Type mah:WindowCommandsItem}">
+    <Setter Property="Foreground" Value="{Binding Path=ParentWindowCommands.Foreground, Mode=OneWay, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="MinHeight" Value="{Binding Path=ParentWindowCommands.ParentWindow.TitleBarHeight, Mode=OneWay, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Padding" Value="1 0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type mah:WindowCommandsItem}">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="{Binding Path=ParentWindowCommands.HorizontalContentAlignment, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:WindowCommandsItem}}}" VerticalAlignment="{Binding Path=ParentWindowCommands.VerticalContentAlignment, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:WindowCommandsItem}}}">
+            <ContentPresenter Name="PART_ContentPresenter" Margin="{TemplateBinding Control.Padding}" Content="{TemplateBinding ContentControl.Content}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            <Rectangle Name="PART_Separator" Width="1" IsHitTestVisible="False" Opacity="0.25" SnapsToDevicePixels="True" UseLayoutRounding="True" Height="{Binding Path=ParentWindowCommands.SeparatorHeight, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:WindowCommandsItem}}}" Fill="{Binding Path=ParentWindowCommands.Foreground, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:WindowCommandsItem}}}" />
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="mah:WindowCommandsItem.IsSeparatorVisible" Value="False">
+              <Setter TargetName="PART_Separator" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="MahApps.Styles.WindowCommands.Base" TargetType="{x:Type mah:WindowCommands}">
+    <Style.Resources>
+      <ResourceDictionary>
+        <Style x:Key="{x:Type Button}" BasedOn="{StaticResource MahApps.Styles.Button.WindowCommands}" TargetType="{x:Type Button}" />
+        <Style x:Key="{x:Type ToggleButton}" BasedOn="{StaticResource MahApps.Styles.ToggleButton.WindowCommands}" TargetType="{x:Type ToggleButton}" />
+        <Style x:Key="{x:Type mah:SplitButton}" BasedOn="{StaticResource MahApps.Styles.SplitButton.WindowCommands}" TargetType="{x:Type mah:SplitButton}" />
+        <Style x:Key="{x:Type mah:DropDownButton}" BasedOn="{StaticResource MahApps.Styles.DropDownButton.WindowCommands}" TargetType="{x:Type mah:DropDownButton}" />
+      </ResourceDictionary>
+    </Style.Resources>
+    <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Transparent}" />
+    <Setter Property="mah:WindowCommands.DarkTemplate" Value="{StaticResource MahApps.Templates.WindowCommands}" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.ThemeForeground}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="KeyboardNavigation.ControlTabNavigation" Value="Continue" />
+    <Setter Property="KeyboardNavigation.DirectionalNavigation" Value="Continue" />
+    <Setter Property="KeyboardNavigation.TabNavigation" Value="Continue" />
+    <Setter Property="mah:WindowCommands.LightTemplate" Value="{StaticResource MahApps.Templates.WindowCommands}" />
+    <Setter Property="Template" Value="{StaticResource MahApps.Templates.WindowCommands}" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="mah:ControlsHelper.ContentCharacterCasing" Value="Normal" />
+  </Style>
+  <Style x:Key="MahApps.Styles.WindowCommands" BasedOn="{StaticResource MahApps.Styles.WindowCommands.Base}" TargetType="{x:Type mah:WindowCommands}">
+    <Style.Triggers>
+      <DataTrigger Value="True" Binding="{Binding Path=ParentWindow.ShowTitleBar, RelativeSource={RelativeSource Self}}">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.IdealForeground}" />
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,5 @@
+namespace System.Runtime.CompilerServices;
+
+internal static class _003C3c8a5bbf_002Da9d8_002D4abd_002Da294_002D9432b28bf26b_003EIsExternalInit
+{
+}

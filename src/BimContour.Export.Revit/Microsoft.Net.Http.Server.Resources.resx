@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Warning_ExceptionInOnResponseCompletedAction" xml:space="preserve"><value>An exception occured while running an action registered with {0}.</value></data>
+  <data name="Exception_ReadOnlyStream" xml:space="preserve"><value>This stream only supports read operations.</value></data>
+  <data name="Exception_PrefixAlreadyRegistered" xml:space="preserve"><value>The prefix '{0}' is already registered.</value></data>
+  <data name="Exception_NoSeek" xml:space="preserve"><value>The stream is not seekable.</value></data>
+  <data name="Exception_WrongIAsyncResult" xml:space="preserve"><value>The given IAsyncResult does not match this opperation.</value></data>
+  <data name="Exception_ArrayTooSmall" xml:space="preserve"><value>The destination array is too small.</value></data>
+  <data name="Exception_UnsupportedScheme" xml:space="preserve"><value>Only the http and https schemes are supported.</value></data>
+  <data name="Exception_InvalidStatusCode" xml:space="preserve"><value>The status code '{0}' is not supported.</value></data>
+  <data name="Exception_TooMuchWritten" xml:space="preserve"><value>More data written than specified in the Content-Length header.</value></data>
+  <data name="Exception_WriteOnlyStream" xml:space="preserve"><value>This stream only supports write operations.</value></data>
+  <data name="Exception_EndCalledMultipleTimes" xml:space="preserve"><value>End has already been called.</value></data>
+  </root>

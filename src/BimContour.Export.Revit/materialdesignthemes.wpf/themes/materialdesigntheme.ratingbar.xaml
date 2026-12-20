@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <Style x:Key="{x:Type wpf:RatingBar}" TargetType="{x:Type wpf:RatingBar}">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type wpf:RatingBar}">
+          <ItemsControl Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="Left" VerticalAlignment="Top" ItemsSource="{Binding Path=RatingButtons, RelativeSource={RelativeSource TemplatedParent}}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="{Binding Path=Orientation, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="wpf:RatingBar.ValueItemContainerButtonStyle">
+      <Setter.Value>
+        <Style TargetType="{x:Type wpf:RatingBarButton}">
+          <Style.Setters>
+            <Setter Property="Command" Value="{x:Static wpf:RatingBar.SelectRatingCommand}" />
+            <Setter Property="CommandParameter" Value="{Binding Path=Value, RelativeSource={RelativeSource Self}}" />
+            <Setter Property="wpf:RippleAssist.ClipToBounds" Value="False" />
+            <Setter Property="wpf:RippleAssist.IsCentered" Value="True" />
+            <Setter Property="wpf:RippleAssist.RippleSizeMultiplier" Value="0.5" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="{x:Type wpf:RatingBarButton}">
+                  <Grid>
+                    <wpf:Ripple Padding="{TemplateBinding Control.Padding}" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" Focusable="False" RenderTransformOrigin=".5, .5" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Tag="{DynamicResource MaterialDesign.Brush.Primary}">
+                      <TextBlock.Foreground>
+                        <MultiBinding Converter="{x:Static wpf:TextBlockForegroundConverter.Instance}">
+                          <Binding Path="Tag" RelativeSource="{RelativeSource Self}" />
+                          <Binding Path="Orientation" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                          <Binding Path="InvertDirection" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                          <Binding Path="Value" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                          <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                        </MultiBinding>
+                      </TextBlock.Foreground>
+                      <UIElement.RenderTransform>
+                        <RotateTransform x:Name="RotateTransform" />
+                      </UIElement.RenderTransform>
+                    </wpf:Ripple>
+                    <Canvas>
+                      <Grid Name="previewValueHorizontal" Height="36" IsHitTestVisible="False" Visibility="Collapsed">
+                        <UIElement.RenderTransform>
+                          <TransformGroup>
+                            <TranslateTransform>
+                              <TranslateTransform.X>
+                                <MultiBinding Converter="{x:Static wpf:PreviewIndicatorTransformXConverter.Instance}">
+                                  <Binding Path="ActualWidth" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding ElementName="previewValueHorizontal" Path="ActualWidth" />
+                                  <Binding Path="Orientation" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="InvertDirection" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="IsFractionalValueEnabled" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="PreviewValue" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding Path="IsMouseOver" RelativeSource="{RelativeSource TemplatedParent}" />
+                                </MultiBinding>
+                              </TranslateTransform.X>
+                              <TranslateTransform.Y>
+                                <MultiBinding Converter="{x:Static wpf:PreviewIndicatorTransformYConverter.Instance}">
+                                  <Binding Path="ActualHeight" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding ElementName="previewValueHorizontal" Path="ActualHeight" />
+                                  <Binding Path="Orientation" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="InvertDirection" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="IsFractionalValueEnabled" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="PreviewValue" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding Path="IsMouseOver" RelativeSource="{RelativeSource TemplatedParent}" />
+                                </MultiBinding>
+                              </TranslateTransform.Y>
+                            </TranslateTransform>
+                          </TransformGroup>
+                        </UIElement.RenderTransform>
+                        <AdornerDecorator>
+                          <UIElement.CacheMode>
+                            <BitmapCache SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                          </UIElement.CacheMode>
+                          <Grid Effect="{Binding Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}">
+                            <Rectangle Margin="0,0,0,5" Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}" RadiusX="2" RadiusY="2" />
+                            <Polygon HorizontalAlignment="Center" VerticalAlignment="Bottom" Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}" Points="0,0 4.5,5 9,0" />
+                          </Grid>
+                        </AdornerDecorator>
+                        <TextBlock Name="previewValueTextHorizontal" Margin="12,0,12,5" VerticalAlignment="Center" Foreground="{DynamicResource MaterialDesign.Brush.Background}" TextAlignment="Center" Text="{Binding Path=PreviewValue, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                      </Grid>
+                      <Grid Name="previewValueVertical" Height="31" IsHitTestVisible="False" Visibility="Collapsed">
+                        <UIElement.RenderTransform>
+                          <TransformGroup>
+                            <TranslateTransform>
+                              <TranslateTransform.X>
+                                <MultiBinding Converter="{x:Static wpf:PreviewIndicatorTransformXConverter.Instance}">
+                                  <Binding Path="ActualWidth" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding ElementName="previewValueVertical" Path="ActualWidth" />
+                                  <Binding Path="Orientation" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="InvertDirection" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="IsFractionalValueEnabled" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="PreviewValue" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding Path="IsMouseOver" RelativeSource="{RelativeSource TemplatedParent}" />
+                                </MultiBinding>
+                              </TranslateTransform.X>
+                              <TranslateTransform.Y>
+                                <MultiBinding Converter="{x:Static wpf:PreviewIndicatorTransformYConverter.Instance}">
+                                  <Binding Path="ActualHeight" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding ElementName="previewValueVertical" Path="ActualHeight" />
+                                  <Binding Path="Orientation" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="InvertDirection" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="IsFractionalValueEnabled" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="PreviewValue" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                                  <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                                  <Binding Path="IsMouseOver" RelativeSource="{RelativeSource TemplatedParent}" />
+                                </MultiBinding>
+                              </TranslateTransform.Y>
+                            </TranslateTransform>
+                          </TransformGroup>
+                        </UIElement.RenderTransform>
+                        <AdornerDecorator>
+                          <UIElement.CacheMode>
+                            <BitmapCache SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                          </UIElement.CacheMode>
+                          <Grid Effect="{Binding Path=(wpf:ElevationAssist.Elevation), Converter={x:Static converters:ShadowConverter.Instance}, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}">
+                            <Rectangle Margin="0,0,5,0" Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}" RadiusX="2" RadiusY="2" />
+                            <Polygon HorizontalAlignment="Right" VerticalAlignment="Center" Fill="{DynamicResource MaterialDesign.Brush.ToolTip.Background}" Points="0,0 6,5 0,10" />
+                          </Grid>
+                        </AdornerDecorator>
+                        <TextBlock Name="previewValueTextVertical" Margin="12,0,17,0" VerticalAlignment="Center" Foreground="{DynamicResource MaterialDesign.Brush.Background}" TextAlignment="Center" Text="{Binding Path=PreviewValue, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                      </Grid>
+                    </Canvas>
+                  </Grid>
+                  <ControlTemplate.Triggers>
+                    <MultiDataTrigger>
+                      <MultiDataTrigger.Conditions>
+                        <Condition Value="True" Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource Self}}" />
+                        <Condition Value="Horizontal" Binding="{Binding Path=Orientation, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                        <Condition Value="True" Binding="{Binding Path=IsPreviewValueEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                      </MultiDataTrigger.Conditions>
+                      <Setter TargetName="previewValueHorizontal" Property="Visibility" Value="Visible" />
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                      <MultiDataTrigger.Conditions>
+                        <Condition Value="True" Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource Self}}" />
+                        <Condition Value="Horizontal" Binding="{Binding Path=Orientation, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                        <Condition Value="True" Binding="{Binding Path=IsPreviewValueEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                        <Condition Value="True" Binding="{Binding Path=IsFractionalValueEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                      </MultiDataTrigger.Conditions>
+                      <Setter TargetName="previewValueTextHorizontal" Property="TextBlock.Text" Value="{Binding Path=PreviewValue, StringFormat=' {0:N2}', RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                      <MultiDataTrigger.Conditions>
+                        <Condition Value="True" Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource Self}}" />
+                        <Condition Value="Vertical" Binding="{Binding Path=Orientation, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                        <Condition Value="True" Binding="{Binding Path=IsPreviewValueEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                      </MultiDataTrigger.Conditions>
+                      <Setter TargetName="previewValueVertical" Property="Visibility" Value="Visible" />
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                      <MultiDataTrigger.Conditions>
+                        <Condition Value="True" Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource Self}}" />
+                        <Condition Value="Vertical" Binding="{Binding Path=Orientation, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                        <Condition Value="True" Binding="{Binding Path=IsPreviewValueEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                        <Condition Value="True" Binding="{Binding Path=IsFractionalValueEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                      </MultiDataTrigger.Conditions>
+                      <Setter TargetName="previewValueTextVertical" Property="TextBlock.Text" Value="{Binding Path=PreviewValue, StringFormat=' {0:N2}', RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}" />
+                    </MultiDataTrigger>
+                    <EventTrigger RoutedEvent="Click">
+                      <EventTrigger.Actions>
+                        <BeginStoryboard>
+                          <Storyboard TargetProperty="Angle" TargetName="RotateTransform">
+                            <DoubleAnimationUsingKeyFrames>
+                              <SplineDoubleKeyFrame KeyTime="0" Value="0" />
+                              <EasingDoubleKeyFrame KeyTime="0:0:0.8" Value="360">
+                                <EasingDoubleKeyFrame.EasingFunction>
+                                  <SineEase EasingMode="EaseInOut" />
+                                </EasingDoubleKeyFrame.EasingFunction>
+                              </EasingDoubleKeyFrame>
+                            </DoubleAnimationUsingKeyFrames>
+                          </Storyboard>
+                        </BeginStoryboard>
+                      </EventTrigger.Actions>
+                    </EventTrigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style.Setters>
+          <Style.Triggers>
+            <DataTrigger Value="True" Binding="{Binding IsReadOnly, RelativeSource={RelativeSource FindAncestor, AncestorType=wpf:RatingBar}}">
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="{x:Type wpf:RatingBarButton}">
+                    <wpf:Ripple Padding="{TemplateBinding Control.Padding}" HorizontalContentAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding Control.VerticalContentAlignment}" Content="{TemplateBinding ContentControl.Content}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" Focusable="False" IsEnabled="False" RenderTransformOrigin=".5, .5" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Tag="{DynamicResource MaterialDesign.Brush.Primary}">
+                      <TextBlock.Foreground>
+                        <MultiBinding Converter="{x:Static wpf:TextBlockForegroundConverter.Instance}">
+                          <Binding Path="Tag" RelativeSource="{RelativeSource Self}" />
+                          <Binding Path="Orientation" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                          <Binding Path="InvertDirection" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                          <Binding Path="Value" RelativeSource="{RelativeSource FindAncestor, AncestorType=wpf:RatingBar}" />
+                          <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                        </MultiBinding>
+                      </TextBlock.Foreground>
+                    </wpf:Ripple>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="wpf:RatingBar.ValueItemTemplate">
+      <Setter.Value>
+        <DataTemplate DataType="system:Int32">
+          <Viewbox Width="24" Height="24">
+            <Canvas Width="24" Height="24">
+              <Path Data="M12,17.27 L18.18,21 L16.54,13.97 L22,9.24 L14.81,8.62 L12,2 L9.19,8.62 L2,9.24 L7.45,13.97 L5.82,21 L12,17.27" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource FindAncestor, AncestorType=Control}}" />
+            </Canvas>
+          </Viewbox>
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="wpf:ElevationAssist.Elevation" Value="Dp2" />
+    <Setter Property="wpf:RippleAssist.Feedback" Value="{DynamicResource MaterialDesign.Brush.Button.Ripple}" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value=".26" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

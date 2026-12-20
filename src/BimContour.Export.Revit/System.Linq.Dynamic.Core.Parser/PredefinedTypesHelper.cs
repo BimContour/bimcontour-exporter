@@ -1,0 +1,216 @@
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq.Dynamic.Core.Validation;
+
+namespace System.Linq.Dynamic.Core.Parser;
+
+internal static class PredefinedTypesHelper
+{
+	public static readonly IDictionary<string, Type> PredefinedTypesShorthands;
+
+	public static readonly IDictionary<Type, int> PredefinedTypes;
+
+	static PredefinedTypesHelper()
+	{
+		PredefinedTypesShorthands = new Dictionary<string, Type>
+		{
+			{
+				"bool",
+				typeof(bool)
+			},
+			{
+				"byte",
+				typeof(byte)
+			},
+			{
+				"char",
+				typeof(char)
+			},
+			{
+				"decimal",
+				typeof(decimal)
+			},
+			{
+				"double",
+				typeof(double)
+			},
+			{
+				"float",
+				typeof(float)
+			},
+			{
+				"int",
+				typeof(int)
+			},
+			{
+				"long",
+				typeof(long)
+			},
+			{
+				"object",
+				typeof(object)
+			},
+			{
+				"sbyte",
+				typeof(sbyte)
+			},
+			{
+				"short",
+				typeof(short)
+			},
+			{
+				"string",
+				typeof(string)
+			},
+			{
+				"uint",
+				typeof(uint)
+			},
+			{
+				"ulong",
+				typeof(ulong)
+			},
+			{
+				"ushort",
+				typeof(ushort)
+			}
+		};
+		PredefinedTypes = new ConcurrentDictionary<Type, int>(new Dictionary<Type, int>
+		{
+			{
+				typeof(bool),
+				0
+			},
+			{
+				typeof(char),
+				0
+			},
+			{
+				typeof(string),
+				0
+			},
+			{
+				typeof(sbyte),
+				0
+			},
+			{
+				typeof(byte),
+				0
+			},
+			{
+				typeof(short),
+				0
+			},
+			{
+				typeof(ushort),
+				0
+			},
+			{
+				typeof(int),
+				0
+			},
+			{
+				typeof(uint),
+				0
+			},
+			{
+				typeof(long),
+				0
+			},
+			{
+				typeof(ulong),
+				0
+			},
+			{
+				typeof(float),
+				0
+			},
+			{
+				typeof(double),
+				0
+			},
+			{
+				typeof(decimal),
+				0
+			},
+			{
+				typeof(DateTime),
+				0
+			},
+			{
+				typeof(DateTimeOffset),
+				0
+			},
+			{
+				typeof(TimeSpan),
+				0
+			},
+			{
+				typeof(Guid),
+				0
+			},
+			{
+				typeof(Math),
+				0
+			},
+			{
+				typeof(Convert),
+				0
+			},
+			{
+				typeof(Uri),
+				0
+			},
+			{
+				typeof(Enum),
+				0
+			}
+		});
+		if (Type.GetType("EntityFramework.DynamicLinq.EFType, EntityFramework.DynamicLinq") != null)
+		{
+			TryAdd("System.Data.Objects.EntityFunctions, System.Data.Entity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 1);
+			TryAdd("System.Data.Objects.SqlClient.SqlFunctions, System.Data.Entity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 1);
+			TryAdd("System.Data.Objects.SqlClient.SqlSpatialFunctions, System.Data.Entity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 1);
+			TryAdd("System.Data.Entity.Core.Objects.EntityFunctions, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 2);
+			TryAdd("System.Data.Entity.DbFunctions, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 2);
+			TryAdd("System.Data.Entity.Spatial.DbGeography, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 2);
+			TryAdd("System.Data.Entity.SqlServer.SqlFunctions, EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 2);
+			TryAdd("System.Data.Entity.SqlServer.SqlSpatialFunctions, EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089", 2);
+		}
+	}
+
+	private static void TryAdd(string typeName, int x)
+	{
+		try
+		{
+			Type type = Type.GetType(typeName);
+			if (type != null)
+			{
+				PredefinedTypes.Add(type, x);
+			}
+		}
+		catch
+		{
+		}
+	}
+
+	public static bool IsPredefinedType(ParsingConfig config, Type type)
+	{
+		Check.NotNull(config, "config");
+		Check.NotNull(type, "type");
+		Type nonNullableType = TypeHelper.GetNonNullableType(type);
+		if (PredefinedTypes.ContainsKey(nonNullableType))
+		{
+			return true;
+		}
+		if (config.CustomTypeProvider != null)
+		{
+			if (!config.CustomTypeProvider.GetCustomTypes().Contains(type))
+			{
+				return config.CustomTypeProvider.GetCustomTypes().Contains(nonNullableType);
+			}
+			return true;
+		}
+		return false;
+	}
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/MaterialDesignColors/Themes/MaterialDesignColor.Red.Secondary.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Secondary.Light" po:Freeze="True" Color="{StaticResource Secondary200}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Secondary.Light.Foreground" po:Freeze="True" Color="{StaticResource Secondary200Foreground}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Secondary" po:Freeze="True" Color="{StaticResource Secondary400}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Secondary.Foreground" po:Freeze="True" Color="{StaticResource Secondary400Foreground}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Secondary.Dark" po:Freeze="True" Color="{StaticResource Secondary700}" />
+  <SolidColorBrush x:Key="MaterialDesign.Brush.Secondary.Dark.Foreground" po:Freeze="True" Color="{StaticResource Secondary700Foreground}" />
+</ResourceDictionary>

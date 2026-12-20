@@ -1,0 +1,32 @@
+using System.Collections.Generic;
+
+namespace Volo.Abp.Bundling;
+
+internal class BundleContext
+{
+	public List<BundleDefinition> BundleDefinitions { get; set; }
+
+	public BundleParameterDictionary Parameters { get; set; }
+
+	public bool InteractiveAuto { get; set; }
+
+	public BundleContext()
+	{
+		BundleDefinitions = new List<BundleDefinition>();
+		Parameters = new BundleParameterDictionary();
+	}
+
+	public void Add(string source, bool excludeFromBundle = false, Dictionary<string, string>? additionalProperties = null)
+	{
+		BundleDefinition bundleDefinition = new BundleDefinition
+		{
+			Source = source,
+			ExcludeFromBundle = excludeFromBundle
+		};
+		if (additionalProperties != null)
+		{
+			bundleDefinition.AdditionalProperties = additionalProperties;
+		}
+		BundleDefinitions.AddIfNotContains((BundleDefinition item) => item.Source == bundleDefinition.Source, () => bundleDefinition);
+	}
+}

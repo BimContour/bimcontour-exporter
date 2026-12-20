@@ -1,0 +1,19 @@
+{
+  "culture": "en",
+  "texts": {
+    "BimContourCore.Common.Exceptions:AnalysisNotFound": "Analysis result not found",
+    "BimContourCore.Common.Exceptions:ProjectsNotFound": "Project  not found",
+    "BimContourCore.Common.Exceptions:UserHaveNotAccess": "User does not have access",
+    "BimContourCore.Common.Exceptions:CompanyDoesNotHaveSystemLicense": "Company does not have system license",
+    "BimContourCore.Common.Exceptions:TagLengthSymbols": "Tag length is more than 15 symbols, file is not imported. Excel row number: ",
+    "BimContourCore.Common.Exceptions:UnexpectedIdentifier": "Unexpected identifier",
+    "BimContourCore.Common.Exceptions:ExpressionExpected": "Expression expected",
+    "BimContourCore.Common.Exceptions:UnbalancedParenthesis": "Unbalanced parenthesis",
+    "BimContourCore.Common.Exceptions:UnexpectedStringEnding": "Unexpected string ending",
+    "BimContourCore.Common.Exceptions:UnexpectedDateTimeDelimiter": "Unexpected final date delimiter ('#')",
+    "BimContourCore.Common.Exceptions:IdentifierExpected": "Identifier expected",
+    "BimContourCore.Common.Exceptions:SyntaxError": "Syntax error",
+    "BimContourCore.Common.Exceptions:FunctionRequiredParameters": "The function must have at least two parameters",
+    "BimContourCore.Common.Exceptions:FunctionMaxParameters": "The function has too many parameters"
+  }
+}

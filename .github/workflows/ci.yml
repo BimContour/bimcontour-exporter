@@ -6,16 +6,16 @@ on:
   pull_request:
 
 jobs:
-  test:
+  verify:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Core protocol tests
+      - name: Build add-in and Fluent Storage module
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Configuration Release
+      - name: Runtime smoke checks on .NET Framework 4.8
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\smoke_test.ps1
+      - name: BimContour Storage protocol and formatting tests
         run: dotnet test tests/BimContour.Revit.BiExport.Core.Tests/BimContour.Revit.BiExport.Core.Tests.csproj -c Debug
-      - name: Build R22
-        run: dotnet build src/BimContour.Revit.BiExport.Host/BimContour.Revit.BiExport.Host.csproj -c Debug.R22 -p:DevStamp=1 -p:PublishAddin=false -p:LaunchRevit=false
-      - name: Build R24
-        run: dotnet build src/BimContour.Revit.BiExport.Host/BimContour.Revit.BiExport.Host.csproj -c Release.R24 -p:LaunchRevit=false -p:DeployAddin=false

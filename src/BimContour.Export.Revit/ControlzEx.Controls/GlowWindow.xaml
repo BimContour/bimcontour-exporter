@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="ControlzEx.Controls.GlowWindow" x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controlzEx="clr-namespace:ControlzEx.Controls" x:Name="glowWindow" Title="GlowWindow" Width="4" Height="4" Opacity="0">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Storyboard x:Key="ControlzEx.GlowWindow.OpacityStoryboard">
+        <DoubleAnimation BeginTime="00:00:.2" Storyboard.TargetName="glowWindow" Storyboard.TargetProperty="(UIElement.Opacity)" To="1" Duration="00:00:.3" />
+      </Storyboard>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Control.Template>
+    <ControlTemplate TargetType="{x:Type Window}">
+      <ContentPresenter />
+    </ControlTemplate>
+  </Control.Template>
+  <controlzEx:Glow x:Name="glow" />
+</Window>

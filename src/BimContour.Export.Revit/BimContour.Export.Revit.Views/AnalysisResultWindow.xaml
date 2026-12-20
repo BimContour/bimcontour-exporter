@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.AnalysisResultWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" WindowStartupLocation="CenterScreen" Width="1000" Height="700" ResizeMode="CanResize" xmlns:views="clr-namespace:BimContour.Export.Revit.Views">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="6*" />
+      <ColumnDefinition Width="5" />
+      <ColumnDefinition Width="5*" />
+      <ColumnDefinition Width="5" />
+    </Grid.ColumnDefinitions>
+    <StackPanel Height="50" Orientation="Horizontal">
+      <TextBlock VerticalAlignment="Center">
+        <Run FontSize="20" Text="{Binding Model.Name, Mode=OneWay}" />
+      </TextBlock>
+      <Border Background="#FFD3D3D3" VerticalAlignment="Center" CornerRadius="2" Padding="5,0" Margin="5,0">
+        <TextBlock>
+          <Run FontSize="20" Text="V" />
+          <Run FontSize="20" Text="{Binding Analysis.Version}" />
+        </TextBlock>
+      </Border>
+      <Border Background="#FFD3D3D3" CornerRadius="2" VerticalAlignment="Center" Padding="5,0" Margin="0,0,5,0">
+        <TextBlock>
+          <Run FontSize="20" Text="{Binding Model.Sw, Mode=OneWay}" />
+        </TextBlock>
+      </Border>
+      <TextBlock Text="Описание" VerticalAlignment="Center" />
+    </StackPanel>
+    <TabControl Name="TabControl" Grid.Column="0" Grid.Row="2">
+      <ItemsControl.ItemsSource>
+        <CompositeCollection>
+          <TabItem Name="TabItemElements" Header="Элементы">
+            <StackPanel>
+              <ToolBar>
+                <Button Content="Выбрать элементы" ToolTip="Выбрать элементы" Background="#FFDC143C" Margin="2" Padding="2" />
+                <Button Content="Изолировать элементы" ToolTip="Изолировать элементы" Background="#FFDC143C" Margin="2" Padding="2" />
+                <Button Content="Границы вокруг элементов" ToolTip="Границы вокруг элементов" Background="#FFDC143C" Margin="2" Padding="2" />
+              </ToolBar>
+              <TextBlock Grid.Column="1" Text="{Binding Path=Name}" />
+              <ListBox Name="Instances" ItemsSource="{Binding Path=Analysis.Categoties}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid>
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="1*" />
+                      </Grid.ColumnDefinitions>
+                      <TextBlock Grid.Column="1" Text="{Binding Path=Name}" />
+                      <TextBlock Text="1" Grid.Column="1" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ListBox>
+            </StackPanel>
+          </TabItem>
+          <TabItem Name="TabItemCatalogs" Header="Справочники отбора">
+            <ListBox ItemsSource="{Binding Positions}" SelectedItem="{Binding SelectedPosition, UpdateSourceTrigger=PropertyChanged}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding PositionName}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ListBox>
+          </TabItem>
+        </CompositeCollection>
+      </ItemsControl.ItemsSource>
+    </TabControl>
+    <StackPanel Grid.Column="2" Grid.Row="2">
+      <ListBox ItemsSource="{Binding Elements}" SelectedItem="{Binding SelectedElement}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Name}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+        <FrameworkElement.ContextMenu>
+          <ContextMenu>
+            <MenuItem Header="Выделить" Command="{Binding SelectElementCommand}" />
+          </ContextMenu>
+        </FrameworkElement.ContextMenu>
+      </ListBox>
+    </StackPanel>
+  </Grid>
+</Window>

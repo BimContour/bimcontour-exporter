@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/controlzex/themes/generic.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/mahapps.metro/themes/generic.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/BimContour.Export.Revit;component/materialdesignthemes.wpf/themes/generic.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

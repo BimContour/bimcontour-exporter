@@ -1,0 +1,221 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:circularProgressBar="clr-namespace:MaterialDesignThemes.Wpf.Converters.CircularProgressBar" xmlns:converters="clr-namespace:MaterialDesignThemes.Wpf.Converters" xmlns:transitions="clr-namespace:MaterialDesignThemes.Wpf.Transitions" xmlns:wpf="clr-namespace:MaterialDesignThemes.Wpf">
+  <Style x:Key="MaterialDesignLinearProgressBar" TargetType="{x:Type ProgressBar}">
+    <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Light}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Primary.Light}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary.Dark}" />
+    <Setter Property="Height" Value="4" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ProgressBar}">
+          <FrameworkTemplate.Resources>
+            <ResourceDictionary>
+              <Storyboard x:Key="OnLoaded">
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="TemplateRoot" Storyboard.TargetProperty="(UIElement.Opacity)">
+                  <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                  <EasingDoubleKeyFrame KeyTime="0:0:1" Value="1" />
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="TemplateRoot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                  <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                  <EasingDoubleKeyFrame KeyTime="0:0:1" Value="1" />
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="TemplateRoot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                  <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                  <EasingDoubleKeyFrame KeyTime="0:0:1" Value="1" />
+                </DoubleAnimationUsingKeyFrames>
+              </Storyboard>
+              <Storyboard x:Key="OnLoadedNoAnimation">
+                <DoubleAnimation Storyboard.TargetName="TemplateRoot" Storyboard.TargetProperty="(UIElement.Opacity)" To="1" Duration="0" />
+                <DoubleAnimation Storyboard.TargetName="TemplateRoot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0" />
+                <DoubleAnimation Storyboard.TargetName="TemplateRoot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0" />
+              </Storyboard>
+            </ResourceDictionary>
+          </FrameworkTemplate.Resources>
+          <Grid Name="TemplateRoot" Opacity="0" RenderTransformOrigin="0,0.5">
+            <UIElement.RenderTransform>
+              <TransformGroup>
+                <ScaleTransform ScaleX="0" ScaleY="0" />
+                <SkewTransform />
+                <RotateTransform />
+                <TranslateTransform />
+              </TransformGroup>
+            </UIElement.RenderTransform>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Determinate" />
+                <VisualState x:Name="Indeterminate">
+                  <Storyboard RepeatBehavior="Forever">
+                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Animation" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                      <EasingDoubleKeyFrame KeyTime="0" Value="0.25" />
+                      <EasingDoubleKeyFrame KeyTime="0:0:1" Value="0.25" />
+                      <EasingDoubleKeyFrame KeyTime="0:0:2" Value="0.25" />
+                    </DoubleAnimationUsingKeyFrames>
+                    <PointAnimationUsingKeyFrames Storyboard.TargetName="Animation" Storyboard.TargetProperty="(UIElement.RenderTransformOrigin)">
+                      <EasingPointKeyFrame KeyTime="0" Value="-0.5,0.5" />
+                      <EasingPointKeyFrame KeyTime="0:0:1" Value="0.5,0.5" />
+                      <EasingPointKeyFrame KeyTime="0:0:2" Value="1.5,0.5" />
+                    </PointAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" />
+            <Rectangle Name="PART_Track" />
+            <Grid Name="PART_Indicator" HorizontalAlignment="Left" ClipToBounds="true">
+              <Rectangle Name="Indicator" Fill="{TemplateBinding Control.Foreground}" />
+              <Rectangle Name="Animation" Fill="{TemplateBinding Control.Foreground}" RenderTransformOrigin="0.5,0.5">
+                <UIElement.RenderTransform>
+                  <TransformGroup>
+                    <ScaleTransform />
+                    <SkewTransform />
+                    <RotateTransform />
+                    <TranslateTransform />
+                  </TransformGroup>
+                </UIElement.RenderTransform>
+              </Rectangle>
+            </Grid>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="wpf:TransitionAssist.DisableTransitions" Value="True">
+              <TriggerBase.EnterActions>
+                <BeginStoryboard Name="BeginStoryboardOnLoadedNoAnimation" Storyboard="{StaticResource OnLoadedNoAnimation}" />
+              </TriggerBase.EnterActions>
+              <TriggerBase.ExitActions>
+                <RemoveStoryboard BeginStoryboardName="BeginStoryboardOnLoadedNoAnimation" />
+              </TriggerBase.ExitActions>
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="UIElement.IsVisible" Value="True" />
+                <Condition Property="wpf:TransitionAssist.DisableTransitions" Value="False" />
+              </MultiTrigger.Conditions>
+              <TriggerBase.EnterActions>
+                <BeginStoryboard Name="BeginStoryboardOnLoaded" Storyboard="{StaticResource OnLoaded}" />
+              </TriggerBase.EnterActions>
+              <TriggerBase.ExitActions>
+                <RemoveStoryboard BeginStoryboardName="BeginStoryboardOnLoaded" />
+              </TriggerBase.ExitActions>
+            </MultiTrigger>
+            <Trigger Property="ProgressBar.Orientation" Value="Vertical">
+              <Setter Property="FrameworkElement.LayoutTransform">
+                <Setter.Value>
+                  <RotateTransform Angle="-90" />
+                </Setter.Value>
+              </Setter>
+            </Trigger>
+            <Trigger Property="ProgressBar.IsIndeterminate" Value="true">
+              <Setter TargetName="Indicator" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <circularProgressBar:StartPointConverter x:Key="StartPointConverter" />
+  <circularProgressBar:ArcSizeConverter x:Key="ArcSizeConverter" />
+  <circularProgressBar:ArcEndPointConverter x:Key="ArcEndPointConverter" />
+  <circularProgressBar:RotateTransformCentreConverter x:Key="RotateTransformCentreConverter" />
+  <converters:NotZeroConverter x:Key="NotZeroConverter" />
+  <Style x:Key="MaterialDesignCircularProgressBar" TargetType="{x:Type ProgressBar}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="Foreground" Value="{DynamicResource MaterialDesign.Brush.Primary}" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ProgressBar}">
+          <FrameworkTemplate.Resources>
+            <ResourceDictionary>
+              <Storyboard x:Key="IsIndeterminateStoryboard" RepeatBehavior="Forever" TargetProperty="Angle" TargetName="RotateTransform">
+                <DoubleAnimation From="0" To="359" Duration="0:0:2" />
+              </Storyboard>
+              <Storyboard x:Key="IsFullyIndeterminateStoryboard">
+                <DoubleAnimationUsingKeyFrames RepeatBehavior="Forever" Storyboard.TargetName="FullyIndeterminateGridScaleTransform" Storyboard.TargetProperty="ScaleX">
+                  <SplineDoubleKeyFrame KeyTime="0" Value="0.0" />
+                  <SplineDoubleKeyFrame KeyTime="0:0:1" Value="1.0" />
+                  <SplineDoubleKeyFrame KeyTime="0:0:4" Value="0.0" />
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimation RepeatBehavior="Forever" Storyboard.TargetName="RotateTransform" Storyboard.TargetProperty="Angle" From="00" To="359" Duration="0:0:1.25" />
+              </Storyboard>
+            </ResourceDictionary>
+          </FrameworkTemplate.Resources>
+          <Grid Name="TemplateRoot" ClipToBounds="False">
+            <Grid Name="FullyIndeterminateGrid">
+              <UIElement.RenderTransform>
+                <ScaleTransform x:Name="FullyIndeterminateGridScaleTransform" ScaleX="0" />
+              </UIElement.RenderTransform>
+            </Grid>
+            <Grid Name="PathGrid" Margin="2" />
+            <Canvas>
+              <Ellipse Width="{TemplateBinding FrameworkElement.Width}" Height="{TemplateBinding FrameworkElement.Height}" Fill="{TemplateBinding Control.Background}" />
+              <Path Name="Path" Canvas.Left="2" Canvas.Top="2" RenderTransformOrigin="0, 0" Stroke="{TemplateBinding Control.Foreground}" StrokeThickness="3">
+                <Path.Data>
+                  <PathGeometry>
+                    <PathFigure StartPoint="{Binding ElementName=PathGrid, Path=ActualWidth, Mode=OneWay, Converter={StaticResource StartPointConverter}}">
+                      <ArcSegment SweepDirection="Clockwise" Size="{Binding ElementName=PathGrid, Path=ActualWidth, Mode=OneWay, Converter={StaticResource ArcSizeConverter}}">
+                        <ArcSegment.Point>
+                          <MultiBinding ConverterParameter="{x:Static circularProgressBar:ArcEndPointConverter.ParameterMidPoint}" Converter="{StaticResource ArcEndPointConverter}">
+                            <Binding ElementName="PathGrid" Path="ActualWidth" />
+                            <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding Path="Minimum" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding Path="Maximum" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding ElementName="FullyIndeterminateGridScaleTransform" Path="ScaleX" />
+                          </MultiBinding>
+                        </ArcSegment.Point>
+                      </ArcSegment>
+                      <ArcSegment SweepDirection="Clockwise" Size="{Binding ElementName=PathGrid, Path=ActualWidth, Mode=OneWay, Converter={StaticResource ArcSizeConverter}}">
+                        <ArcSegment.Point>
+                          <MultiBinding Converter="{StaticResource ArcEndPointConverter}">
+                            <Binding ElementName="PathGrid" Path="ActualWidth" />
+                            <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding Path="Minimum" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding Path="Maximum" RelativeSource="{RelativeSource TemplatedParent}" />
+                            <Binding ElementName="FullyIndeterminateGridScaleTransform" Path="ScaleX" />
+                          </MultiBinding>
+                        </ArcSegment.Point>
+                      </ArcSegment>
+                    </PathFigure>
+                  </PathGeometry>
+                </Path.Data>
+                <UIElement.RenderTransform>
+                  <TransformGroup>
+                    <RotateTransform x:Name="RotateTransform" CenterX="{Binding ElementName=PathGrid, Path=ActualWidth, Mode=OneWay, Converter={StaticResource RotateTransformCentreConverter}}" CenterY="{Binding ElementName=PathGrid, Path=ActualWidth, Mode=OneWay, Converter={StaticResource RotateTransformCentreConverter}}" />
+                  </TransformGroup>
+                </UIElement.RenderTransform>
+              </Path>
+            </Canvas>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Value="True" Binding="{Binding IsIndeterminate, RelativeSource={RelativeSource Self}}" />
+                <Condition Value="True" Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
+                <Condition Value="True" Binding="{Binding Value, RelativeSource={RelativeSource Self}, Converter={StaticResource NotZeroConverter}}" />
+              </MultiDataTrigger.Conditions>
+              <TriggerBase.EnterActions>
+                <BeginStoryboard Name="IsIndeterminateStoryboard" Storyboard="{StaticResource IsIndeterminateStoryboard}" />
+              </TriggerBase.EnterActions>
+              <TriggerBase.ExitActions>
+                <RemoveStoryboard BeginStoryboardName="IsIndeterminateStoryboard" />
+              </TriggerBase.ExitActions>
+            </MultiDataTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="ProgressBar.IsIndeterminate" Value="True" />
+                <Condition Property="UIElement.IsVisible" Value="True" />
+                <Condition Property="RangeBase.Value" Value="0" />
+              </MultiTrigger.Conditions>
+              <TriggerBase.EnterActions>
+                <BeginStoryboard Name="IsFullyIndeterminateStoryboard" Storyboard="{StaticResource IsFullyIndeterminateStoryboard}" />
+              </TriggerBase.EnterActions>
+              <TriggerBase.ExitActions>
+                <RemoveStoryboard BeginStoryboardName="IsFullyIndeterminateStoryboard" />
+              </TriggerBase.ExitActions>
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Width" Value="20" />
+  </Style>
+</ResourceDictionary>

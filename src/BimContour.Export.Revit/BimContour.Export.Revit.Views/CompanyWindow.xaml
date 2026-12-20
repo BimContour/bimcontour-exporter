@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.CompanyWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" xmlns:converters="clr-namespace:BimContour.Export.Revit.Utils.Converters" xmlns:utils="clr-namespace:BimContour.Export.Revit.Utils" WindowStartupLocation="CenterScreen" Topmost="True" Width="540" SizeToContent="Height" xmlns:views="clr-namespace:BimContour.Export.Revit.Views" Title="{l:Localization CompanyTitle}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <converters:TruncateStringConverter x:Key="TruncateStringConverter" />
+      <DataTemplate x:Key="CompanyItemTemplate">
+        <TextBlock TextTrimming="CharacterEllipsis" HorizontalAlignment="Stretch" Text="{Binding Name, ConverterParameter={x:Static utils:CompanyNameDisplay.ComboBoxMaxLength}, Converter={StaticResource TruncateStringConverter}}">
+          <FrameworkElement.ToolTip>
+            <ToolTip MaxWidth="400">
+              <TextBlock TextWrapping="Wrap" MaxWidth="400" Text="{Binding PlacementTarget.DataContext.Name, RelativeSource={RelativeSource AncestorType=ToolTip}}" />
+            </ToolTip>
+          </FrameworkElement.ToolTip>
+        </TextBlock>
+      </DataTemplate>
+      <ControlTemplate x:Key="CompanyComboBoxTemplate" TargetType="{x:Type ComboBox}">
+        <Grid>
+          <ToggleButton Name="ToggleButton" Focusable="False" ClickMode="Press" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+            <Control.Template>
+              <ControlTemplate TargetType="{x:Type ToggleButton}">
+                <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="20" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#00FFFFFF" />
+                    <Path Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M0,0 L4,4 L8,0" Stroke="#333" StrokeThickness="1.2" Fill="#00FFFFFF" />
+                  </Grid>
+                </Border>
+              </ControlTemplate>
+            </Control.Template>
+          </ToggleButton>
+          <ContentPresenter Name="ContentSite" IsHitTestVisible="False" Margin="6,2,24,2" VerticalAlignment="Center" HorizontalAlignment="Left" RecognizesAccessKey="True" Content="{TemplateBinding ComboBox.SelectionBoxItem}" ContentTemplate="{TemplateBinding ComboBox.SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemsControl.ItemTemplateSelector}" />
+          <Popup Name="PART_Popup" IsOpen="{TemplateBinding ComboBox.IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+            <Border Background="#FFFFFFFF" BorderBrush="#ABADB3" BorderThickness="1" MaxHeight="{TemplateBinding ComboBox.MaxDropDownHeight}" SnapsToDevicePixels="True" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+              <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" CanContentScroll="True">
+                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+              </ScrollViewer>
+            </Border>
+          </Popup>
+        </Grid>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Margin="0 5">
+    <StackPanel>
+      <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#333" TextAlignment="Center" FontSize="13" Text="{l:Localization CompanyCurrent}" />
+      <StackPanel Margin="20 10">
+        <ComboBox Name="CompaniesComboBox" HorizontalAlignment="Stretch" Background="#FFFFFFFF" BorderBrush="#ABADB3" BorderThickness="1" MaxDropDownHeight="280" Template="{StaticResource CompanyComboBoxTemplate}" ItemTemplate="{StaticResource CompanyItemTemplate}" ItemsSource="{Binding Companies}" SelectedItem="{Binding SelectedCompany}">
+          <ItemsControl.ItemContainerStyle>
+            <Style TargetType="{x:Type ComboBoxItem}">
+              <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+              <Setter Property="Padding" Value="4,2" />
+            </Style>
+          </ItemsControl.ItemContainerStyle>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <Border Margin="0 10 0 10" Width="100" CornerRadius="2" MinWidth="50" MinHeight="30" Cursor="Hand" Background="#eee" MouseLeftButtonUp="Ok_OnMouseLeftButtonUp">
+          <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{l:Localization Ok}" />
+        </Border>
+        <Border Margin="0 10 0 10" Width="100" CornerRadius="2" MinWidth="50" MinHeight="30" Cursor="Hand" Background="#eee" MouseLeftButtonUp="Cancel_OnMouseLeftButtonUp">
+          <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{l:Localization Cancel}" />
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</Window>

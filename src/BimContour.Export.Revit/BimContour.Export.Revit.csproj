@@ -1,0 +1,1057 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>BimContour.Export.Revit</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <NoWarn>CS8632;CS0618;CS0436;CS0649;CS0169;CS0414;CS0109;CS0660;CS0661;CS0659;CS0672;CS0219;CS4014;CS9085;CS1998;CS8500;CS0809;CS1066</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="BimContour.Domain.Shared.JsonLocalization.en.json" />
+    <None Remove="BimContour.Domain.Shared.JsonLocalization.ru.json" />
+    <None Remove="BimContour.Value.Domain.Shared.Localization.en.json" />
+    <None Remove="BimContour.Value.Domain.Shared.Localization.ru.json" />
+    <Compile Remove="JetBrains.Annotations.Source.cs" />
+    <None Remove="MahApps.Metro.Styles.Themes.Theme.Template.xaml" />
+    <None Remove="MahApps.Metro.Styles.Themes.GeneratorParameters.json" />
+    <None Remove="ILLink.Substitutions.xml" />
+    <None Remove="Microsoft.Win32.TaskScheduler.TaskService.bmp" />
+    <None Remove="PdfSharp.Snippets.assets.fonts.Oblivious.ttf" />
+    <None Remove="PdfSharp.Snippets.assets.fonts.xfiles.ttf" />
+    <None Remove="PdfSharp.WPFonts.Fonts.SegoeWP-Black.ttf" />
+    <None Remove="PdfSharp.WPFonts.Fonts.SegoeWP-Bold.ttf" />
+    <None Remove="PdfSharp.WPFonts.Fonts.SegoeWP-Light.ttf" />
+    <None Remove="PdfSharp.WPFonts.Fonts.SegoeWP-Semibold.ttf" />
+    <None Remove="PdfSharp.WPFonts.Fonts.SegoeWP-Semilight.ttf" />
+    <None Remove="PdfSharp.WPFonts.Fonts.SegoeWP.ttf" />
+    <None Remove="System.ComponentModel.Annotations.Resources.System.ComponentModel.Annotations.rd.xml" />
+    <None Remove="System.Linq.Dynamic.Core.xml" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.ar.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.cs.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.de.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.el.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.en-GB.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.en.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.es.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.fa.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.fi.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.fr.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.hi.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.hr.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.hu.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.is.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.it.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.nl.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.pl-PL.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.pt-BR.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.ro-RO.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.ru.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.sk.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.sl.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.sv.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.tr.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.vi.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.zh-Hans.json" />
+    <None Remove="Volo.Abp.Localization.Resources.AbpLocalization.zh-Hant.json" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.BatchSendingLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.CancelLoginLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.DowloadMsiLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.ImportCCLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.ImportCollisionsLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.ImportElementErrorsLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.LoginLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.LogoutLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.SelectCompanyLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.SendDataLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.SendDataWithDetailsLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.SettingsButtonLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.SwitchEnvLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.SwitchLanguageLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Images.UpdateDataLarge.png" />
+    <None Remove="BimContour.Export.Revit.Resources.Pages.logged.html" />
+    <EmbeddedResource Include="BimContour.Domain.Shared.JsonLocalization.en.json" LogicalName="BimContour.Domain.Shared.JsonLocalization.en.json" />
+    <EmbeddedResource Include="BimContour.Domain.Shared.JsonLocalization.ru.json" LogicalName="BimContour.Domain.Shared.JsonLocalization.ru.json" />
+    <EmbeddedResource Include="BimContour.Value.Domain.Shared.Localization.en.json" LogicalName="BimContour.Value.Domain.Shared.Localization.en.json" />
+    <EmbeddedResource Include="BimContour.Value.Domain.Shared.Localization.ru.json" LogicalName="BimContour.Value.Domain.Shared.Localization.ru.json" />
+    <EmbeddedResource Include="JetBrains.Annotations.Source.cs" LogicalName="JetBrains.Annotations.Source.cs" />
+    <EmbeddedResource Include="MahApps.Metro.Styles.Themes.Theme.Template.xaml" LogicalName="MahApps.Metro.Styles.Themes.Theme.Template.xaml" />
+    <EmbeddedResource Include="MahApps.Metro.Styles.Themes.GeneratorParameters.json" LogicalName="MahApps.Metro.Styles.Themes.GeneratorParameters.json" />
+    <EmbeddedResource Include="ILLink.Substitutions.xml" LogicalName="ILLink.Substitutions.xml" />
+    <EmbeddedResource Include="Microsoft.Win32.TaskScheduler.TaskService.bmp" LogicalName="Microsoft.Win32.TaskScheduler.TaskService.bmp" />
+    <EmbeddedResource Include="PdfSharp.Snippets.assets.fonts.Oblivious.ttf" LogicalName="PdfSharp.Snippets.assets.fonts.Oblivious.ttf" />
+    <EmbeddedResource Include="PdfSharp.Snippets.assets.fonts.xfiles.ttf" LogicalName="PdfSharp.Snippets.assets.fonts.xfiles.ttf" />
+    <EmbeddedResource Include="PdfSharp.WPFonts.Fonts.SegoeWP-Black.ttf" LogicalName="PdfSharp.WPFonts.Fonts.SegoeWP-Black.ttf" />
+    <EmbeddedResource Include="PdfSharp.WPFonts.Fonts.SegoeWP-Bold.ttf" LogicalName="PdfSharp.WPFonts.Fonts.SegoeWP-Bold.ttf" />
+    <EmbeddedResource Include="PdfSharp.WPFonts.Fonts.SegoeWP-Light.ttf" LogicalName="PdfSharp.WPFonts.Fonts.SegoeWP-Light.ttf" />
+    <EmbeddedResource Include="PdfSharp.WPFonts.Fonts.SegoeWP-Semibold.ttf" LogicalName="PdfSharp.WPFonts.Fonts.SegoeWP-Semibold.ttf" />
+    <EmbeddedResource Include="PdfSharp.WPFonts.Fonts.SegoeWP-Semilight.ttf" LogicalName="PdfSharp.WPFonts.Fonts.SegoeWP-Semilight.ttf" />
+    <EmbeddedResource Include="PdfSharp.WPFonts.Fonts.SegoeWP.ttf" LogicalName="PdfSharp.WPFonts.Fonts.SegoeWP.ttf" />
+    <EmbeddedResource Include="System.ComponentModel.Annotations.Resources.System.ComponentModel.Annotations.rd.xml" LogicalName="System.ComponentModel.Annotations.Resources.System.ComponentModel.Annotations.rd.xml" />
+    <EmbeddedResource Include="System.Linq.Dynamic.Core.xml" LogicalName="System.Linq.Dynamic.Core.xml" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.ar.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.ar.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.cs.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.cs.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.de.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.de.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.el.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.el.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.en-GB.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.en-GB.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.en.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.en.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.es.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.es.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.fa.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.fa.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.fi.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.fi.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.fr.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.fr.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.hi.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.hi.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.hr.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.hr.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.hu.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.hu.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.is.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.is.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.it.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.it.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.nl.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.nl.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.pl-PL.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.pl-PL.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.pt-BR.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.pt-BR.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.ro-RO.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.ro-RO.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.ru.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.ru.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.sk.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.sk.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.sl.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.sl.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.sv.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.sv.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.tr.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.tr.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.vi.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.vi.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.zh-Hans.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.zh-Hans.json" />
+    <EmbeddedResource Include="Volo.Abp.Localization.Resources.AbpLocalization.zh-Hant.json" LogicalName="Volo.Abp.Localization.Resources.AbpLocalization.zh-Hant.json" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.BatchSendingLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.BatchSendingLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.CancelLoginLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.CancelLoginLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.DowloadMsiLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.DowloadMsiLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.ImportCCLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.ImportCCLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.ImportCollisionsLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.ImportCollisionsLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.ImportElementErrorsLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.ImportElementErrorsLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.LoginLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.LoginLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.LogoutLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.LogoutLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.SelectCompanyLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.SelectCompanyLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.SendDataLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.SendDataLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.SendDataWithDetailsLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.SendDataWithDetailsLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.SettingsButtonLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.SettingsButtonLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.SwitchEnvLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.SwitchEnvLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.SwitchLanguageLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.SwitchLanguageLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Images.UpdateDataLarge.png" LogicalName="BimContour.Export.Revit.Resources.Images.UpdateDataLarge.png" />
+    <EmbeddedResource Include="BimContour.Export.Revit.Resources.Pages.logged.html" LogicalName="BimContour.Export.Revit.Resources.Pages.logged.html" />
+    <Page Remove="BimContour.Export.Revit.Views.Controls\DestinationSelectionControl.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\AnalysisResultUserControl.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\AnalysisResultWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\AnalysisResultWindow2.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\AutoExportHistoryWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\ChangeSettingsExportByScheduleWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\ChangeSettingsWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\ChangeSettingsWindowNoAuth.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\CheckInfoWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\CompanyWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\ComplexCheckResultUserControl.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\DataProjectView.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\MatrixResultUserControl.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\ProgressWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\SelectAnalysisResult.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\SendDataOptionsWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\SendDestinationWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\SetMetaModelInfoWindow.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\SheetFilterRulesEditorControl.xaml" />
+    <Page Remove="BimContour.Export.Revit.Views\SheetFilterSettingsWindow.xaml" />
+    <Page Remove="ControlzEx.Controls\GlowWindow.xaml" />
+    <Page Remove="controlzex\themes\badgedex.xaml" />
+    <Page Remove="controlzex\themes\generic.xaml" />
+    <Page Remove="controlzex\themes\glow.xaml" />
+    <Page Remove="controlzex\themes\tabcontrolex.xaml" />
+    <Page Remove="MahApps.Metro.Controls.Dialogs\InputDialog.xaml" />
+    <Page Remove="MahApps.Metro.Controls.Dialogs\LoginDialog.xaml" />
+    <Page Remove="MahApps.Metro.Controls.Dialogs\MessageDialog.xaml" />
+    <Page Remove="MahApps.Metro.Controls.Dialogs\ProgressDialog.xaml" />
+    <Page Remove="MahApps.Metro.Controls\MetroNavigationWindow.xaml" />
+    <Page Remove="MahApps.Metro.Controls\RevealImage.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\controls.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\groupbox.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\metrowindow.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\statusbar.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\windowbuttoncommands.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\windowbuttons.xaml" />
+    <Page Remove="mahapps.metro\styles\clean\windowcommands.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.buttons.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.calendar.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.checkbox.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.combobox.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.contentcontrol.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.contextmenu.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.datagrid.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.datepicker.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.expander.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.flatbutton.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.flatslider.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.gridsplitter.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.groupbox.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.hyperlink.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.label.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.listbox.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.listview.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.menu.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.menuitem.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.page.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.passwordbox.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.progressbar.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.radiobutton.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.scrollbars.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.shadows.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.shared.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.slider.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.statusbar.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.tabcontrol.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.textblock.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.textbox.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.toolbar.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.tooltip.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.treeview.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.validationerror.xaml" />
+    <Page Remove="mahapps.metro\styles\controls.xaml" />
+    <Page Remove="mahapps.metro\styles\fonts.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.amber.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.blue.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.brown.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.cobalt.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.crimson.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.cyan.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.emerald.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.green.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.indigo.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.lime.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.magenta.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.mauve.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.olive.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.orange.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.pink.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.purple.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.red.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.sienna.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.steel.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.taupe.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.teal.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.violet.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\dark.yellow.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.amber.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.blue.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.brown.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.cobalt.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.crimson.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.cyan.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.emerald.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.green.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.indigo.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.lime.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.magenta.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.mauve.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.olive.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.orange.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.pink.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.purple.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.red.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.sienna.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.steel.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.taupe.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.teal.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.violet.xaml" />
+    <Page Remove="mahapps.metro\styles\themes\light.yellow.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\button.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\colors.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\contextmenu.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\controls.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\expander.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\groupbox.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\listbox.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\menu.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\menuitem.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\metrowindow.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\scrollbar.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\shadows.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\tabcontrol.xaml" />
+    <Page Remove="mahapps.metro\styles\vs\textbox.xaml" />
+    <Page Remove="mahapps.metro\themes\badged.xaml" />
+    <Page Remove="mahapps.metro\themes\colorpicker\colorcanvas.xaml" />
+    <Page Remove="mahapps.metro\themes\colorpicker\colorcomponentslider.xaml" />
+    <Page Remove="mahapps.metro\themes\colorpicker\coloreyedropper.xaml" />
+    <Page Remove="mahapps.metro\themes\colorpicker\colorpalette.xaml" />
+    <Page Remove="mahapps.metro\themes\colorpicker\colorpicker.xaml" />
+    <Page Remove="mahapps.metro\themes\contentcontrolex.xaml" />
+    <Page Remove="mahapps.metro\themes\datetimepicker.xaml" />
+    <Page Remove="mahapps.metro\themes\dialogs\basemetrodialog.xaml" />
+    <Page Remove="mahapps.metro\themes\dropdownbutton.xaml" />
+    <Page Remove="mahapps.metro\themes\flipview.xaml" />
+    <Page Remove="mahapps.metro\themes\flyout.xaml" />
+    <Page Remove="mahapps.metro\themes\flyoutscontrol.xaml" />
+    <Page Remove="mahapps.metro\themes\fonticon.xaml" />
+    <Page Remove="mahapps.metro\themes\generic.xaml" />
+    <Page Remove="mahapps.metro\themes\hamburgermenu.xaml" />
+    <Page Remove="mahapps.metro\themes\hamburgermenutemplate.xaml" />
+    <Page Remove="mahapps.metro\themes\hotkeybox.xaml" />
+    <Page Remove="mahapps.metro\themes\metroanimatedsinglerowtabcontrol.xaml" />
+    <Page Remove="mahapps.metro\themes\metroanimatedtabcontrol.xaml" />
+    <Page Remove="mahapps.metro\themes\metrocontentcontrol.xaml" />
+    <Page Remove="mahapps.metro\themes\metroheader.xaml" />
+    <Page Remove="mahapps.metro\themes\metroprogressbar.xaml" />
+    <Page Remove="mahapps.metro\themes\metrotabcontrol.xaml" />
+    <Page Remove="mahapps.metro\themes\metrotabitem.xaml" />
+    <Page Remove="mahapps.metro\themes\metrowindow.xaml" />
+    <Page Remove="mahapps.metro\themes\numericupdown.xaml" />
+    <Page Remove="mahapps.metro\themes\pivot.xaml" />
+    <Page Remove="mahapps.metro\themes\progressring.xaml" />
+    <Page Remove="mahapps.metro\themes\rangeslider.xaml" />
+    <Page Remove="mahapps.metro\themes\splitbutton.xaml" />
+    <Page Remove="mahapps.metro\themes\splitview.xaml" />
+    <Page Remove="mahapps.metro\themes\thumb.xaml" />
+    <Page Remove="mahapps.metro\themes\tile.xaml" />
+    <Page Remove="mahapps.metro\themes\toggleswitch.xaml" />
+    <Page Remove="mahapps.metro\themes\transitioningcontentcontrol.xaml" />
+    <Page Remove="mahapps.metro\themes\underline.xaml" />
+    <Page Remove="mahapps.metro\themes\windowbuttoncommands.xaml" />
+    <Page Remove="mahapps.metro\themes\windowcommands.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.amber.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.amber.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.amber.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.amber.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.amber.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.amber.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.blue.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.blue.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.blue.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.blue.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.blue.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.blue.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.bluegrey.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.bluegrey.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.bluegrey.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.bluegrey.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.brown.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.brown.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.brown.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.brown.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.cyan.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.cyan.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.cyan.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.cyan.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.cyan.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.cyan.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeporange.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeporange.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeporange.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeporange.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeporange.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeporange.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeppurple.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeppurple.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeppurple.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeppurple.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeppurple.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.deeppurple.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.green.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.green.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.green.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.green.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.green.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.green.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.grey.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.grey.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.grey.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.grey.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.indigo.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.indigo.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.indigo.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.indigo.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.indigo.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.indigo.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightblue.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightblue.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightblue.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightblue.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightblue.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightblue.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightgreen.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightgreen.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightgreen.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightgreen.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightgreen.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lightgreen.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lime.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lime.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lime.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lime.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lime.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.lime.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.orange.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.orange.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.orange.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.orange.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.orange.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.orange.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.pink.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.pink.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.pink.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.pink.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.pink.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.pink.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.purple.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.purple.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.purple.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.purple.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.purple.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.purple.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.red.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.red.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.red.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.red.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.red.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.red.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.teal.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.teal.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.teal.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.teal.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.teal.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.teal.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.yellow.named.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.yellow.named.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.yellow.named.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.yellow.primary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.yellow.secondary.xaml" />
+    <Page Remove="materialdesigncolors\themes\materialdesigncolor.yellow.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.amber.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.blue.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.bluegrey.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.brown.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.cyan.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.deeporange.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.deeppurple.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.green.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.grey.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.indigo.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.lightblue.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.lightgreen.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.lime.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.orange.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.pink.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.purple.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.red.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.teal.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\primary\materialdesigncolor.yellow.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.amber.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.blue.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.cyan.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.deeporange.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.deeppurple.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.green.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.indigo.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.lightblue.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.lightgreen.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.lime.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.orange.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.pink.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.purple.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.red.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.teal.xaml" />
+    <Page Remove="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.yellow.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\generic.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\internal\materialdesigntheme.basethemecolors.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign2.defaults.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.defaults.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.font.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.navigationbar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.navigationdrawer.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.navigationrail.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.slider.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.textblock.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.togglebutton.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesign3.window.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.autosuggestbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.badged.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.button.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.calendar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.card.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.checkbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.chip.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.clock.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.colorpicker.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.combobox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.dark.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.datagrid.combobox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.datagrid.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.datepicker.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.dialoghost.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.expander.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.flipper.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.flipperclassic.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.font.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.gridsplitter.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.groupbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.hyperlink.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.label.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.light.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.listbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.listview.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.menu.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.obsoletebrushes.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.obsoletestyles.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.passwordbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.popupbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.progressbar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.radiobutton.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.ratingbar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.richtextbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.scrollbar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.scrollviewer.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.shadows.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.slider.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.smarthint.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.snackbar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.splitbutton.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.tabcontrol.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.textblock.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.textbox.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.thumb.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.timepicker.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.togglebutton.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.toolbar.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.toolbartray.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.tooltip.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.treelistview.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.treeview.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.validationerrortemplate.xaml" />
+    <Page Remove="materialdesignthemes.wpf\themes\materialdesigntheme.window.xaml" />
+    <Page Remove="resources\progressbar.xaml" />
+    <Page Remove="themes\generic.xaml" />
+    <Page Remove="views\resources\analysisofelementtooltip.xaml" />
+    <Page Remove="views\resources\complexchecktreestyles.xaml" />
+    <Page Remove="views\resources\dataprojecttreeitemsstyle.xaml" />
+    <Page Remove="views\resources\dataprojecttreestyles.xaml" />
+    <Page Remove="views\resources\elementstreestyles.xaml" />
+    <Page Remove="views\resources\exportbyschedulestyles.xaml" />
+    <Page Remove="views\resources\matrixcollisiontreestyles.xaml" />
+    <Page Remove="views\resources\settingscommonstyles.xaml" />
+    <Page Remove="views\resources\bimcontourcolors.xaml" />
+    <Page Remove="views\resources\treeitemtooltip.xaml" />
+    <Page Remove="views\resources\treestyles.xaml" />
+    <Page Include="BimContour.Export.Revit.Views.Controls\DestinationSelectionControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/controls/destinationselectioncontrol.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\AnalysisResultUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/analysisresultusercontrol.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\AnalysisResultWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/analysisresultwindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\AnalysisResultWindow2.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/analysisresultwindow2.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\AutoExportHistoryWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/autoexporthistorywindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\ChangeSettingsExportByScheduleWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/changesettingsexportbyschedulewindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\ChangeSettingsWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/changesettingswindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\ChangeSettingsWindowNoAuth.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/changesettingswindownoauth.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\CheckInfoWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/checkinfowindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\CompanyWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/companywindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\ComplexCheckResultUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/complexcheckresultusercontrol.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\DataProjectView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/dataprojectview.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\MatrixResultUserControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/matrixresultusercontrol.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\ProgressWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/progresswindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\SelectAnalysisResult.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/selectanalysisresult.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\SendDataOptionsWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/senddataoptionswindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\SendDestinationWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/senddestinationwindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\SetMetaModelInfoWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/setmetamodelinfowindow.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\SheetFilterRulesEditorControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/sheetfilterruleseditorcontrol.xaml" />
+    <Page Include="BimContour.Export.Revit.Views\SheetFilterSettingsWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/sheetfiltersettingswindow.xaml" />
+    <Page Include="ControlzEx.Controls\GlowWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controlzex/controls/glowwindow.xaml" />
+    <Page Include="controlzex\themes\badgedex.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controlzex/themes/badgedex.xaml" />
+    <Page Include="controlzex\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controlzex/themes/generic.xaml" />
+    <Page Include="controlzex\themes\glow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controlzex/themes/glow.xaml" />
+    <Page Include="controlzex\themes\tabcontrolex.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controlzex/themes/tabcontrolex.xaml" />
+    <Page Include="MahApps.Metro.Controls.Dialogs\InputDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/controls/dialogs/inputdialog.xaml" />
+    <Page Include="MahApps.Metro.Controls.Dialogs\LoginDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/controls/dialogs/logindialog.xaml" />
+    <Page Include="MahApps.Metro.Controls.Dialogs\MessageDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/controls/dialogs/messagedialog.xaml" />
+    <Page Include="MahApps.Metro.Controls.Dialogs\ProgressDialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/controls/dialogs/progressdialog.xaml" />
+    <Page Include="MahApps.Metro.Controls\MetroNavigationWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/controls/metronavigationwindow.xaml" />
+    <Page Include="MahApps.Metro.Controls\RevealImage.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/controls/revealimage.xaml" />
+    <Page Include="mahapps.metro\styles\clean\controls.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/controls.xaml" />
+    <Page Include="mahapps.metro\styles\clean\groupbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/groupbox.xaml" />
+    <Page Include="mahapps.metro\styles\clean\metrowindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/metrowindow.xaml" />
+    <Page Include="mahapps.metro\styles\clean\statusbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/statusbar.xaml" />
+    <Page Include="mahapps.metro\styles\clean\windowbuttoncommands.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/windowbuttoncommands.xaml" />
+    <Page Include="mahapps.metro\styles\clean\windowbuttons.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/windowbuttons.xaml" />
+    <Page Include="mahapps.metro\styles\clean\windowcommands.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/clean/windowcommands.xaml" />
+    <Page Include="mahapps.metro\styles\controls.buttons.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.buttons.xaml" />
+    <Page Include="mahapps.metro\styles\controls.calendar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.calendar.xaml" />
+    <Page Include="mahapps.metro\styles\controls.checkbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.checkbox.xaml" />
+    <Page Include="mahapps.metro\styles\controls.combobox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.combobox.xaml" />
+    <Page Include="mahapps.metro\styles\controls.contentcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.contentcontrol.xaml" />
+    <Page Include="mahapps.metro\styles\controls.contextmenu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.contextmenu.xaml" />
+    <Page Include="mahapps.metro\styles\controls.datagrid.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.datagrid.xaml" />
+    <Page Include="mahapps.metro\styles\controls.datepicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.datepicker.xaml" />
+    <Page Include="mahapps.metro\styles\controls.expander.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.expander.xaml" />
+    <Page Include="mahapps.metro\styles\controls.flatbutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.flatbutton.xaml" />
+    <Page Include="mahapps.metro\styles\controls.flatslider.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.flatslider.xaml" />
+    <Page Include="mahapps.metro\styles\controls.gridsplitter.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.gridsplitter.xaml" />
+    <Page Include="mahapps.metro\styles\controls.groupbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.groupbox.xaml" />
+    <Page Include="mahapps.metro\styles\controls.hyperlink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.hyperlink.xaml" />
+    <Page Include="mahapps.metro\styles\controls.label.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.label.xaml" />
+    <Page Include="mahapps.metro\styles\controls.listbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.listbox.xaml" />
+    <Page Include="mahapps.metro\styles\controls.listview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.listview.xaml" />
+    <Page Include="mahapps.metro\styles\controls.menu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.menu.xaml" />
+    <Page Include="mahapps.metro\styles\controls.menuitem.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.menuitem.xaml" />
+    <Page Include="mahapps.metro\styles\controls.page.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.page.xaml" />
+    <Page Include="mahapps.metro\styles\controls.passwordbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.passwordbox.xaml" />
+    <Page Include="mahapps.metro\styles\controls.progressbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.progressbar.xaml" />
+    <Page Include="mahapps.metro\styles\controls.radiobutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.radiobutton.xaml" />
+    <Page Include="mahapps.metro\styles\controls.scrollbars.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.scrollbars.xaml" />
+    <Page Include="mahapps.metro\styles\controls.shadows.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.shadows.xaml" />
+    <Page Include="mahapps.metro\styles\controls.shared.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.shared.xaml" />
+    <Page Include="mahapps.metro\styles\controls.slider.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.slider.xaml" />
+    <Page Include="mahapps.metro\styles\controls.statusbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.statusbar.xaml" />
+    <Page Include="mahapps.metro\styles\controls.tabcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.tabcontrol.xaml" />
+    <Page Include="mahapps.metro\styles\controls.textblock.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.textblock.xaml" />
+    <Page Include="mahapps.metro\styles\controls.textbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.textbox.xaml" />
+    <Page Include="mahapps.metro\styles\controls.toolbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.toolbar.xaml" />
+    <Page Include="mahapps.metro\styles\controls.tooltip.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.tooltip.xaml" />
+    <Page Include="mahapps.metro\styles\controls.treeview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.treeview.xaml" />
+    <Page Include="mahapps.metro\styles\controls.validationerror.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.validationerror.xaml" />
+    <Page Include="mahapps.metro\styles\controls.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/controls.xaml" />
+    <Page Include="mahapps.metro\styles\fonts.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/fonts.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.amber.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.amber.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.blue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.blue.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.brown.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.brown.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.cobalt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.cobalt.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.crimson.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.crimson.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.cyan.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.cyan.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.emerald.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.emerald.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.green.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.green.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.indigo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.indigo.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.lime.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.lime.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.magenta.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.magenta.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.mauve.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.mauve.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.olive.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.olive.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.orange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.orange.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.pink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.pink.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.purple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.purple.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.red.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.red.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.sienna.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.sienna.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.steel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.steel.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.taupe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.taupe.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.teal.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.teal.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.violet.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.violet.xaml" />
+    <Page Include="mahapps.metro\styles\themes\dark.yellow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/dark.yellow.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.amber.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.amber.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.blue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.blue.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.brown.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.brown.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.cobalt.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.cobalt.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.crimson.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.crimson.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.cyan.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.cyan.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.emerald.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.emerald.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.green.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.green.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.indigo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.indigo.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.lime.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.lime.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.magenta.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.magenta.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.mauve.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.mauve.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.olive.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.olive.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.orange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.orange.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.pink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.pink.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.purple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.purple.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.red.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.red.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.sienna.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.sienna.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.steel.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.steel.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.taupe.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.taupe.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.teal.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.teal.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.violet.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.violet.xaml" />
+    <Page Include="mahapps.metro\styles\themes\light.yellow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/themes/light.yellow.xaml" />
+    <Page Include="mahapps.metro\styles\vs\button.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/button.xaml" />
+    <Page Include="mahapps.metro\styles\vs\colors.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/colors.xaml" />
+    <Page Include="mahapps.metro\styles\vs\contextmenu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/contextmenu.xaml" />
+    <Page Include="mahapps.metro\styles\vs\controls.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/controls.xaml" />
+    <Page Include="mahapps.metro\styles\vs\expander.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/expander.xaml" />
+    <Page Include="mahapps.metro\styles\vs\groupbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/groupbox.xaml" />
+    <Page Include="mahapps.metro\styles\vs\listbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/listbox.xaml" />
+    <Page Include="mahapps.metro\styles\vs\menu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/menu.xaml" />
+    <Page Include="mahapps.metro\styles\vs\menuitem.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/menuitem.xaml" />
+    <Page Include="mahapps.metro\styles\vs\metrowindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/metrowindow.xaml" />
+    <Page Include="mahapps.metro\styles\vs\scrollbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/scrollbar.xaml" />
+    <Page Include="mahapps.metro\styles\vs\shadows.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/shadows.xaml" />
+    <Page Include="mahapps.metro\styles\vs\tabcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/tabcontrol.xaml" />
+    <Page Include="mahapps.metro\styles\vs\textbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/styles/vs/textbox.xaml" />
+    <Page Include="mahapps.metro\themes\badged.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/badged.xaml" />
+    <Page Include="mahapps.metro\themes\colorpicker\colorcanvas.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/colorpicker/colorcanvas.xaml" />
+    <Page Include="mahapps.metro\themes\colorpicker\colorcomponentslider.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/colorpicker/colorcomponentslider.xaml" />
+    <Page Include="mahapps.metro\themes\colorpicker\coloreyedropper.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/colorpicker/coloreyedropper.xaml" />
+    <Page Include="mahapps.metro\themes\colorpicker\colorpalette.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/colorpicker/colorpalette.xaml" />
+    <Page Include="mahapps.metro\themes\colorpicker\colorpicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/colorpicker/colorpicker.xaml" />
+    <Page Include="mahapps.metro\themes\contentcontrolex.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/contentcontrolex.xaml" />
+    <Page Include="mahapps.metro\themes\datetimepicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/datetimepicker.xaml" />
+    <Page Include="mahapps.metro\themes\dialogs\basemetrodialog.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/dialogs/basemetrodialog.xaml" />
+    <Page Include="mahapps.metro\themes\dropdownbutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/dropdownbutton.xaml" />
+    <Page Include="mahapps.metro\themes\flipview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/flipview.xaml" />
+    <Page Include="mahapps.metro\themes\flyout.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/flyout.xaml" />
+    <Page Include="mahapps.metro\themes\flyoutscontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/flyoutscontrol.xaml" />
+    <Page Include="mahapps.metro\themes\fonticon.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/fonticon.xaml" />
+    <Page Include="mahapps.metro\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/generic.xaml" />
+    <Page Include="mahapps.metro\themes\hamburgermenu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/hamburgermenu.xaml" />
+    <Page Include="mahapps.metro\themes\hamburgermenutemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/hamburgermenutemplate.xaml" />
+    <Page Include="mahapps.metro\themes\hotkeybox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/hotkeybox.xaml" />
+    <Page Include="mahapps.metro\themes\metroanimatedsinglerowtabcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metroanimatedsinglerowtabcontrol.xaml" />
+    <Page Include="mahapps.metro\themes\metroanimatedtabcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metroanimatedtabcontrol.xaml" />
+    <Page Include="mahapps.metro\themes\metrocontentcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metrocontentcontrol.xaml" />
+    <Page Include="mahapps.metro\themes\metroheader.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metroheader.xaml" />
+    <Page Include="mahapps.metro\themes\metroprogressbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metroprogressbar.xaml" />
+    <Page Include="mahapps.metro\themes\metrotabcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metrotabcontrol.xaml" />
+    <Page Include="mahapps.metro\themes\metrotabitem.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metrotabitem.xaml" />
+    <Page Include="mahapps.metro\themes\metrowindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/metrowindow.xaml" />
+    <Page Include="mahapps.metro\themes\numericupdown.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/numericupdown.xaml" />
+    <Page Include="mahapps.metro\themes\pivot.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/pivot.xaml" />
+    <Page Include="mahapps.metro\themes\progressring.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/progressring.xaml" />
+    <Page Include="mahapps.metro\themes\rangeslider.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/rangeslider.xaml" />
+    <Page Include="mahapps.metro\themes\splitbutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/splitbutton.xaml" />
+    <Page Include="mahapps.metro\themes\splitview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/splitview.xaml" />
+    <Page Include="mahapps.metro\themes\thumb.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/thumb.xaml" />
+    <Page Include="mahapps.metro\themes\tile.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/tile.xaml" />
+    <Page Include="mahapps.metro\themes\toggleswitch.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/toggleswitch.xaml" />
+    <Page Include="mahapps.metro\themes\transitioningcontentcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/transitioningcontentcontrol.xaml" />
+    <Page Include="mahapps.metro\themes\underline.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/underline.xaml" />
+    <Page Include="mahapps.metro\themes\windowbuttoncommands.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/windowbuttoncommands.xaml" />
+    <Page Include="mahapps.metro\themes\windowcommands.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mahapps.metro/themes/windowcommands.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.amber.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.amber.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.amber.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.amber.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.amber.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.amber.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.amber.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.amber.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.amber.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.amber.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.amber.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.amber.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.blue.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.blue.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.blue.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.blue.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.blue.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.blue.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.blue.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.blue.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.blue.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.blue.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.blue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.blue.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.bluegrey.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.bluegrey.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.bluegrey.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.bluegrey.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.bluegrey.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.bluegrey.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.bluegrey.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.bluegrey.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.brown.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.brown.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.brown.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.brown.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.brown.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.brown.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.brown.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.brown.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.cyan.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.cyan.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.cyan.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.cyan.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.cyan.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.cyan.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.cyan.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.cyan.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.cyan.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.cyan.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.cyan.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.cyan.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeporange.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeporange.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeporange.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeporange.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeporange.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeporange.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeporange.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeporange.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeporange.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeporange.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeporange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeporange.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeppurple.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeppurple.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeppurple.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeppurple.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeppurple.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeppurple.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeppurple.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeppurple.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeppurple.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeppurple.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.deeppurple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.deeppurple.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.green.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.green.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.green.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.green.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.green.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.green.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.green.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.green.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.green.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.green.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.green.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.green.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.grey.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.grey.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.grey.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.grey.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.grey.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.grey.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.grey.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.grey.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.indigo.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.indigo.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.indigo.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.indigo.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.indigo.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.indigo.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.indigo.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.indigo.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.indigo.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.indigo.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.indigo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.indigo.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightblue.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightblue.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightblue.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightblue.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightblue.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightblue.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightblue.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightblue.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightblue.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightblue.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightblue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightblue.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightgreen.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightgreen.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightgreen.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightgreen.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightgreen.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightgreen.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightgreen.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightgreen.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightgreen.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightgreen.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lightgreen.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lightgreen.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lime.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lime.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lime.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lime.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lime.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lime.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lime.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lime.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lime.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lime.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.lime.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.lime.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.orange.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.orange.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.orange.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.orange.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.orange.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.orange.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.orange.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.orange.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.orange.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.orange.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.orange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.orange.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.pink.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.pink.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.pink.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.pink.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.pink.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.pink.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.pink.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.pink.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.pink.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.pink.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.pink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.pink.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.purple.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.purple.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.purple.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.purple.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.purple.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.purple.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.purple.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.purple.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.purple.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.purple.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.purple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.purple.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.red.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.red.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.red.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.red.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.red.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.red.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.red.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.red.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.red.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.red.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.red.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.red.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.teal.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.teal.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.teal.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.teal.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.teal.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.teal.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.teal.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.teal.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.teal.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.teal.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.teal.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.teal.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.yellow.named.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.yellow.named.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.yellow.named.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.yellow.named.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.yellow.named.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.yellow.named.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.yellow.primary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.yellow.primary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.yellow.secondary.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.yellow.secondary.xaml" />
+    <Page Include="materialdesigncolors\themes\materialdesigncolor.yellow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/materialdesigncolor.yellow.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.amber.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.amber.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.blue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.blue.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.bluegrey.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.bluegrey.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.brown.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.brown.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.cyan.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.cyan.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.deeporange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.deeporange.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.deeppurple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.deeppurple.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.green.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.green.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.grey.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.grey.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.indigo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.indigo.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.lightblue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.lightblue.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.lightgreen.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.lightgreen.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.lime.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.lime.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.orange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.orange.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.pink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.pink.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.purple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.purple.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.red.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.red.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.teal.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.teal.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\primary\materialdesigncolor.yellow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/primary/materialdesigncolor.yellow.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.amber.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.amber.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.blue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.blue.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.cyan.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.cyan.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.deeporange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.deeporange.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.deeppurple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.deeppurple.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.green.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.green.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.indigo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.indigo.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.lightblue.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.lightblue.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.lightgreen.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.lightgreen.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.lime.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.lime.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.orange.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.orange.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.pink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.pink.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.purple.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.purple.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.red.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.red.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.teal.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.teal.xaml" />
+    <Page Include="materialdesigncolors\themes\recommended\secondary\materialdesigncolor.yellow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesigncolors/themes/recommended/secondary/materialdesigncolor.yellow.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/generic.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\internal\materialdesigntheme.basethemecolors.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/internal/materialdesigntheme.basethemecolors.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign2.defaults.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign2.defaults.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.defaults.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.defaults.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.font.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.font.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.navigationbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.navigationbar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.navigationdrawer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.navigationdrawer.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.navigationrail.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.navigationrail.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.slider.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.slider.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.textblock.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.textblock.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.togglebutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.togglebutton.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesign3.window.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesign3.window.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.autosuggestbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.autosuggestbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.badged.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.badged.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.button.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.button.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.calendar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.calendar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.card.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.card.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.checkbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.checkbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.chip.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.chip.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.clock.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.clock.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.colorpicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.colorpicker.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.combobox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.combobox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.dark.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.dark.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.datagrid.combobox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.datagrid.combobox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.datagrid.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.datagrid.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.datepicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.datepicker.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.dialoghost.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.dialoghost.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.expander.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.expander.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.flipper.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.flipper.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.flipperclassic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.flipperclassic.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.font.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.font.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.gridsplitter.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.gridsplitter.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.groupbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.groupbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.hyperlink.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.hyperlink.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.label.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.label.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.light.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.light.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.listbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.listbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.listview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.listview.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.menu.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.menu.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.obsoletebrushes.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.obsoletebrushes.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.obsoletestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.obsoletestyles.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.passwordbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.passwordbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.popupbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.popupbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.progressbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.progressbar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.radiobutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.radiobutton.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.ratingbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.ratingbar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.richtextbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.richtextbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.scrollbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.scrollbar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.scrollviewer.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.scrollviewer.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.shadows.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.shadows.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.slider.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.slider.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.smarthint.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.smarthint.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.snackbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.snackbar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.splitbutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.splitbutton.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.tabcontrol.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.tabcontrol.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.textblock.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.textblock.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.textbox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.textbox.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.thumb.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.thumb.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.timepicker.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.timepicker.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.togglebutton.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.togglebutton.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.toolbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.toolbar.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.toolbartray.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.toolbartray.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.tooltip.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.tooltip.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.treelistview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.treelistview.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.treeview.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.treeview.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.validationerrortemplate.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.validationerrortemplate.xaml" />
+    <Page Include="materialdesignthemes.wpf\themes\materialdesigntheme.window.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="materialdesignthemes.wpf/themes/materialdesigntheme.window.xaml" />
+    <Page Include="resources\progressbar.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="resources/progressbar.xaml" />
+    <Page Include="themes\generic.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="themes/generic.xaml" />
+    <Page Include="views\resources\analysisofelementtooltip.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/analysisofelementtooltip.xaml" />
+    <Page Include="views\resources\complexchecktreestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/complexchecktreestyles.xaml" />
+    <Page Include="views\resources\dataprojecttreeitemsstyle.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/dataprojecttreeitemsstyle.xaml" />
+    <Page Include="views\resources\dataprojecttreestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/dataprojecttreestyles.xaml" />
+    <Page Include="views\resources\elementstreestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/elementstreestyles.xaml" />
+    <Page Include="views\resources\exportbyschedulestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/exportbyschedulestyles.xaml" />
+    <Page Include="views\resources\matrixcollisiontreestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/matrixcollisiontreestyles.xaml" />
+    <Page Include="views\resources\settingscommonstyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/settingscommonstyles.xaml" />
+    <Page Include="views\resources\bimcontourcolors.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/bimcontourcolors.xaml" />
+    <Page Include="views\resources\treeitemtooltip.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/treeitemtooltip.xaml" />
+    <Page Include="views\resources\treestyles.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/resources/treestyles.xaml" />
+    <Resource Remove="mahapps.metro\assets\eyedropper.cur" />
+    <Resource Remove="mahapps.metro\assets\segmdl2.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-black.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-blackitalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-bold.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-bolditalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-italic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-light.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-lightitalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-medium.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-mediumitalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-regular.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-thin.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\roboto-thinitalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\robotocondensed-bold.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\robotocondensed-bolditalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\robotocondensed-italic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\robotocondensed-light.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\robotocondensed-lightitalic.ttf" />
+    <Resource Remove="materialdesignthemes.wpf\resources\roboto\robotocondensed-regular.ttf" />
+    <Resource Remove="resources\icons\apllyfiltertoview.png" />
+    <Resource Remove="resources\icons\createdirectshapetoselect.png" />
+    <Resource Remove="resources\icons\cropbybox.png" />
+    <Resource Remove="resources\icons\cropbypoint.png" />
+    <Resource Remove="resources\icons\currentdocelement.png" />
+    <Resource Remove="resources\icons\deletealldirectshapes.png" />
+    <Resource Remove="resources\icons\deletedirectshapetoselect.png" />
+    <Resource Remove="resources\icons\linkdocumentelement.png" />
+    <Resource Remove="resources\icons\notprocessed.png" />
+    <Resource Remove="resources\icons\processed.png" />
+    <Resource Remove="resources\icons\removefilter.png" />
+    <Resource Remove="resources\icons\savestatuses.png" />
+    <Resource Remove="resources\icons\selectelements.png" />
+    <Resource Include="mahapps.metro\assets\eyedropper.cur" LogicalName="mahapps.metro/assets/eyedropper.cur" />
+    <Resource Include="mahapps.metro\assets\segmdl2.ttf" LogicalName="mahapps.metro/assets/segmdl2.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-black.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-black.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-blackitalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-blackitalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-bold.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-bold.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-bolditalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-bolditalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-italic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-italic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-light.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-light.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-lightitalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-lightitalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-medium.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-medium.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-mediumitalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-mediumitalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-regular.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-regular.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-thin.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-thin.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\roboto-thinitalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/roboto-thinitalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\robotocondensed-bold.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/robotocondensed-bold.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\robotocondensed-bolditalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/robotocondensed-bolditalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\robotocondensed-italic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/robotocondensed-italic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\robotocondensed-light.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/robotocondensed-light.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\robotocondensed-lightitalic.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/robotocondensed-lightitalic.ttf" />
+    <Resource Include="materialdesignthemes.wpf\resources\roboto\robotocondensed-regular.ttf" LogicalName="materialdesignthemes.wpf/resources/roboto/robotocondensed-regular.ttf" />
+    <Resource Include="resources\icons\apllyfiltertoview.png" LogicalName="resources/icons/apllyfiltertoview.png" />
+    <Resource Include="resources\icons\createdirectshapetoselect.png" LogicalName="resources/icons/createdirectshapetoselect.png" />
+    <Resource Include="resources\icons\cropbybox.png" LogicalName="resources/icons/cropbybox.png" />
+    <Resource Include="resources\icons\cropbypoint.png" LogicalName="resources/icons/cropbypoint.png" />
+    <Resource Include="resources\icons\currentdocelement.png" LogicalName="resources/icons/currentdocelement.png" />
+    <Resource Include="resources\icons\deletealldirectshapes.png" LogicalName="resources/icons/deletealldirectshapes.png" />
+    <Resource Include="resources\icons\deletedirectshapetoselect.png" LogicalName="resources/icons/deletedirectshapetoselect.png" />
+    <Resource Include="resources\icons\linkdocumentelement.png" LogicalName="resources/icons/linkdocumentelement.png" />
+    <Resource Include="resources\icons\notprocessed.png" LogicalName="resources/icons/notprocessed.png" />
+    <Resource Include="resources\icons\processed.png" LogicalName="resources/icons/processed.png" />
+    <Resource Include="resources\icons\removefilter.png" LogicalName="resources/icons/removefilter.png" />
+    <Resource Include="resources\icons\savestatuses.png" LogicalName="resources/icons/savestatuses.png" />
+    <Resource Include="resources\icons\selectelements.png" LogicalName="resources/icons/selectelements.png" />
+    <Page Remove="MahApps.Metro.Styles.Themes.Theme.Template.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Numerics" />
+    <Reference Include="NLog">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\third_party\runtime\NLog.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
+    <Reference Include="System.ValueTuple" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Loader">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\third_party\reference\System.Runtime.Loader.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\third_party\runtime\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Compile Remove="System.Runtime.CompilerServices\Unsafe.cs" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="2024.3.60" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="2024.3.60" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BimContour.Exporter.addin">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

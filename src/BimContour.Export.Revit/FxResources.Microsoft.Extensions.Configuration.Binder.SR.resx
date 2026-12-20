@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Error_ParameterHasNoMatchingConfig" xml:space="preserve"><value>Cannot create instance of type '{0}' because parameter '{1}' has no matching config. Each parameter in the constructor that does not have a default value must have a corresponding config entry.</value></data>
+  <data name="Error_ConstructorParametersDoNotMatchProperties" xml:space="preserve"><value>Cannot create instance of type '{0}' because one or more parameters cannot be bound to. Constructor parameters must have corresponding properties. Fields are not supported. Missing properties are: '{1}'</value></data>
+  <data name="Error_ParameterBeingBoundToIsUnnamed" xml:space="preserve"><value>Cannot create instance of type '{0}' because one or more parameters are unnamed.</value></data>
+  <data name="Error_FailedToActivate" xml:space="preserve"><value>Failed to create instance of type '{0}'.</value></data>
+  <data name="Error_MultipleParameterizedConstructors" xml:space="preserve"><value>Cannot create instance of type '{0}' because it has multiple public parameterized constructors.</value></data>
+  <data name="Error_MissingPublicInstanceConstructor" xml:space="preserve"><value>Cannot create instance of type '{0}' because it is missing a public instance constructor.</value></data>
+  <data name="Error_UnsupportedMultidimensionalArray" xml:space="preserve"><value>Cannot create instance of type '{0}' because multidimensional arrays are not supported.</value></data>
+  <data name="Error_MissingConfig" xml:space="preserve"><value>'{0}' was set on the provided {1}, but the following properties were not found on the instance of {2}: {3}</value></data>
+  <data name="Error_CannotBindToConstructorParameter" xml:space="preserve"><value>Cannot create instance of type '{0}' because one or more parameters cannot be bound to. Constructor parameters cannot be declared as in, out, or ref. Invalid parameters are: '{1}'</value></data>
+  <data name="Error_FailedBinding" xml:space="preserve"><value>Failed to convert configuration value '{0}' at '{1}' to type '{2}'.</value></data>
+  <data name="Error_CannotActivateAbstractOrInterface" xml:space="preserve"><value>Cannot create instance of type '{0}' because it is either abstract or an interface.</value></data>
+  <data name="Error_GeneralErrorWhenBinding" xml:space="preserve"><value>'{0}' was set and binding has failed. The likely cause is an invalid configuration value.</value></data>
+  </root>

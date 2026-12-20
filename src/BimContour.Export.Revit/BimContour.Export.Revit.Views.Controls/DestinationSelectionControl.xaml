@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="BimContour.Export.Revit.Views.Controls.DestinationSelectionControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:dest="clr-namespace:BimContour.Export.Revit.Models.Destinations" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" xmlns:controls="clr-namespace:BimContour.Export.Revit.Views.Controls">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../Resources/BimContourColors.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <BooleanToVisibilityConverter x:Key="BoolVis" />
+      <Style x:Key="DestTreeExpanderStyle" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type ToggleButton}">
+              <Border Background="#00FFFFFF" Width="16" Height="16">
+                <Path Name="ExpandPath" Width="8" Height="8" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M2,0 L6,4 L2,8" Fill="{StaticResource gray400}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                  <Setter TargetName="ExpandPath" Property="Path.Data" Value="M0,2 L4,6 L8,2" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="DestTreeViewItemStyle" TargetType="{x:Type TreeViewItem}">
+        <Setter Property="TreeViewItem.IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type TreeViewItem}">
+              <StackPanel>
+                <Border Name="Bd" Height="33" Background="{TemplateBinding Control.Background}" Padding="0,0,10,0" SnapsToDevicePixels="True">
+                  <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="16" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ToggleButton Name="Expander" ClickMode="Press" VerticalAlignment="Center" Style="{StaticResource DestTreeExpanderStyle}" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <ContentPresenter Name="PART_Header" Grid.Column="1" Margin="4,0,0,0" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" ContentSource="Header" />
+                  </Grid>
+                </Border>
+                <ItemsPresenter Name="ItemsHost" Margin="16,0,0,0" Visibility="Collapsed" />
+              </StackPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="ItemsControl.HasItems" Value="False">
+                  <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
+                </Trigger>
+                <Trigger Property="TreeViewItem.IsExpanded" Value="True">
+                  <Setter TargetName="ItemsHost" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#F7F8FA" />
+                </Trigger>
+                <Trigger Property="TreeViewItem.IsSelected" Value="True">
+                  <Setter TargetName="Bd" Property="Border.Background" Value="#F0F2F5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <ControlTemplate x:Key="DestPickerCompactTemplate" TargetType="{x:Type ToggleButton}">
+        <Border Background="{TemplateBinding Control.Background}" CornerRadius="2" Padding="6,2">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Margin="0,0,6,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource secondary400}" Text="{Binding DisplayText}" />
+            <Path Grid.Column="1" Width="9" Height="5" VerticalAlignment="Center" Stretch="Uniform" Data="M4.04169,3.1436 L7.18532,0 L8.0835,0.898175 L4.04169,4.94 L0,0.898175 L0.898102,0" Fill="{StaticResource secondary400}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+      <ControlTemplate x:Key="InfoIcon" TargetType="{x:Type ContentControl}">
+        <Path Width="13" Height="13" Stretch="Uniform" Fill="{TemplateBinding Control.Foreground}" Data="M6.5,13 C2.91015,13 0,10.0898 0,6.5 C0,2.91015 2.91015,0 6.5,0 C10.0898,0 13,2.91015 13,6.5 C13,10.0898 10.0898,13 6.5,13 M6.5,11.7 C9.37189,11.7 11.7,9.37189 11.7,6.5 C11.7,3.62812 9.37189,1.3 6.5,1.3 C3.62812,1.3 1.3,3.62812 1.3,6.5 C1.3,9.37189 3.62812,11.7 6.5,11.7 M5.85,3.25 L7.15,3.25 L7.15,4.55 L5.85,4.55 L5.85,3.25 M5.85,5.85 L7.15,5.85 L7.15,9.75 L5.85,9.75 L5.85,5.85" />
+      </ControlTemplate>
+      <ControlTemplate x:Key="DestPickerSendTemplate" TargetType="{x:Type ToggleButton}">
+        <Border Background="{TemplateBinding Control.Background}" CornerRadius="2" Padding="10,0">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Path Grid.Column="0" Width="13" Height="13" Margin="0,0,8,0" VerticalAlignment="Center" Stretch="Uniform" Data="M0.722222,1.44444 L12.2778,1.44444 L12.2778,0 L0.722222,0 L0.722222,1.44444 M12.2778,4.33333 L0.722222,4.33333 L0.722222,2.88889 L12.2778,2.88889 L12.2778,4.33333 M0,5.77778 L5.05556,5.77778 L5.05556,7.22222 L7.94444,7.22222 L7.94444,5.77778 L13,5.77778 L13,12.2778 C13,12.6767 12.6767,13 12.2778,13 L0.722222,13 C0.323353,13 0,12.6767 0,12.2778 L0,5.77778 M9.38889,7.22222 L9.38889,8.66667 L3.61111,8.66667 L3.61111,7.22222 L1.44444,7.22222 L1.44444,11.5556 L11.5556,11.5556 L11.5556,7.22222 L9.38889,7.22222" Fill="{StaticResource gray300}" />
+            <TextBlock Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource secondary400}" Text="{Binding DisplayText}" />
+            <Path Grid.Column="2" Width="9" Height="5" VerticalAlignment="Center" Stretch="Uniform" Data="M4.04169,3.1436 L7.18532,0 L8.0835,0.898175 L4.04169,4.94 L0,0.898175 L0.898102,0" Fill="{StaticResource secondary400}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <ItemsControl HorizontalContentAlignment="Stretch" ItemsSource="{Binding Pickers}">
+    <ItemsControl.ItemTemplate>
+      <DataTemplate>
+        <Grid HorizontalAlignment="Stretch">
+          <FrameworkElement.Style>
+            <Style TargetType="{x:Type Grid}">
+              <Setter Property="Height" Value="24" />
+              <Setter Property="Margin" Value="0" />
+              <Style.Triggers>
+                <DataTrigger Value="True" Binding="{Binding ShowUseDefaultCheckbox}">
+                  <Setter Property="Height" Value="Auto" />
+                  <Setter Property="Margin" Value="0,0,0,24" />
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </FrameworkElement.Style>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" SharedSizeGroup="SettingsLabel" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Name="HeaderLabel" Orientation="Horizontal" Visibility="{Binding ShowHeader, Converter={StaticResource BoolVis}}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type StackPanel}">
+                <Setter Property="Grid.Row" Value="0" />
+                <Setter Property="Grid.Column" Value="0" />
+                <Setter Property="Margin" Value="30,0,10,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Style.Triggers>
+                  <DataTrigger Value="True" Binding="{Binding ShowUseDefaultCheckbox}">
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+            <TextBlock Foreground="{StaticResource gray400}" VerticalAlignment="Center" Text="{Binding HeaderText}" />
+            <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="6,0,0,0" Cursor="Help" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000">
+              <FrameworkElement.ToolTip>
+                <ToolTip MaxWidth="320">
+                  <TextBlock TextWrapping="Wrap" Text="{l:Localization DestExistingModelInFolderTooltip}" />
+                </ToolTip>
+              </FrameworkElement.ToolTip>
+              <ContentControl Template="{StaticResource InfoIcon}" Foreground="{StaticResource secondary400}" />
+            </Border>
+          </StackPanel>
+          <ToggleButton Name="PickerToggle" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="{StaticResource gray100}" BorderThickness="0" Cursor="Hand" IsChecked="{Binding IsPopupOpen, Mode=TwoWay}">
+            <FrameworkElement.Style>
+              <Style TargetType="{x:Type ToggleButton}">
+                <Setter Property="Grid.Row" Value="0" />
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="Height" Value="22" />
+                <Setter Property="Template" Value="{StaticResource DestPickerCompactTemplate}" />
+                <Style.Triggers>
+                  <DataTrigger Value="False" Binding="{Binding ShowHeader}">
+                    <Setter Property="Grid.Column" Value="0" />
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                  </DataTrigger>
+                  <DataTrigger Value="True" Binding="{Binding ShowUseDefaultCheckbox}">
+                    <Setter Property="Grid.Row" Value="1" />
+                    <Setter Property="Grid.Column" Value="0" />
+                    <Setter Property="Grid.ColumnSpan" Value="2" />
+                    <Setter Property="Height" Value="32" />
+                    <Setter Property="Template" Value="{StaticResource DestPickerSendTemplate}" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </FrameworkElement.Style>
+          </ToggleButton>
+          <Popup Placement="Bottom" StaysOpen="False" AllowsTransparency="False" PopupAnimation="None" IsOpen="{Binding IsPopupOpen, Mode=TwoWay}" PlacementTarget="{Binding ElementName=PickerToggle}">
+            <Border MaxHeight="300" Background="#FFFFFFFF" BorderBrush="#D0D3D9" BorderThickness="1" Padding="8" IsHitTestVisible="True" MinWidth="{Binding ActualWidth, ElementName=PickerToggle}">
+              <DockPanel LastChildFill="True">
+                <CheckBox DockPanel.Dock="Top" Margin="0,0,0,4" HorizontalAlignment="Left" Cursor="Hand" Content="{l:Localization DestPathNotSet}" IsChecked="{Binding IsNoPathSelected, Mode=TwoWay}" />
+                <TreeView BorderThickness="0" Background="#00FFFFFF" Padding="0" MaxHeight="240" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource DestTreeViewItemStyle}" ItemsSource="{Binding TreeRoots}" SelectedItemChanged="TreeView_OnSelectedItemChanged">
+                  <FrameworkElement.Resources>
+                    <ResourceDictionary>
+                      <HierarchicalDataTemplate x:Key="{DataTemplateKey {x:Type dest:DestinationTreeNode}}" DataType="{x:Type dest:DestinationTreeNode}" ItemsSource="{Binding Children}">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <Path Stretch="Uniform" VerticalAlignment="Center" Fill="{StaticResource gray400}">
+                            <FrameworkElement.Style>
+                              <Style TargetType="{x:Type Path}">
+                                <Setter Property="Width" Value="13" />
+                                <Setter Property="Height" Value="12" />
+                                <Setter Property="Data" Value="M1.3,1.3 L1.3,10.4 L11.7,10.4 L11.7,2.6 L6.23077,2.6 L4.93076,1.3 L1.3,1.3 M6.76923,1.3 L12.35,1.3 C12.709,1.3 13,1.59102 13,1.95 L13,11.05 C13,11.409 12.709,11.7 12.35,11.7 L0.65,11.7 C0.291018,11.7 0,11.409 0,11.05 L0,0.65 C0,0.291018 0.291018,0 0.65,0 L5.46923,0 L6.76923,1.3" />
+                                <Style.Triggers>
+                                  <DataTrigger Value="True" Binding="{Binding IsProject}">
+                                    <Setter Property="Width" Value="13" />
+                                    <Setter Property="Height" Value="15" />
+                                    <Setter Property="Data" Value="M12.0143,9.57358 L12.8344,10.0656 C12.9959,10.1626 13.0482,10.3721 12.9514,10.5336 C12.9225,10.5816 12.8824,10.6218 12.8344,10.6506 L6.85095,14.2406 C6.63497,14.3703 6.36503,14.3703 6.14905,14.2406 L0.165652,10.6506 C0.00411823,10.5537 -0.0482597,10.3442 0.0486579,10.1826 C0.0774665,10.1346 0.11764,10.0944 0.165652,10.0656 L0.985696,9.57358 L6.50003,12.8822 L12.0143,9.57358 M12.0143,6.36732 L12.8344,6.85938 C12.9959,6.95632 13.0482,7.16582 12.9514,7.32736 C12.9225,7.37538 12.8824,7.41557 12.8344,7.44435 L6.50003,11.2449 L0.165652,7.44435 C0.00411823,7.34741 -0.0482597,7.13792 0.0486579,6.97638 C0.0774665,6.92835 0.11764,6.88817 0.165652,6.85938 L0.985696,6.36732 L6.50003,9.67591 L12.0143,6.36732 M6.85095,0.0972109 L12.8344,3.68723 C12.9959,3.78415 13.0482,3.99367 12.9514,4.15521 C12.9225,4.20322 12.8824,4.2434 12.8344,4.2722 L6.50003,8.07278 L0.165652,4.2722 C0.00411823,4.17528 -0.0482597,3.96576 0.0486579,3.80423 C0.0774665,3.75622 0.11764,3.71604 0.165652,3.68723 L6.14905,0.0972109 C6.36503,-0.0324036 6.63497,-0.0324036 6.85095,0.0972109 M6.50003,1.47774 L2.33002,3.97972 L6.50003,6.48173 L10.67,3.97972 L6.50003,1.47774" />
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </FrameworkElement.Style>
+                          </Path>
+                          <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" LineHeight="16" TextTrimming="CharacterEllipsis" Foreground="{StaticResource secondary400}" Text="{Binding Name}" />
+                        </StackPanel>
+                      </HierarchicalDataTemplate>
+                    </ResourceDictionary>
+                  </FrameworkElement.Resources>
+                </TreeView>
+              </DockPanel>
+            </Border>
+          </Popup>
+          <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="10,10,0,0" Content="{l:Localization DestUseDefaultPath}" IsChecked="{Binding UseDefaultPath, Mode=TwoWay}" Visibility="{Binding ShowUseDefaultCheckbox, Converter={StaticResource BoolVis}}" />
+        </Grid>
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+  </ItemsControl>
+</UserControl>

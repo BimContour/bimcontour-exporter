@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="BimContour.Export.Revit.Views.ChangeSettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:converters="clr-namespace:BimContour.Export.Revit.Utils.Converters" xmlns:utils="clr-namespace:BimContour.Export.Revit.Utils" xmlns:l="clr-namespace:BimContour.Export.Revit.Localization" xmlns:behaviors="clr-namespace:BimContour.Export.Revit.Behaviors" xmlns:controls="clr-namespace:BimContour.Export.Revit.Views.Controls" WindowStartupLocation="CenterScreen" Topmost="True" SizeToContent="WidthAndHeight" ResizeMode="NoResize" xmlns:views="clr-namespace:BimContour.Export.Revit.Views" Title="{l:Localization SettingsTitle}" Loaded="Window_Loaded">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Resources/SettingsCommonStyles.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+      <converters:BoolInvertToVisibilityConverter x:Key="BoolInvertToVisibilityConverter" />
+      <Style x:Key="{x:Type PasswordBox}" TargetType="{x:Type PasswordBox}">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="{StaticResource gray200}" />
+        <Setter Property="Foreground" Value="{StaticResource secondary400}" />
+      </Style>
+      <Style x:Key="SettingsComboBoxStyle" TargetType="{x:Type ComboBox}">
+        <Style.Triggers>
+          <Trigger Property="ComboBox.IsEditable" Value="False">
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBox}">
+                  <Grid>
+                    <Border Name="Bd" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" />
+                    <ToggleButton Name="DropDownToggle" Background="#00FFFFFF" BorderThickness="0" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Grid Margin="6,0,25,0">
+                      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" Content="{TemplateBinding ComboBox.SelectionBoxItem}" />
+                    </Grid>
+                    <Path Width="8" Height="5" IsHitTestVisible="False" Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Fill" Data="M0.94,0 L4,3.05333 L7.06,0 L8,0.94 L4,4.94 L0,0.94 L0.94,0" Fill="{StaticResource secondary400}" />
+                    <Popup Name="PART_Popup" IsOpen="{TemplateBinding ComboBox.IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                      <Border Background="#FFFFFFFF" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="1" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                        <ItemsPresenter />
+                      </Border>
+                    </Popup>
+                  </Grid>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Name="RootGrid" Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid Row="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <TextBlock Foreground="{StaticResource secondary400}" FontSize="24" Text="{l:Localization MainSettings}" />
+      <CheckBox HorizontalAlignment="Left" Grid.Row="1" Margin="5 10 0 10" IsChecked="{Binding SettingsStorage.Export.OverrideGlobalSettings, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization SettingsRewriteGlobal}" />
+      <TabControl Name="MainTabControl" Grid.Row="2" HorizontalAlignment="Stretch" Style="{StaticResource SettingsTabControlStyle}" Margin="0 0 0 10" Background="#00FFFFFF" BorderThickness="0" ItemContainerStyle="{StaticResource SettingsTabItemStyle}">
+        <TabItem>
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8 0">
+              <Path Width="16" Height="13" Margin="5 0" Stretch="Fill" Data="M11.2583,0 L15.0111,6.49999 L11.2583,13 L3.75277,13 L0,6.49999 L3.75277,0 L11.2583,0 M10.4704,1.36465 L4.54065,1.36465 L1.57576,6.49999 L4.54065,11.6354 L10.4704,11.6354 L13.4353,6.49999 L10.4704,1.36465 M5.20884,3.88662 L6.39063,3.2043 L9.80225,9.11335 L8.62046,9.79568 L5.20884,3.88662" Style="{StaticResource TabHeaderIconPathStyle}" />
+              <TextBlock VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Style="{StaticResource TabHeaderTextStyle}" Text="{l:Localization TabLocalSettings}" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <Grid Margin="34 20 34 16" IsSharedSizeScope="True">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" SharedSizeGroup="SettingsLabel" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="24" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+              <RowDefinition Height="24" />
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization SettingsViewName}" />
+            <TextBox Grid.Row="0" Grid.Column="1" Padding="6 2" Height="22" Text="{Binding SettingsStorage.Export.BatchExportViewName}" />
+            <CheckBox HorizontalAlignment="Left" Grid.Row="1" Grid.Column="0" Margin="0 0 10 0" Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibilityConverter}}" IsChecked="{Binding SettingsStorage.Export.LoadPersonalCompany}" Content="{l:Localization LoadPersonalCompanies}" />
+            <CheckBox HorizontalAlignment="Left" Grid.Row="2" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.DeleteDetached, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization SettingsDeleteDetached}" />
+            <CheckBox HorizontalAlignment="Left" Grid.Row="3" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.DeleteUserName, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization SettingsDeleteUserName}" />
+            <CheckBox HorizontalAlignment="Left" Grid.Row="4" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.AllowRetryModelSend, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization AllowRetryModelSend}" />
+            <controls:DestinationSelectionControl Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Panel.ZIndex="2" Visibility="{Binding DestinationDefaults.IsVisible, Converter={StaticResource BoolToVisibilityConverter}}" DataContext="{Binding DestinationDefaults}" />
+            <CheckBox HorizontalAlignment="Left" Grid.Row="6" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.SaveLocal, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization SettingsSaveExportModelLocal}" />
+            <StackPanel Grid.Row="7" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0 0 10 0">
+              <CheckBox HorizontalAlignment="Left" VerticalAlignment="Center" IsChecked="{Binding SettingsStorage.Export.AutoStartEnabled, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization AutoStartEnabled}" />
+              <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="6,0,0,0" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000">
+                <FrameworkElement.ToolTip>
+                  <utils:CenterBelowToolTip Style="{StaticResource SettingsInfoToolTipStyle}">
+                    <TextBlock Style="{StaticResource SettingsInfoToolTipTextStyle}" Text="{l:Localization AutoStartEnabledTooltip}" />
+                  </utils:CenterBelowToolTip>
+                </FrameworkElement.ToolTip>
+                <ContentControl Template="{StaticResource InfoIcon}" Foreground="{StaticResource secondary400}" />
+              </Border>
+            </StackPanel>
+            <TextBlock Grid.Row="8" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization LocalPathToSaveExportModel}" />
+            <Button Grid.Row="8" Grid.Column="1" Style="{StaticResource SettingsBrowseFolderButtonStyle}" Content="{l:Localization SelectFolderForExportedModel}" Click="SelectFolder_OnClick" />
+            <Grid Row="9" Column="0" ColumnSpan="2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+              </Grid.ColumnDefinitions>
+              <CheckBox HorizontalAlignment="Left" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.IsWorker, UpdateSourceTrigger=PropertyChanged}" Content="{l:Localization IsWorker}" />
+              <PasswordBox Grid.Column="1" Padding="6 2" Width="Auto" Height="22" Visibility="{Binding SettingsStorage.Export.IsWorker, Converter={StaticResource BoolToVisibilityConverter}}" behaviors:PasswordBoxBindingBehavior.Password="{Binding SettingsStorage.Instance.Auth.PersonalAccessToken}" />
+            </Grid>
+            <TextBlock Grid.Row="10" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization SettingsExportAllSheetsOnBatchExport}" />
+            <Border Grid.Row="10" Grid.Column="1" Padding="6 2" Height="22" HorizontalAlignment="Stretch" CornerRadius="2" Cursor="Hand" Background="{StaticResource gray100}" MouseLeftButtonUp="OpenSheetFilterSettings_OnMouseLeftButtonUp">
+              <TextBlock Foreground="{StaticResource secondary400}" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" Text="{l:Localization SettingsSheetFilterOpenButton}" />
+            </Border>
+          </Grid>
+        </TabItem>
+        <TabItem>
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8 0">
+              <Path Width="14" Height="13" Margin="5 0" Stretch="Fill" Data="M0,6.49999 C0,5.91699 0.0739794,5.35125 0.21307,4.81169 C0.948326,4.8498 1.67818,4.48383 2.07156,3.80248 C2.46464,3.12165 2.41702,2.30731 2.01721,1.68978 C2.8213,0.899596 3.8226,0.309466 4.94053,0 C5.27513,0.655848 5.957,1.10496 6.7438,1.10496 C7.5306,1.10496 8.21246,0.655848 8.54709,0 C9.66501,0.309466 10.6663,0.899596 11.4704,1.68978 C11.0706,2.30731 11.0229,3.12165 11.416,3.80248 C11.8094,4.48383 12.5393,4.8498 13.2746,4.81169 C13.4136,5.35125 13.4876,5.91699 13.4876,6.49999 C13.4876,7.08299 13.4136,7.64873 13.2746,8.1883 C12.5393,8.1502 11.8094,8.51618 11.416,9.19751 C11.0229,9.87836 11.0706,10.6927 11.4704,11.3102 C10.6663,12.1004 9.66501,12.6905 8.54709,13 C8.21246,12.3442 7.5306,11.895 6.7438,11.895 C5.957,11.895 5.27513,12.3442 4.94053,13 C3.8226,12.6905 2.8213,12.1004 2.01721,11.3102 C2.41702,10.6927 2.46464,9.87836 2.07156,9.19751 C1.67818,8.51618 0.948326,8.1502 0.21307,8.1883 C0.0739794,7.64873 0,7.08299 0,6.49999 M3.23962,8.52313 C3.66455,9.25915 3.78636,10.1053 3.62019,10.8995 C3.8952,11.0952 4.18793,11.2648 4.49467,11.4056 C5.0995,10.8642 5.89354,10.5463 6.7438,10.5463 C7.59406,10.5463 8.38807,10.8642 8.99292,11.4056 C9.29963,11.2648 9.59238,11.0952 9.86739,10.8995 C9.70122,10.1053 9.82302,9.25915 10.248,8.52313 C10.6729,7.78718 11.3448,7.25867 12.1156,7.00544 C12.131,6.83833 12.1388,6.6698 12.1388,6.49999 C12.1388,6.33025 12.131,6.16165 12.1156,5.99461 C11.3448,5.74138 10.6729,5.21287 10.248,4.47686 C9.82302,3.74087 9.70122,2.89474 9.86739,2.1005 C9.59238,1.90482 9.29963,1.73527 8.99292,1.59436 C8.38807,2.13584 7.59406,2.45372 6.7438,2.45372 C5.89354,2.45372 5.0995,2.13584 4.49467,1.59436 C4.18793,1.73527 3.8952,1.90482 3.62019,2.1005 C3.78636,2.89474 3.66455,3.74087 3.23962,4.47686 C2.8147,5.21287 2.14287,5.74138 1.37203,5.99461 C1.35656,6.16165 1.34876,6.33025 1.34876,6.49999 C1.34876,6.6698 1.35656,6.83833 1.37203,7.00544 C2.14287,7.25867 2.8147,7.78718 3.23962,8.52313 M6.7438,8.52313 C5.62642,8.52313 4.72066,7.61737 4.72066,6.49999 C4.72066,5.38268 5.62642,4.47686 6.7438,4.47686 C7.86118,4.47686 8.76694,5.38268 8.76694,6.49999 C8.76694,7.61737 7.86118,8.52313 6.7438,8.52313 M6.7438,7.17437 C7.11626,7.17437 7.41818,6.87245 7.41818,6.49999 C7.41818,6.12753 7.11626,5.82561 6.7438,5.82561 C6.37134,5.82561 6.06942,6.12753 6.06942,6.49999 C6.06942,6.87245 6.37134,7.17437 6.7438,7.17437" Style="{StaticResource TabHeaderIconPathStyle}" />
+              <TextBlock VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Style="{StaticResource TabHeaderTextStyle}" Text="{l:Localization TabGeneralSettings}" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="34 20 34 0">
+            <Border Visibility="{Binding SettingsStorage.Export.OverrideGlobalSettings, Converter={StaticResource BoolInvertToVisibilityConverter}}">
+              <StackPanel>
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportRevitLinks}" Content="{l:Localization SettingsExportRevitLinks}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportLinkedSheets}" Content="{l:Localization SettingsExportLinkedSheets}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportRooms}" Content="{l:Localization SettingsExportRooms}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportMepSpaces}" Content="{l:Localization SettingsExportMepSpaces}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportCameras}" Content="{l:Localization SettingsExportCameras}" />
+              </StackPanel>
+            </Border>
+            <Border Visibility="{Binding SettingsStorage.Export.OverrideGlobalSettings, Converter={StaticResource BoolToVisibilityConverter}}">
+              <StackPanel>
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportRevitLinks}" Content="{l:Localization SettingsExportRevitLinks}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportLinkedSheets}" Content="{l:Localization SettingsExportLinkedSheets}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportRooms}" Content="{l:Localization SettingsExportRooms}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportMepSpaces}" Content="{l:Localization SettingsExportMepSpaces}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportCameras}" Content="{l:Localization SettingsExportCameras}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </TabItem>
+        <TabItem>
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8 0">
+              <Path Width="15" Height="8" Margin="5 0" Stretch="Fill" Style="{StaticResource TabHeaderIconPathStyle}">
+                <Path.Data>
+                  <GeometryGroup>
+                    <PathGeometry Figures="M8 1V0H7V1H1V4H2V2H7V4H8V2H13V4H14V1H8Z" />
+                    <PathGeometry Figures="M1.5 8C1.10218 8 0.720644 7.84196 0.43934 7.56066C0.158035 7.27936 0 6.89782 0 6.5C0 6.10218 0.158035 5.72064 0.43934 5.43934C0.720644 5.15804 1.10218 5 1.5 5C1.89782 5 2.27936 5.15804 2.56066 5.43934C2.84196 5.72064 3 6.10218 3 6.5C3 6.89782 2.84196 7.27936 2.56066 7.56066C2.27936 7.84196 1.89782 8 1.5 8ZM1.5 6C1.36739 6 1.24021 6.05268 1.14645 6.14645C1.05268 6.24021 1 6.36739 1 6.5C1 6.63261 1.05268 6.75979 1.14645 6.85355C1.24021 6.94732 1.36739 7 1.5 7C1.63261 7 1.75979 6.94732 1.85355 6.85355C1.94732 6.75979 2 6.63261 2 6.5C2 6.36739 1.94732 6.24021 1.85355 6.14645C1.75979 6.05268 1.63261 6 1.5 6ZM7.5 8C7.10218 8 6.72064 7.84196 6.43934 7.56066C6.15804 7.27936 6 6.89782 6 6.5C6 6.10218 6.15804 5.72064 6.43934 5.43934C6.72064 5.15804 7.10218 5 7.5 5C7.89782 5 8.27936 5.15804 8.56066 5.43934C8.84196 5.72064 9 6.10218 9 6.5C9 6.89782 8.84196 7.27936 8.56066 7.56066C8.27936 7.84196 7.89782 8 7.5 8ZM7.5 6C7.36739 6 7.24021 6.05268 7.14645 6.14645C7.05268 6.24021 7 6.36739 7 6.5C7 6.63261 7.05268 6.75979 7.14645 6.85355C7.24021 6.94732 7.36739 7 7.5 7C7.63261 7 7.75979 6.94732 7.85355 6.85355C7.94732 6.75979 8 6.63261 8 6.5C8 6.36739 7.94732 6.24021 7.85355 6.14645C7.75979 6.05268 7.63261 6 7.5 6ZM13.5 8C13.1022 8 12.7206 7.84196 12.4393 7.56066C12.158 7.27936 12 6.89782 12 6.5C12 6.10218 12.158 5.72064 12.4393 5.43934C12.7206 5.15804 13.1022 5 13.5 5C13.8978 5 14.2794 5.15804 14.5607 5.43934C14.842 5.72064 15 6.10218 15 6.5C15 6.89782 14.842 7.27936 14.5607 7.56066C14.2794 7.84196 13.8978 8 13.5 8ZM13.5 6C13.3674 6 13.2402 6.05268 13.1464 6.14645C13.0527 6.24021 13 6.36739 13 6.5C13 6.63261 13.0527 6.75979 13.1464 6.85355C13.2402 6.94732 13.3674 7 13.5 7C13.6326 7 13.7598 6.94732 13.8536 6.85355C13.94732 6.75979 14 6.63261 14 6.5C14 6.36739 13.9473 6.24021 13.8536 6.14645C13.7598 6.05268 13.6326 6 13.5 6Z" />
+                  </GeometryGroup>
+                </Path.Data>
+              </Path>
+              <TextBlock VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Style="{StaticResource TabHeaderTextStyle}" Text="{l:Localization TabParameterManagement}" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="34 20 34 0">
+            <Border Visibility="{Binding SettingsStorage.Export.OverrideGlobalSettings, Converter={StaticResource BoolInvertToVisibilityConverter}}">
+              <StackPanel>
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.SystemParametersExportFirst}" Content="{l:Localization SettingsSystemParametersExportFirst}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportEmptyParameters}" Content="{l:Localization ExportEmptyParameters}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportIFCMaterialsAreaAndVolume}" Content="{l:Localization SettingExportIFCMaterialsAreaAndVolume}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.UseExportParamsRules}" Content="{l:Localization SettingsUseParamRules}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportEnclosingStructureRoomBelonging}" Content="{l:Localization SettingsExportEnclosingStructureRoomBelonging}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportElementsRoomBelonging}" Content="{l:Localization SettingsExportElementsRoomBelonging}" />
+                <CheckBox HorizontalAlignment="Left" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportFamilyInstanceRoomBelonging}" Content="{l:Localization SettingsExportFamilyInstanceRoomBelonging}" />
+              </StackPanel>
+            </Border>
+            <Border Visibility="{Binding SettingsStorage.Export.OverrideGlobalSettings, Converter={StaticResource BoolToVisibilityConverter}}">
+              <StackPanel>
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.SystemParametersExportFirst}" Content="{l:Localization SettingsSystemParametersExportFirst}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportEmptyParameters}" Content="{l:Localization ExportEmptyParameters}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportIFCMaterialsAreaAndVolume}" Content="{l:Localization SettingExportIFCMaterialsAreaAndVolume}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.UseExportParamRules}" Content="{l:Localization SettingsUseParamRules}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportEnclosingStructureRoomBelonging}" Content="{l:Localization SettingsExportEnclosingStructureRoomBelonging}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportElementsRoomBelonging}" Content="{l:Localization SettingsExportElementsRoomBelonging}" />
+                <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Export.ExportFamilyInstanceRoomBelonging}" Content="{l:Localization SettingsExportFamilyInstanceRoomBelonging}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </TabItem>
+        <TabItem>
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8 0">
+              <Path Width="13" Height="10" Margin="5 0" Stretch="Fill" Data="M7,1 L7,0 L6,0 L6,1 L0,7 L0,10 L1,10 L1,8 L6,8 L6,10 L7,10 L7,8 L12,8 L12,10 L13,10 L13,7 L7,1" Style="{StaticResource TabHeaderIconPathStyle}" />
+              <TextBlock VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Style="{StaticResource TabHeaderTextStyle}" Text="{l:Localization TabGeometryManagement}" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel>
+            <Border Margin="34 20 34 0" Visibility="{Binding SettingsStorage.Export.OverrideGlobalSettings, Converter={StaticResource BoolInvertToVisibilityConverter}}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="0 0 10 0" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportSolidRebar}" Content="{l:Localization SettingsExportSolidRebar}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="1" Grid.Column="0" Margin="0 0 10 0" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportCurveRebar}" Content="{l:Localization SettingsExportLineRebar}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="2" Grid.Column="0" Margin="0 0 10 0" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.SimplifyComplexGeometry}" Content="{l:Localization SettingsSimplify}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="3" Grid.Column="0" Margin="0 0 10 0" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportOnlyVisibleGeometry}" Content="{l:Localization ExportOnlyVisibleGeometry}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="4" Grid.Column="0" Margin="0 0 10 0" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportEdges}" Content="{l:Localization ExportEdges}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="5" Grid.Column="0" Margin="0 0 10 0" IsEnabled="False" IsChecked="{Binding Company.GlobalSettings.Export.Revit.ExportMepHighDetail}" Content="{l:Localization SettingsExportMepHighDetail}" />
+                <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="30 0 0 0">
+                  <TextBlock VerticalAlignment="Center" Text="{l:Localization MinSolidVolumeToExport}" />
+                  <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="6,0,0,0" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000">
+                    <FrameworkElement.ToolTip>
+                      <utils:CenterBelowToolTip Style="{StaticResource SettingsInfoToolTipStyle}">
+                        <TextBlock Style="{StaticResource SettingsInfoToolTipTextStyle}" Text="{l:Localization MinSolidVolumeToExportTooltip}" />
+                      </utils:CenterBelowToolTip>
+                    </FrameworkElement.ToolTip>
+                    <ContentControl Template="{StaticResource InfoIcon}" Foreground="{StaticResource secondary400}" />
+                  </Border>
+                  <TextBox Margin="10 0 0 0" Padding="6 2" Height="22" MinWidth="160" IsEnabled="False" Text="{Binding Company.GlobalSettings.Export.Revit.MinSolidVolumeToExport, StringFormat='{}{0:0.##############}'}" />
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Border Margin="34 20 34 0" Visibility="{Binding SettingsStorage.Export.OverrideGlobalSettings, Converter={StaticResource BoolToVisibilityConverter}}">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="24" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <CheckBox HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.ExportSolidRebar}" Content="{l:Localization SettingsExportSolidRebar}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="1" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.ExportCurveRebar}" Content="{l:Localization SettingsExportLineRebar}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="2" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.SimplifyComplexGeometry}" Content="{l:Localization SettingsSimplify}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="3" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.ExportOnlyVisibleGeometry}" Content="{l:Localization ExportOnlyVisibleGeometry}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="4" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.ExportEdges}" Content="{l:Localization ExportEdges}" />
+                <CheckBox HorizontalAlignment="Left" Grid.Row="5" Grid.Column="0" Margin="0 0 10 0" IsChecked="{Binding SettingsStorage.Export.ExportMepHighDetail}" Content="{l:Localization SettingsExportMepHighDetail}" />
+                <StackPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="30 0 0 0">
+                  <TextBlock VerticalAlignment="Center" Text="{l:Localization MinSolidVolumeToExport}" />
+                  <Border Background="#00FFFFFF" VerticalAlignment="Center" Margin="6,0,0,0" ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="60000">
+                    <FrameworkElement.ToolTip>
+                      <utils:CenterBelowToolTip Style="{StaticResource SettingsInfoToolTipStyle}">
+                        <TextBlock Style="{StaticResource SettingsInfoToolTipTextStyle}" Text="{l:Localization MinSolidVolumeToExportTooltip}" />
+                      </utils:CenterBelowToolTip>
+                    </FrameworkElement.ToolTip>
+                    <ContentControl Template="{StaticResource InfoIcon}" Foreground="{StaticResource secondary400}" />
+                  </Border>
+                  <TextBox Margin="10 0 0 0" Padding="6 2" Height="24" MinWidth="160" Text="{Binding SettingsStorage.Export.MinSolidVolumeToExport, StringFormat='{}{0:0.##############}'}" PreviewTextInput="TextBox_PreviewTextInput" DataObject.Pasting="TextBox_Pasting" />
+                  <Button Style="{StaticResource SettingsLinkButtonStyle}" Content="{l:Localization ResetMinSolidVolumeToDefault}" Command="{Binding ResetMinSolidVolumeCommand}" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </TabItem>
+        <TabItem>
+          <HeaderedContentControl.Header>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8 0">
+              <Path Width="14" Height="15" Margin="5 0" Stretch="Fill" Data="M6.3,2.85711 L4.2,2.85711 L7,0 L9.8,2.85711 L7.7,2.85711 L7.7,6.02136 C7.175,6.34993 6.706,6.75706 6.3,7.22849 L6.3,2.85711 M14,7.14277 L11.2,4.28566 L11.2,6.4285 C9.98414,6.37748 8.7959,6.8073 7.88301,7.62836 C6.97012,8.44942 6.40304,9.59834 6.3,10.8356 C5.77513,11.0257 5.34555,11.4205 5.10543,11.9333 C4.8653,12.4461 4.83422,13.0351 5.019,13.5713 C5.20535,14.1068 5.59221,14.5452 6.09476,14.7902 C6.59731,15.0352 7.17457,15.0669 7.7,14.8784 C8.22441,14.6876 8.65351,14.2928 8.89354,13.7802 C9.13356,13.2676 9.16501,12.6789 8.981,12.1427 C8.771,11.5284 8.295,11.0499 7.7,10.8356 C8.029,7.97848 10.829,7.83562 11.165,7.83562 L11.165,9.97846 L14,7.14277 M6.041,7.5642 C5.11224,6.83267 3.97326,6.43355 2.8,6.4285 L2.8,4.28566 L0,7.14277 L2.8,9.99988 L2.8,7.85705 C3.738,7.87848 4.641,8.21419 5.348,8.85704 C5.523,8.3999 5.754,7.96419 6.041,7.5642" Style="{StaticResource TabHeaderIconPathStyle}" />
+              <TextBlock VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Style="{StaticResource TabHeaderTextStyle}" Text="{l:Localization TabProxySettings}" />
+            </StackPanel>
+          </HeaderedContentControl.Header>
+          <StackPanel Margin="34 20 34 0">
+            <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Instance.Proxy.EnableProxy}" Content="{l:Localization EnableProxy}" />
+            <CheckBox HorizontalAlignment="Left" IsChecked="{Binding SettingsStorage.Instance.Proxy.UseSystemCredentials}" Content="{l:Localization UseSystemCredentials}" />
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="24" />
+                <RowDefinition Height="24" />
+                <RowDefinition Height="24" />
+                <RowDefinition Height="24" />
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Grid.Row="0" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization ProxyAuthProvider}" />
+              <Border BorderBrush="{StaticResource gray200}" Grid.Row="0" Grid.Column="1" BorderThickness="0,0,0,1" Height="22" VerticalAlignment="Top" SnapsToDevicePixels="True">
+                <ComboBox Style="{StaticResource SettingsComboBoxStyle}" Height="22" Margin="0" Padding="6,0" VerticalContentAlignment="Center" BorderThickness="0" Background="{StaticResource gray100}" HorizontalAlignment="Stretch" ItemsSource="{Binding AuthProviders}" SelectedItem="{Binding SettingsStorage.Instance.Proxy.AuthProvider}" />
+              </Border>
+              <TextBlock Grid.Row="1" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization ProxyUrl}" />
+              <TextBox Grid.Row="1" Grid.Column="1" Height="22" Padding="6 2" HorizontalAlignment="Stretch" Text="{Binding SettingsStorage.Instance.Proxy.ProxyUrl}" />
+              <TextBlock Grid.Row="2" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization ProxyUserName}" />
+              <TextBox Grid.Row="2" Grid.Column="1" Height="22" Padding="6 2" HorizontalAlignment="Stretch" Text="{Binding SettingsStorage.Instance.Proxy.UserName}" />
+              <TextBlock Grid.Row="3" Grid.Column="0" Margin="30 0 10 0" VerticalAlignment="Center" Text="{l:Localization ProxyPassword}" />
+              <PasswordBox Grid.Row="3" Grid.Column="1" Height="22" Padding="6 2" HorizontalAlignment="Stretch" behaviors:PasswordBoxBindingBehavior.Password="{Binding SettingsStorage.Instance.Proxy.Password}" />
+            </Grid>
+          </StackPanel>
+        </TabItem>
+      </TabControl>
+    </Grid>
+    <Grid Row="1" Margin="0,12,0,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <Button Style="{StaticResource SettingsFooterOutlineButtonStyle}" Margin="0,0,10,0" Content="{l:Localization SettingsDiscard}" Click="Cancel_OnMouseLeftButtonUp" />
+        <Button Style="{StaticResource SettingsFooterPrimaryButtonStyle}" Content="{l:Localization SettingsSave}" Click="Ok_OnMouseLeftButtonUp" />
+      </StackPanel>
+      <TextBlock Grid.Column="1" Foreground="{StaticResource gray400}" FontSize="11" VerticalAlignment="Center" Opacity="0.9" Text="{Binding PluginVersionText}" />
+    </Grid>
+  </Grid>
+</Window>

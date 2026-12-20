@@ -1,0 +1,8 @@
+<Project>
+  <!-- Standalone recovered add-in: opt out of the repository-wide package/hot-reload settings
+       used by the BimContour.Revit.BiExport host integration projects. -->
+  <PropertyGroup>
+    <_RecoveredAddinTree>true</_RecoveredAddinTree>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+  </PropertyGroup>
+</Project>

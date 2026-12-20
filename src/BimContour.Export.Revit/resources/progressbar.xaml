@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style x:Key="Progress" TargetType="{x:Type ProgressBar}">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ProgressBar}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="{TemplateBinding RangeBase.Value}" />
+              <ColumnDefinition Width="100*" />
+            </Grid.ColumnDefinitions>
+            <Border Height="2" Grid.ColumnSpan="2">
+              <UIElement.RenderTransform>
+                <ScaleTransform CenterX="0" CenterY="0.5" ScaleX="{Binding Percent}" />
+              </UIElement.RenderTransform>
+              <Border.Background>
+                <LinearGradientBrush>
+                  <GradientStop x:Name="Stop1" Offset="0" Color="#7755ff" />
+                  <GradientStop x:Name="Stop2" Offset="1" Color="DodgerBlue" />
+                </LinearGradientBrush>
+              </Border.Background>
+              <FrameworkElement.Triggers>
+                <EventTrigger RoutedEvent="Window.Loaded">
+                  <EventTrigger.Actions>
+                    <BeginStoryboard>
+                      <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                        <ColorAnimation Storyboard.TargetName="Stop1" AutoReverse="True" Storyboard.TargetProperty="Color" From="DarkMagenta" To="DodgerBlue" Duration="0:0:0.8" />
+                        <ColorAnimation Storyboard.TargetName="Stop2" AutoReverse="True" Storyboard.TargetProperty="Color" From="DodgerBlue" To="DarkMagenta" Duration="0:0:0.5" />
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </EventTrigger.Actions>
+                </EventTrigger>
+              </FrameworkElement.Triggers>
+            </Border>
+            <Border Visibility="Collapsed" Grid.Column="1" Background="#FFFFFFFF" VerticalAlignment="Stretch" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="ProgressBar.IsIndeterminate" Value="true">
+              <Setter Property="Visibility" Value="Visible" />
+              <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

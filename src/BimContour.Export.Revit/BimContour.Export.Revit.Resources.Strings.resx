@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SheetFilterConditionNotStartsWith" xml:space="preserve"><value>Не начинается на</value></data>
+  <data name="CollisionTypeFilter" xml:space="preserve"><value>Фильтр по типу проверки</value></data>
+  <data name="DescriptionColumn" xml:space="preserve"><value>Описание</value></data>
+  <data name="EmptyAttributeValue" xml:space="preserve"><value>(пусто)</value></data>
+  <data name="ResponsibleLabel" xml:space="preserve"><value>Ответственный</value></data>
+  <data name="AutoStartEnabledTooltip" xml:space="preserve"><value>Разрешает агенту BimContourCore автоматически запускать Revit по расписанию экспорта, если программа закрыта. Без этой настройки автоэкспорт работает только при уже открытом Revit.</value></data>
+  <data name="ControlPointColumn" xml:space="preserve"><value>Контрольная точка</value></data>
+  <data name="AttributeFilter" xml:space="preserve"><value>Фильтр по атрибутам</value></data>
+  <data name="AutoStartEnabled" xml:space="preserve"><value>Разрешить автозапуск Revit</value></data>
+  <data name="Active" xml:space="preserve"><value>Активный</value></data>
+  <data name="SettingsExportRevitLinks" xml:space="preserve"><value>Экспортировать элементы из связанных файлов</value></data>
+  <data name="SelectAnalysis" xml:space="preserve"><value>Выбрать анализ</value></data>
+  <data name="Medium" xml:space="preserve"><value>Средний</value></data>
+  <data name="TabProxySettings" xml:space="preserve"><value>Настройки прокси</value></data>
+  <data name="SettingsSystemParametersExportFirst" xml:space="preserve"><value>При дублировании экспортируются системные параметры</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="TabParameterManagement" xml:space="preserve"><value>Управление параметрами</value></data>
+  <data name="GetDataModelServer" xml:space="preserve"><value>Адрес сервера данных и моделей</value></data>
+  <data name="IntersectionMinimumDistance" xml:space="preserve"><value>Минимальное расстояние</value></data>
+  <data name="ModelNotSavedBeforeSend" xml:space="preserve"><value>Модель не сохранена. Перед отправкой сохраните файл (Файл → Сохранить).</value></data>
+  <data name="ImportSelectProject" xml:space="preserve"><value>Выбор проекта</value></data>
+  <data name="BtnSendWithDetailsDesc" xml:space="preserve"><value>Отправка модели или её части на платформу BimContourCore c деталями</value></data>
+  <data name="SettingsSheetFilterIconTooltipSchedule" xml:space="preserve"><value>Выгружать листы в PDF вместе с моделью. Листы связанных файлов — по общей настройке в параметрах экспорта.</value></data>
+  <data name="ImportSelectVersionAnalysis" xml:space="preserve"><value>Выбор версии анализа</value></data>
+  <data name="MainSettings" xml:space="preserve"><value>Основные настройки</value></data>
+  <data name="DestSendToFolderInValue" xml:space="preserve"><value>в Value</value></data>
+  <data name="SelectProjectOrFolder" xml:space="preserve"><value>Выберите проект или папку</value></data>
+  <data name="SettingsSheetFilterRulesTitle" xml:space="preserve"><value>Фильтрация листов при пакетном экспорте</value></data>
+  <data name="SheetFilterConditionEquals" xml:space="preserve"><value>Равно</value></data>
+  <data name="TabGeometryManagement" xml:space="preserve"><value>Управление геометрией</value></data>
+  <data name="ProxyUrl" xml:space="preserve"><value>Адрес прокси сервера</value></data>
+  <data name="ModelElementsData" xml:space="preserve"><value>Данные элементов модели</value></data>
+  <data name="BtnImportCollisionMatrix" xml:space="preserve"><value>Импорт
+коллизий</value></data>
+  <data name="BtnSend" xml:space="preserve"><value>Отправить
+данные</value></data>
+  <data name="BtnExit" xml:space="preserve"><value>Выход</value></data>
+  <data name="BtnAuth" xml:space="preserve"><value>Авторизация</value></data>
+  <data name="CompanyNotSelected" xml:space="preserve"><value>Компания не выбрана</value></data>
+  <data name="SettingsSheetFilterValueOrTooltip" xml:space="preserve"><value>Несколько значений через |</value></data>
+  <data name="ProxyUserName" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="SheetFilterConditionNotGreater" xml:space="preserve"><value>Не больше</value></data>
+  <data name="SheetFilterConditionLess" xml:space="preserve"><value>Меньше</value></data>
+  <data name="ColorSelected" xml:space="preserve"><value>Окрасить выделенные</value></data>
+  <data name="ModelServerNowUpdate" xml:space="preserve"><value>Сервер моделей обновляется или недоступен. Повторите отправку модели позже.</value></data>
+  <data name="CommentLabel" xml:space="preserve"><value>Комментарий</value></data>
+  <data name="RemoveFilterFromView" xml:space="preserve"><value>Убрать фильтр с вида</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Отсутствующие элементы</value></data>
+  <data name="NotLevel" xml:space="preserve"><value>Без привязки к уровню</value></data>
+  <data name="NoValidConflicts" xml:space="preserve"><value>Для выбранных элементов дерева не найдено ни одного конфликта или все элементы найденных конфликтов не найдены или были удалены.</value></data>
+  <data name="PositionNameColumn" xml:space="preserve"><value>Название позиции</value></data>
+  <data name="GetProjectsNotPossible" xml:space="preserve"><value>Не удалось получить проекты для выбранной компании</value></data>
+  <data name="MetadataError" xml:space="preserve"><value>Ошибка при получении метаданных элемента</value></data>
+  <data name="ProgressStatusExporting" xml:space="preserve"><value>Извлекаем данные</value></data>
+  <data name="ByIntersection" xml:space="preserve"><value>Пересечение внешних оболочек</value></data>
+  <data name="LoadPersonalCompanies" xml:space="preserve"><value>Загружать персональные компании</value></data>
+  <data name="CollisionVolumeLabel" xml:space="preserve"><value>Объем коллизии (м3)</value></data>
+  <data name="PersonalAccessToken" xml:space="preserve"><value>Personal Access Token</value></data>
+  <data name="CheckInfoTitle" xml:space="preserve"><value>Информация о проверке</value></data>
+  <data name="SettingsExportLinkedSheets" xml:space="preserve"><value>Экспортировать листы из связанных файлов</value></data>
+  <data name="SettingsSaveExportModelLocal" xml:space="preserve"><value>Сохранять модель локально</value></data>
+  <data name="ExportOnlyElementsWithVisibleGeometry" xml:space="preserve"><value>Экспортировать только элементы с видимой геометрией</value></data>
+  <data name="ImportAnalysisTitle" xml:space="preserve"><value>Импорт анализа</value></data>
+  <data name="DestSendToFolderInControl" xml:space="preserve"><value>в Control</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>BimContourCore - Настройки</value></data>
+  <data name="SettingsExportLineRebar" xml:space="preserve"><value>Экспортировать упрощенную геометрию арматуры</value></data>
+  <data name="DestSendToFolder" xml:space="preserve"><value>Отправить в папку</value></data>
+  <data name="DestExistingModelInFolderTooltip" xml:space="preserve"><value>Путь подставляется сам, если модель уже в папке проекта. Иначе можно выбрать папку вручную — это необязательно. Дубликат не создаётся.</value></data>
+  <data name="SettingsSheetFilterRemoveRule" xml:space="preserve"><value>Удалить правило</value></data>
+  <data name="BtnCancelAuth" xml:space="preserve"><value>Отмена
+авторизации</value></data>
+  <data name="DestUpload" xml:space="preserve"><value>Загрузить</value></data>
+  <data name="SettingsExportEnclosingStructureRoomBelonging" xml:space="preserve"><value>Экспортировать принадлежность огр. структур к помещениям</value></data>
+  <data name="BtnCompanyDesc" xml:space="preserve"><value>Выбор компании для отправки модели</value></data>
+  <data name="CollisionCheckTypeLabel" xml:space="preserve"><value>Тип проверки</value></data>
+  <data name="ExportEdges" xml:space="preserve"><value>Экспортировать рёбра</value></data>
+  <data name="DestDefaultPath" xml:space="preserve"><value>Путь по умолчанию</value></data>
+  <data name="SelectElements" xml:space="preserve"><value>Выделить элементы</value></data>
+  <data name="NoDescription" xml:space="preserve"><value>нет описания</value></data>
+  <data name="SettingsDeleteUserName" xml:space="preserve"><value>Удалять из названия модели имя пользователя</value></data>
+  <data name="BtnImport" xml:space="preserve"><value>Импорт ошибок
+параметров</value></data>
+  <data name="ProgressTitle" xml:space="preserve"><value>BimContourCore - Экспорт элементов...</value></data>
+  <data name="TestNameColumn" xml:space="preserve"><value>Название теста</value></data>
+  <data name="Intersection" xml:space="preserve"><value>Пересечение в 3D</value></data>
+  <data name="BtnAuthDesc" xml:space="preserve"><value>Авторизация в системе BimContourCore</value></data>
+  <data name="Projection" xml:space="preserve"><value>Пересечение в 2D</value></data>
+  <data name="ProgressStatusExportingRefs" xml:space="preserve"><value>Извлекаем данные ссылок {0}-го уровня</value></data>
+  <data name="ByVolume" xml:space="preserve"><value>Пересечение объемных тел (медленнее), м</value></data>
+  <data name="RuleFilter" xml:space="preserve"><value>Фильтр по правилу</value></data>
+  <data name="UncolorAll" xml:space="preserve"><value>Снять окраску для всех</value></data>
+  <data name="ResetMinSolidVolumeToDefault" xml:space="preserve"><value>Сбросить к дефолтному состоянию</value></data>
+  <data name="AnalysisContainsErrorOrMissingMatrixResults" xml:space="preserve"><value>Анализ выполнен с ошибкой или в нём отсутствуют результаты с матрицами коллизий.</value></data>
+  <data name="ApplyFilterToView" xml:space="preserve"><value>Применить фильтр к виду</value></data>
+  <data name="ElementDeletedConflictTrimmingIsNotPossible" xml:space="preserve"><value>Элемент был удален с момента загрузки дерева, подрезка конфликта невозможна. Для актуализации статусов элементов требуется выбрать этот же анализ снова.</value></data>
+  <data name="BtnUpdateDataDesc" xml:space="preserve"><value>Обновить данные</value></data>
+  <data name="ByVolumeNew" xml:space="preserve"><value>Пересечение объемных тел (медленнее), м3</value></data>
+  <data name="FirstSetFilter" xml:space="preserve"><value>Фильтр по первому набору</value></data>
+  <data name="BtnBatchSend" xml:space="preserve"><value>Пакетная 
+отправка</value></data>
+  <data name="NotProcessed" xml:space="preserve"><value>Не обработано</value></data>
+  <data name="SettingsSheetFilterAddRule" xml:space="preserve"><value>Добавить правило</value></data>
+  <data name="SettingsSheetFilterWindowTitle" xml:space="preserve"><value>Фильтрация листов</value></data>
+  <data name="BtnBatchSendDesc" xml:space="preserve"><value>Отправка набора моделей из папки и её вложенных папок на платформу BimContourCore</value></data>
+  <data name="SheetFilterConditionContains" xml:space="preserve"><value>Содержит</value></data>
+  <data name="Fictitious" xml:space="preserve"><value>Фиктивный</value></data>
+  <data name="SheetFilterConditionNotLess" xml:space="preserve"><value>Не меньше</value></data>
+  <data name="DestSendToControl" xml:space="preserve"><value>Отправить в Control</value></data>
+  <data name="Ok" xml:space="preserve"><value>Ок</value></data>
+  <data name="ByXOYProjection" xml:space="preserve"><value>xoy</value></data>
+  <data name="StatusFilter" xml:space="preserve"><value>Фильтр по статусу</value></data>
+  <data name="SettingsSimplify" xml:space="preserve"><value>Превращать геометрию излишне-детализированных элементов в кубики</value></data>
+  <data name="ProgressStatusSending" xml:space="preserve"><value>Отправляем</value></data>
+  <data name="ImportSelectModel" xml:space="preserve"><value>Выбор модели</value></data>
+  <data name="SecondSetFilter" xml:space="preserve"><value>Фильтр по второму набору</value></data>
+  <data name="Processed" xml:space="preserve"><value>Обработано</value></data>
+  <data name="TabLocalSettings" xml:space="preserve"><value>Локальные настройки</value></data>
+  <data name="SheetFilterConditionNotEquals" xml:space="preserve"><value>Не равно</value></data>
+  <data name="xoy" xml:space="preserve"><value>xoy</value></data>
+  <data name="All" xml:space="preserve"><value>Все</value></data>
+  <data name="New" xml:space="preserve"><value>Новый</value></data>
+  <data name="Low" xml:space="preserve"><value>Низкий</value></data>
+  <data name="BtnSendDesc" xml:space="preserve"><value>Отправка модели или её части на платформу BimContourCore</value></data>
+  <data name="Found" xml:space="preserve"><value>Присутствующие элементы</value></data>
+  <data name="DestSendWindowTitle" xml:space="preserve"><value>BimContourCore — Отправить данные</value></data>
+  <data name="BtnChangeLocalizationDesc" xml:space="preserve"><value>Смена языка плагина</value></data>
+  <data name="AllConflictElementsNeeded" xml:space="preserve"><value>Чтобы выполнить подрезку конфликта должны быть найдены все элементы, участвующие в конфликте.</value></data>
+  <data name="IsWorker" xml:space="preserve"><value>Режим воркера</value></data>
+  <data name="DestDefaultPathValue" xml:space="preserve"><value>Путь по умолчанию для импорта в Value</value></data>
+  <data name="BtnSendWithDetails" xml:space="preserve"><value>Отправить данные
+с деталями</value></data>
+  <data name="Conflict" xml:space="preserve"><value>конфликт</value></data>
+  <data name="Critical" xml:space="preserve"><value>Критичный</value></data>
+  <data name="SettingsDeleteDetached" xml:space="preserve"><value>Удалять из названия модели "_отсоединено"</value></data>
+  <data name="SettingsExportFamilyInstanceRoomBelonging" xml:space="preserve"><value>Экспортировать принадлежность семейств к помещениям</value></data>
+  <data name="CompanyHasNoActiveLicenses" xml:space="preserve"><value>В компании нет действующих лицензий.</value></data>
+  <data name="ConflictTrimmingIsNotPossible" xml:space="preserve"><value>Подрезка конфликта невозможна, так как не найден один или несколько элементов, возможно он(и) были удалены после выбора анализа. Для актуализации статусов элементов требуется выбрать этот же анализ снова.</value></data>
+  <data name="UserWithThisRoleCanNotCreateModels" xml:space="preserve"><value>Пользователь не может отправлять модели. Роль -</value></data>
+  <data name="TabGeneralSettings" xml:space="preserve"><value>Общие настройки</value></data>
+  <data name="NoStatus" xml:space="preserve"><value>Без статуса</value></data>
+  <data name="SelectAnAnalysisToContinue" xml:space="preserve"><value>Требуется выбрать анализ для продолжения</value></data>
+  <data name="BtnUpdateData" xml:space="preserve"><value>Обновить
+данные</value></data>
+  <data name="SettingsRewriteGlobal" xml:space="preserve"><value>Перезаписать глобальные настройки компании</value></data>
+  <data name="DestPathNotSet" xml:space="preserve"><value>Путь не задан</value></data>
+  <data name="SettingsUseParamRules" xml:space="preserve"><value>Использовать правила для экспорта параметров</value></data>
+  <data name="DestSendToValueWindowTitle" xml:space="preserve"><value>BimContourCore — Отправить в Value</value></data>
+  <data name="BtnChangeLocalization" xml:space="preserve"><value>Сменить язык</value></data>
+  <data name="MinSolidVolumeToExport" xml:space="preserve"><value>Минимальный объем солида для экспорта (куб.метр)</value></data>
+  <data name="PositionCodeColumn" xml:space="preserve"><value>Номер позиции</value></data>
+  <data name="BtnImportControlAnalysis" xml:space="preserve"><value>Импорт анализа</value></data>
+  <data name="SingleConflictRequired" xml:space="preserve"><value>Требуется выбрать один конфликт из дерева.</value></data>
+  <data name="ElementsColumn" xml:space="preserve"><value>Элементы</value></data>
+  <data name="Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="MinSolidVolumeToExportTooltip" xml:space="preserve"><value>Каждый элемент модели состоит из отдельных объемных частей. Если объем каждой отдельной части меньше указанного значения, такая часть не будет выгружена в BimContourCore.
+
+Это позволяет убрать мелкие фрагменты геометрии, уменьшить размер файла и ускорить загрузку модели. Чем больше значение, тем больше мелких частей будет отфильтровано.</value></data>
+  <data name="EnableProxy" xml:space="preserve"><value>Использовать прокси сервер</value></data>
+  <data name="ElementSelectionIsNotPossible" xml:space="preserve"><value>Элемент был удален с момента загрузки дерева, выбор элемента невозможен. Для актуализации статусов элементов требуется выбрать этот же анализ снова.</value></data>
+  <data name="DistanceLabel" xml:space="preserve"><value>Расстояние</value></data>
+  <data name="ExportEmptyParameters" xml:space="preserve"><value>Экспортировать пустые параметры</value></data>
+  <data name="BtnExitDesc" xml:space="preserve"><value>Выход из системы BimContourCore</value></data>
+  <data name="UseSystemCredentials" xml:space="preserve"><value>Использовать системные учетные данные для авторизации прокси</value></data>
+  <data name="DestDefaultPathControl" xml:space="preserve"><value>Путь по умолчанию для импорта в Control</value></data>
+  <data name="Only3DView" xml:space="preserve"><value>Открытый вид должен быть 3d.</value></data>
+  <data name="IntersectionTypeFilter" xml:space="preserve"><value>Фильтр по способу проверки</value></data>
+  <data name="CompanyTitle" xml:space="preserve"><value>BimContourCore - Выбор компании</value></data>
+  <data name="CheckInfoMenuItem" xml:space="preserve"><value>Информация о проверке</value></data>
+  <data name="BtnNewVersionDesc" xml:space="preserve"><value>Доступна новая версия плагина. Нажмите, чтобы скачать</value></data>
+  <data name="LocalPathToSaveExportModel" xml:space="preserve"><value>Локальный путь к экспортированной модели</value></data>
+  <data name="MaterialClass" xml:space="preserve"><value>Класс</value></data>
+  <data name="CommentFilter" xml:space="preserve"><value>Фильтр по комментарию</value></data>
+  <data name="SettingsSheetFilterRulesTitleSchedule" xml:space="preserve"><value>Фильтрация листов при автовыгрузке</value></data>
+  <data name="AllowRetryModelSend" xml:space="preserve"><value>Повторять отправку при ошибке</value></data>
+  <data name="DestSendToControlWindowTitle" xml:space="preserve"><value>BimContourCore — Отправить в Control</value></data>
+  <data name="InvalidToken" xml:space="preserve"><value>Токен не валиден. Требуется повторная авторизация</value></data>
+  <data name="UncolorSelected" xml:space="preserve"><value>Снять окраску с выделенных</value></data>
+  <data name="BrowserTitle" xml:space="preserve"><value>BimContourCore - Вход</value></data>
+  <data name="LevelLabel" xml:space="preserve"><value>Уровень</value></data>
+  <data name="ProxyPassword" xml:space="preserve"><value>Пароль</value></data>
+  <data name="SettingsDiscard" xml:space="preserve"><value>Отменить</value></data>
+  <data name="SelectFolderForExportedModel" xml:space="preserve"><value>Обзор</value></data>
+  <data name="BtnSettingsDesc" xml:space="preserve"><value>Настройки экспорта</value></data>
+  <data name="ExportOnlyVisibleGeometry" xml:space="preserve"><value>Экспортировать только видимую геометрию</value></data>
+  <data name="DestWhereToUpload" xml:space="preserve"><value>Куда загрузить модель?</value></data>
+  <data name="BtnCompany" xml:space="preserve"><value>Выбор
+компании</value></data>
+  <data name="CropByDimensions" xml:space="preserve"><value>Подрезать по габаритам</value></data>
+  <data name="BtnSettings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="SettingsExportAllSheetsOnBatchExport" xml:space="preserve"><value>Экспортировать листы при пакетном экспорте</value></data>
+  <data name="ControlPointDescriptionColumn" xml:space="preserve"><value>Описание контрольной точки</value></data>
+  <data name="StatusLabel" xml:space="preserve"><value>Статус</value></data>
+  <data name="SettingsExportSheetsOnSchedule" xml:space="preserve"><value>Экспортировать листы при автовыгрузке</value></data>
+  <data name="SheetFilterConditionNotContains" xml:space="preserve"><value>Не содержит</value></data>
+  <data name="ProgressStatusPreparing" xml:space="preserve"><value>Подготавливаем данные</value></data>
+  <data name="CropAroundPoint" xml:space="preserve"><value>Подрезать вокруг точки</value></data>
+  <data name="SettingsExportElementsRoomBelonging" xml:space="preserve"><value>Экспортировать принадлежность элементов к помещениям</value></data>
+  <data name="BtnImportControlAnalysisDesc" xml:space="preserve"><value>Импорт анализа из Control</value></data>
+  <data name="SettingsExportMepSpaces" xml:space="preserve"><value>Экспортировать пространства</value></data>
+  <data name="SettingsExportCameras" xml:space="preserve"><value>Экспортировать камеры (3d виды)</value></data>
+  <data name="EmptyGeometryError" xml:space="preserve"><value>У элемента отсутсвует геометрия, невозможно построить DirectShape для него. Возможно нужно повысить уровень детализации или проверить настройки видимости элемента.</value></data>
+  <data name="LevelFilter" xml:space="preserve"><value>Фильтр по уровню</value></data>
+  <data name="CategoryFilter" xml:space="preserve"><value>Фильтр по категории</value></data>
+  <data name="AddExternalModelAndVersionId" xml:space="preserve"><value>Задать id версии, id модели и описание</value></data>
+  <data name="SaveStatuses" xml:space="preserve"><value>Сохранить статусы</value></data>
+  <data name="SheetFilterConditionStartsWith" xml:space="preserve"><value>Начинается на</value></data>
+  <data name="SettingsExportMepHighDetail" xml:space="preserve"><value>Экспортировать инженерные системы с высокой детализацией</value></data>
+  <data name="PluginVersionFormat" xml:space="preserve"><value>Версия плагина {0}</value></data>
+  <data name="SettingExportIFCMaterialsAreaAndVolume" xml:space="preserve"><value>Экспортировать площадь и объем материалов IFC элементов</value></data>
+  <data name="SheetFilterConditionEndsWith" xml:space="preserve"><value>Заканчивается на</value></data>
+  <data name="Filters" xml:space="preserve"><value>Фильтры</value></data>
+  <data name="SelectSelected" xml:space="preserve"><value>Выбрать выделенные элементы</value></data>
+  <data name="SettingsExportSolidRebar" xml:space="preserve"><value>Экспортировать твердотельную геометрию арматуры</value></data>
+  <data name="BtnNewVersion" xml:space="preserve"><value>Обновить версию
+для плагина</value></data>
+  <data name="DestScheduleConfigureTooltip" xml:space="preserve"><value>Выбрать папку для импорта</value></data>
+  <data name="ConflictOnlySelection" xml:space="preserve"><value>Выбранный элемент дерева должен быть конфликтом.</value></data>
+  <data name="ProxyAuthProvider" xml:space="preserve"><value>Провайдер авторизации прокси</value></data>
+  <data name="SettingsSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="DestSendToValue" xml:space="preserve"><value>Отправить в Value</value></data>
+  <data name="SettingsViewName" xml:space="preserve"><value>Название 3D вида для пакетного экспорта</value></data>
+  <data name="DestUseDefaultPath" xml:space="preserve"><value>Использовать путь по умолчанию</value></data>
+  <data name="SettingsExportRooms" xml:space="preserve"><value>Экспортировать помещения</value></data>
+  <data name="ToleranceColumn" xml:space="preserve"><value>Допуск</value></data>
+  <data name="SettingsSheetFilterConditionPlaceholder" xml:space="preserve"><value>Условие</value></data>
+  <data name="SheetFilterConditionNotEndsWith" xml:space="preserve"><value>Не заканчивается на</value></data>
+  <data name="MethodOfCheckLabel" xml:space="preserve"><value>Способ проверки</value></data>
+  <data name="SettingsSheetFilterOpenButton" xml:space="preserve"><value>Настроить</value></data>
+  <data name="AvailabilityFilter" xml:space="preserve"><value>Фильтр по наличию</value></data>
+  <data name="BtnImportComplexCheck" xml:space="preserve"><value>Импорт
+ошибок КП</value></data>
+  <data name="Send" xml:space="preserve"><value>Отправить</value></data>
+  <data name="DestSelectFolder" xml:space="preserve"><value>Выберите папку</value></data>
+  <data name="SettingsSheetFilterParameterPlaceholder" xml:space="preserve"><value>Параметр</value></data>
+  <data name="SheetFilterConditionGreater" xml:space="preserve"><value>Больше</value></data>
+  <data name="CompanyCurrent" xml:space="preserve"><value>Текущая компания</value></data>
+  </root>

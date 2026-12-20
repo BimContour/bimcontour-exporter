@@ -1,0 +1,19 @@
+{
+  "culture": "ru",
+  "texts": {
+    "BimContourCore.Common.Exceptions:AnalysisNotFound": "Результат анализа не найден",
+    "BimContourCore.Common.Exceptions:ProjectsNotFound": "Проект не найден",
+    "BimContourCore.Common.Exceptions:UserHaveNotAccess": "Пользователь не имеет доступа",
+    "BimContourCore.Common.Exceptions:CompanyDoesNotHaveSystemLicense": "У компании нет лицензии System",
+    "BimContourCore.Common.Exceptions:TagLengthSymbols": "Тег превышает 15 символов, файл не будет импортирован. Номер строки в excel: ",
+    "BimContourCore.Common.Exceptions:UnexpectedIdentifier": "Несуществующая переменная",
+    "BimContourCore.Common.Exceptions:ExpressionExpected": "Ожидается функция",
+    "BimContourCore.Common.Exceptions:UnbalancedParenthesis": "Ожидается скобка",
+    "BimContourCore.Common.Exceptions:UnexpectedStringEnding": "Неожиданный конец строки",
+    "BimContourCore.Common.Exceptions:UnexpectedDateTimeDelimiter": "Неожиданный разделитель даты ('#')",
+    "BimContourCore.Common.Exceptions:IdentifierExpected": "Ожидается переменная",
+    "BimContourCore.Common.Exceptions:SyntaxError": "Синтаксическая ошибка",
+    "BimContourCore.Common.Exceptions:FunctionRequiredParameters": "Функция должна иметь минимум два параметра",
+    "BimContourCore.Common.Exceptions:FunctionMaxParameters": "Функция имеет недостаточно параметров"
+  }
+}

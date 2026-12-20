@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style x:Key="MahApps.Styles.Hyperlink" BasedOn="{StaticResource {x:Type Hyperlink}}" TargetType="{x:Type Hyperlink}">
+    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Text}" />
+    <Setter Property="Inline.TextDecorations" Value="Underline" />
+    <Style.Triggers>
+      <Trigger Property="ContentElement.IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Highlight}" />
+      </Trigger>
+      <Trigger Property="ContentElement.IsEnabled" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+      </Trigger>
+      <Trigger Property="ContentElement.IsEnabled" Value="True">
+        <Setter Property="FrameworkContentElement.Cursor" Value="Hand" />
+        <Setter Property="FrameworkContentElement.ForceCursor" Value="True" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>
