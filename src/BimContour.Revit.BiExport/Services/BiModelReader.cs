@@ -176,6 +176,27 @@ public sealed class BiModelReader
             .Where(element => IsElementVisibleInView(element, activeView))
             .OrderBy(element => SafeId(element))
             .ToList();
+        var knownIds = new HashSet<long>(elements.Select(SafeId));
+        if (activeView is View3D view3D)
+        {
+            // Rooms usually have no visible 3D graphics. Include placed rooms on the
+            // exported levels in the view's phase, including in geometry-only views.
+            var levels = new HashSet<ElementId>(elements.Select(element => FindPlanLevel(document, element)?.Id)
+                .OfType<ElementId>());
+            var phaseId = activeView.get_Parameter(BuiltInParameter.VIEW_PHASE)?.AsElementId();
+            var section = view3D.IsSectionBoxActive ? view3D.GetSectionBox() : null;
+            foreach (var room in new FilteredElementCollector(document).OfCategory(BuiltInCategory.OST_Rooms)
+                .WhereElementIsNotElementType().OfType<Room>())
+            {
+                if (!levels.Contains(room.LevelId) || room.Area <= 0 ||
+                    (phaseId is not null && room.get_Parameter(BuiltInParameter.ROOM_PHASE)?.AsElementId() is ElementId roomPhase
+                        && !roomPhase.Equals(phaseId)) ||
+                    (section is not null && !RoomIntersectsSection(room, section)))
+                    continue;
+                if (knownIds.Add(SafeId(room))) elements.Add(room);
+            }
+        }
+        elements = elements.OrderBy(element => SafeId(element)).ToList();
         var total = elements.Count;
         var typeCache = new Dictionary<long, ElementType?>();
         var elNum = 0;
@@ -189,7 +210,7 @@ public sealed class BiModelReader
                 var row = ReadElement(document, element, elNum, versionId, modelName, typeCache);
                 result.Rows.Add(row);
                 result.ElementsRead++;
-                if (exportGeometry)
+                if (exportGeometry && element is not Room)
                 {
                     try
                     {
@@ -276,7 +297,72 @@ public sealed class BiModelReader
         }
 
         AddComputedFields(row, element, type, categoryName);
+        AddPlanFields(row, document, element, type);
         return row;
+    }
+
+    private static Level? FindPlanLevel(Document document, Element element)
+    {
+        if (element.LevelId != ElementId.InvalidElementId && document.GetElement(element.LevelId) is Level level)
+            return level;
+        var reference = element.get_Parameter(BuiltInParameter.INSTANCE_REFERENCE_LEVEL_PARAM)?.AsElementId()
+            ?? element.get_Parameter(BuiltInParameter.FAMILY_LEVEL_PARAM)?.AsElementId();
+        return reference is null || reference == ElementId.InvalidElementId ? null : document.GetElement(reference) as Level;
+    }
+
+    private static bool RoomIntersectsSection(Room room, BoundingBoxXYZ section)
+    {
+        var bounds = room.get_BoundingBox(null);
+        if (bounds is null) return false;
+        var inverse = section.Transform.Inverse;
+        var corners = from x in new[] { bounds.Min.X, bounds.Max.X }
+                      from y in new[] { bounds.Min.Y, bounds.Max.Y }
+                      from z in new[] { bounds.Min.Z, bounds.Max.Z }
+                      select inverse.OfPoint(bounds.Transform.OfPoint(new XYZ(x, y, z)));
+        var points = corners.ToArray();
+        return points.Min(p => p.X) <= section.Max.X && points.Max(p => p.X) >= section.Min.X
+            && points.Min(p => p.Y) <= section.Max.Y && points.Max(p => p.Y) >= section.Min.Y
+            && points.Min(p => p.Z) <= section.Max.Z && points.Max(p => p.Z) >= section.Min.Z;
+    }
+
+    private static void AddPlanFields(Dictionary<string, object?> row, Document document, Element element, ElementType? type)
+    {
+        var category = element.Category?.Id.ToLong();
+        var kind = category switch
+        {
+            (long)BuiltInCategory.OST_Rooms => "room",
+            (long)BuiltInCategory.OST_Doors => "door",
+            (long)BuiltInCategory.OST_Windows => "window",
+            (long)BuiltInCategory.OST_Walls => "wall",
+            (long)BuiltInCategory.OST_Columns or (long)BuiltInCategory.OST_StructuralColumns => "column",
+            _ => null
+        };
+        if (kind is null) return;
+        row["Plan.Kind"] = kind;
+        var level = FindPlanLevel(document, element);
+        if (level is not null)
+        {
+            row["Plan.Level"] = level.Name;
+            row["Plan.Elevation"] = UnitUtils.ConvertFromInternalUnits(level.ProjectElevation, UnitTypeId.Meters);
+        }
+        if (kind == "door")
+        {
+            row["Plan.DoorWidth"] = ReadParameterValue(element.get_Parameter(BuiltInParameter.DOOR_WIDTH))
+                ?? ReadParameterValue(type?.get_Parameter(BuiltInParameter.DOOR_WIDTH));
+            row["Plan.DoorHeight"] = ReadParameterValue(element.get_Parameter(BuiltInParameter.DOOR_HEIGHT))
+                ?? ReadParameterValue(type?.get_Parameter(BuiltInParameter.DOOR_HEIGHT));
+        }
+        if (element is not Room room) return;
+        row["Plan.RoomNumber"] = room.Number;
+        row["Plan.RoomName"] = room.get_Parameter(BuiltInParameter.ROOM_NAME)?.AsString();
+        row["Plan.RoomDepartment"] = room.get_Parameter(BuiltInParameter.ROOM_DEPARTMENT)?.AsString();
+        row["Plan.RoomArea"] = UnitUtils.ConvertFromInternalUnits(room.Area, UnitTypeId.SquareMeters);
+        using var options = new SpatialElementBoundaryOptions();
+        var boundaries = room.GetBoundarySegments(options);
+        if (boundaries is null) return;
+        row["Plan.RoomBoundary"] = string.Join("|", boundaries.Select(loop => string.Join(";", loop.SelectMany(segment =>
+            segment.GetCurve().Tessellate().Select(point => string.Format(CultureInfo.InvariantCulture,
+                "{0:R},{1:R}", point.X * 0.3048, point.Y * 0.3048))))));
     }
 
     private static void AddComputedFields(
@@ -550,11 +636,12 @@ public sealed class BiModelReader
         try
         {
             if (element is ElementType) return false;
+            if (element is Room room) return room.Area > 0;
             // Curve/sketch/datum/spatial elements are not physical model geometry. They used to
             // dominate the viewer as thousands of meaningless bounding boxes.
             if (element is CurveElement || element is Sketch || element is BasePoint
                 || element is ReferencePoint || element is Level || element is Grid
-                || element is Room || element is Space || element is Area || element is Opening)
+                || element is Space || element is Area || element is Opening)
             {
                 return false;
             }
