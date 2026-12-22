@@ -6,8 +6,9 @@ using BimContour.Revit.BiExport.Services;
 namespace BimContour.Revit.BiExport;
 
 /// <summary>
-///     Hot-reloadable exporter module. The installed BimContour.Revit.BiExport.Host add-in
-///     instantiates this class from the newest build on every ribbon click and calls Start.
+///     Entry point shared by the recovered standalone add-in (via <see cref="Start" />) and the
+///     BimContour.Revit.Host module (via <see cref="Hosting.BiExportPlugin" /> and its ribbon
+///     command). Builds the service host lazily and opens the exporter window.
 /// </summary>
 [UsedImplicitly]
 public sealed class BiExportAddin : IBiExportAddin

@@ -24,6 +24,13 @@ public static class BiFieldNames
     public static string ForType(string parameterName) => TypePrefix + Suffix(parameterName);
 
     /// <summary>
+    ///     Appends one parameter name to an existing path. Used for nested object parameters:
+    ///     <c>Append("Pars.Тип.Pars.Профиль.Pars", "KS_Периметр")</c> gives
+    ///     <c>Pars.Тип.Pars.Профиль.Pars.KS_Периметр</c>.
+    /// </summary>
+    public static string Append(string parentPath, string parameterName) => parentPath + Suffix(parameterName);
+
+    /// <summary>
     ///     Formats a double for the JSON row. BI accepts numeric strings (Tangl returns every
     ///     parameter value as a string); the invariant format keeps formulas independent of the
     ///     Revit UI language and regional settings.

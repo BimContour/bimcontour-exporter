@@ -22,7 +22,19 @@ backend-протоколу Storage.
 - строки BI: `Id`, `Guid`/`ElementGuid`/`UniqueId`, имя, тип, категорию,
   instance/type-параметры в `Pars.*`, встроенные величины, материалы, габариты;
 - единицы в каноническом виде (мм, м², м³, градусы, кг);
-- триангулированную геометрию элементов для BimContour Viewer (можно отключить).
+- геометрию для BimContour Viewer в контексте активного вида Revit (`Options.View`):
+  с сечениями, секционным боксом, отсечением по границам вида и детализацией вида
+  (можно отключить); синтетические габаритные боксы для пустой геометрии не создаются;
+- параметры-объекты (`StorageType.ElementId`) ветвями дерева: имя, тип, категория
+  и дочерние параметры по пути `Pars.<Объект>.Pars.<Дочерний>` (до 4 уровней,
+  с защитой от циклов), например `Pars.Тип.Pars.Профиль.Pars.KS_Периметр`;
+- ограждения и их зависимые элементы (стойки, поручни, балясины, панели):
+  криволинейные рёбра преобразуются в тонкие треугольные меши, поэтому видны
+  в triangle-only viewer, а не только в виде габаритных боксов.
+
+Во время чтения модели прогресс-бар обновляется пакетами по 100 элементов:
+в строке состояния показывается `Чтение элементов: <обработано> из <всего>`.
+HTTP-выгрузка продолжает работать асинхронно, не блокируя UI-поток Revit.
 
 Плагин только читает документ Revit. Протокол обмена с BimContour Storage:
 
@@ -108,6 +120,37 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 `NLog.dll`, `System.Runtime.CompilerServices.Unsafe.dll` и
 `System.Runtime.Loader.dll` зафиксированы в `third_party` (см.
 [происхождение зависимостей](third_party/PROVENANCE.md)).
+
+### Деплой в Revit 2022 через BimContour.Revit.Host
+
+Для Revit 2022 модуль экспортёра собирается как hot-reload-плагин общего хоста
+из соседнего репозитория `contour-plugins` (`..\plugins\stone-plugins`):
+
+```powershell
+make deploy
+# или явно: make deploy REVIT=22
+```
+
+Цель `deploy` (скрипт [tools/deploy_revit_host.ps1](tools/deploy_revit_host.ps1)):
+
+1. увеличивает `.devstamp` и собирает `BimContour.Revit.BiExport.<stamp>` и
+   `BimContour.Revit.BiExport.Core.<stamp>` в конфигурации `Debug.R22`;
+2. по тому же версионному принципу, что и `make deploy` в `stone-plugins`,
+   публикует полный payload хоста в новую папку
+   `%APPDATA%\Autodesk\Revit\Addins\2022\BimContour.Revit.Host\<timestamp>`
+   с новым штампованным модулем и документацией;
+3. атомарно переключает `BimContour.Revit.Host.addin` на новую папку.
+
+Уже запущенный `BimContour.Revit.Host` находит свежую папку на `Idling` и сам
+подключает модуль: на вкладке **BimContour** появляется панель **Экспорт** с
+кнопкой **BimContour Exporter**. Перезапуск и запуск Revit скрипт не выполняет.
+Для сборки нужен checkout `stone-plugins` рядом с этим репозиторием; контракты
+`IBimContourPlugin` и `HotCommand` берутся из его проектов `Abstractions` и
+`Platform`. `WPF-UI` зафиксирован на `3.1.1` — это та же identity `Wpf.Ui`,
+что уже загружена общим хостом (4.3.0 рядом с ней ломает ресурсы `FluentWindow`).
+
+Повторный `make deploy` создаёт следующую версионную папку; повторный клик по
+кнопке загружает свежую сборку через `HotCommand` без рестарта Revit.
 
 ## Проверка
 

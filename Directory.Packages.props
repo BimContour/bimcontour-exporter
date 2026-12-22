@@ -12,8 +12,9 @@
         <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.12"/>
         <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12"/>
         <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
-        <PackageVersion Include="WPF-UI" Version="4.3.0"/>
-        <PackageVersion Include="WPF-UI.Abstractions" Version="4.3.0"/>
+        <!-- Must match the WPF-UI identity loaded by BimContour.Revit.Host (3.1.1 has assembly
+             version 3.0.0.0). Loading WPF-UI 4.3.0 side by side breaks FluentWindow resources. -->
+        <PackageVersion Include="WPF-UI" Version="3.1.1"/>
         <!-- Matches the .NET 10 wave of Microsoft.Extensions.* used by the exporter. -->
         <PackageVersion Include="System.Text.Json" Version="10.0.16"/>
         <PackageVersion Include="Polyfill" Version="11.4.3"/>

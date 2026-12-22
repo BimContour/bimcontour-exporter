@@ -32,6 +32,17 @@ public sealed class BiFieldNamesTests
     }
 
     [Test]
+    public async Task NestedObjectParameterKeepsFullTreePathAndBracketNames()
+    {
+        var profile = BiFieldNames.Append(BiFieldNames.ForType("Профиль"), "Pars");
+        await Assert.That(profile).IsEqualTo("Pars.Тип.Pars.Профиль.Pars");
+        await Assert.That(BiFieldNames.Append(profile, "KS_Периметр"))
+            .IsEqualTo("Pars.Тип.Pars.Профиль.Pars.KS_Периметр");
+        await Assert.That(BiFieldNames.Append(profile, "Масса погонного метра"))
+            .IsEqualTo("Pars.Тип.Pars.Профиль.Pars['Масса погонного метра']");
+    }
+
+    [Test]
     public async Task NumberFormattingIsInvariant()
     {
         await Assert.That(BiFieldNames.FormatNumber(12.5)).IsEqualTo("12.5");

@@ -23,6 +23,7 @@ namespace BimContour.Revit.BiExport.ViewModels;
 /// </summary>
 public sealed partial class ExportTabViewModel : ObservableObject
 {
+    private const int ExtractionBatchSize = 100;
     private readonly SettingsStore _settingsStore;
     private readonly BiModelReader _reader;
     private readonly RevitTaskExecutor _revit;
@@ -129,6 +130,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
         AppendLog("Сервер BimContour Storage: " + serverUri);
         ActiveViewName = $"Только видимое на виде: {BiModelReader.DescribeActiveView(activeView)}";
         AppendLog("Активный вид: " + BiModelReader.DescribeActiveView(activeView) + ". Выгружаются только элементы, видимые на этом виде.");
+        AppendLog("Геометрия извлекается в контексте активного вида Revit: учитываются сечения, секционный бокс и детализация вида.");
 
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
         var client = new BiExportClient(http, serverUri!, settings.UploadToken);
@@ -257,8 +259,10 @@ public sealed partial class ExportTabViewModel : ObservableObject
     }
 
     /// <summary>
-    ///     Revit API reads must happen in a valid Revit context. The extraction is posted to the
-    ///     Revit main thread via ExternalEvent; HTTP work continues asynchronously in this method.
+    ///     Revit API reads must happen in a valid Revit context. The extraction is split into small
+    ///     batches, each posted through ExternalEvent and awaited by this UI-thread method. Between
+    ///     batches the WPF dispatcher gets control back, so the progress bar and element counter
+    ///     repaint live instead of freezing until the whole model has been read.
     /// </summary>
     private async Task<BiExtractionResult> ExtractOnRevitThreadAsync(
         Document document,
@@ -268,7 +272,41 @@ public sealed partial class ExportTabViewModel : ObservableObject
         bool exportGeometry,
         CancellationToken token)
     {
-        var completion = new TaskCompletionSource<BiExtractionResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+        Stage = "Определение состава элементов…";
+        var plan = await RunOnRevitThreadAsync(() => _reader.PlanExtraction(document, activeView), token).ConfigureAwait(true);
+        var total = plan.Total;
+        ExporterLog.Write("Элементов к обработке: " + total);
+        Stage = "Чтение элементов: 0 из " + total + "…";
+        ProgressPercent = 5;
+        var nextProgressLog = 1000;
+        while (!plan.IsComplete)
+        {
+            token.ThrowIfCancellationRequested();
+            await RunOnRevitThreadAsync(
+                    () => _reader.ReadNextBatch(
+                        plan,
+                        session.VersionId,
+                        session.ModelName ?? modelName,
+                        exportGeometry,
+                        ExtractionBatchSize,
+                        token),
+                    token)
+                .ConfigureAwait(true);
+            Stage = "Чтение элементов: " + plan.Processed + " из " + total + "…";
+            ProgressPercent = total > 0 ? 5 + 15d * plan.Processed / total : 5;
+            if (plan.Processed >= nextProgressLog || plan.IsComplete)
+            {
+                ExporterLog.Write("Прогресс чтения: " + plan.Processed + " из " + total);
+                nextProgressLog = (plan.Processed / 1000 + 1) * 1000;
+            }
+        }
+
+        return plan.Result;
+    }
+
+    private async Task<T> RunOnRevitThreadAsync<T>(Func<T> action, CancellationToken token)
+    {
+        var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
         using var registration = token.Register(() => completion.TrySetCanceled(token));
         _revit.Post(() =>
         {
@@ -280,26 +318,7 @@ public sealed partial class ExportTabViewModel : ObservableObject
                     return;
                 }
 
-                _dispatcher.BeginInvoke(new Action(() =>
-                {
-                    if (!IsBusy) return;
-                    Stage = "Чтение элементов модели в Revit…";
-                    ProgressPercent = 5;
-                }));
-                var extracted = _reader.ReadRows(
-                    document,
-                    activeView,
-                    session.VersionId,
-                    session.ModelName ?? modelName,
-                    exportGeometry,
-                    (processed, total) => _dispatcher.BeginInvoke(new Action(() =>
-                    {
-                        if (!IsBusy) return;
-                        Stage = "Чтение элементов модели: " + processed + " из " + total;
-                        ProgressPercent = total > 0 ? 5 + 15d * processed / total : 5;
-                    })),
-                    token);
-                completion.TrySetResult(extracted);
+                completion.TrySetResult(action());
             }
             catch (OperationCanceledException)
             {

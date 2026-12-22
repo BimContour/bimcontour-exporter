@@ -10,6 +10,13 @@
         <PublishAddin>false</PublishAddin>
         <IsRepackable>false</IsRepackable>
         <DeployAddin>false</DeployAddin>
+
+        <!-- BimContour.Revit.Host (the contour-plugins / stone-plugins repository) discovers
+             stamped modules at runtime. The sibling checkout supplies the stable Abstractions and
+             Platform contracts; a standalone checkout without it still builds the legacy module. -->
+        <StonePluginsDir Condition="'$(StonePluginsDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\plugins\stone-plugins'))</StonePluginsDir>
+        <UseBimContourHost Condition="'$(UseBimContourHost)' == '' and Exists('$(StonePluginsDir)\src\BimContour.Revit.Platform\BimContour.Revit.Platform.csproj')">true</UseBimContourHost>
+        <UseBimContourHost Condition="'$(UseBimContourHost)' == ''">false</UseBimContourHost>
     </PropertyGroup>
 
     <ItemGroup>
@@ -31,7 +38,6 @@
 
         <!-- UI: the same WPF-UI Fluent theme as the BimContour plugin template. -->
         <PackageReference Include="WPF-UI"/>
-        <PackageReference Include="WPF-UI.Abstractions"/>
 
         <!-- Development Dependencies -->
         <PackageReference Include="JetBrains.Annotations" PrivateAssets="all"/>
@@ -41,6 +47,21 @@
     <ItemGroup>
         <ProjectReference Include="..\BimContour.Revit.BiExport.Core\BimContour.Revit.BiExport.Core.csproj"/>
         <ProjectReference Include="..\BimContour.Revit.BiExport.Contracts\BimContour.Revit.BiExport.Contracts.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseBimContourHost)' == 'true'">
+        <!-- The exporter's DevStamp applies only to its own module and Core. Host platform
+             assemblies keep their normal stable identity, exactly as in the host solution. -->
+        <ProjectReference Include="$(StonePluginsDir)\src\BimContour.Revit.Abstractions\BimContour.Revit.Abstractions.csproj"
+                          Private="false"
+                          GlobalPropertiesToRemove="DevStamp"/>
+        <ProjectReference Include="$(StonePluginsDir)\src\BimContour.Revit.Platform\BimContour.Revit.Platform.csproj"
+                          Private="false"
+                          GlobalPropertiesToRemove="DevStamp"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(UseBimContourHost)' != 'true'">
+        <Compile Remove="Hosting\**\*.cs"/>
     </ItemGroup>
 
     <ItemGroup>

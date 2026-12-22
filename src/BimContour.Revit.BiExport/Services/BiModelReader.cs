@@ -26,6 +26,37 @@ public sealed class BiExtractionResult
 }
 
 /// <summary>
+///     State of one active-view extraction. The element list and accumulated rows are built on the
+///     Revit main thread and are read in small batches through <see cref="BiModelReader.ReadNextBatch" />,
+///     so the modeless progress window stays responsive and can show processed/total element counts.
+/// </summary>
+public sealed class BiExtractionPlan
+{
+    internal BiExtractionPlan(Document document, View activeView, List<Element> elements)
+    {
+        Document = document;
+        ActiveView = activeView;
+        Elements = elements;
+    }
+
+    internal Document Document { get; }
+
+    internal View ActiveView { get; }
+
+    internal List<Element> Elements { get; }
+
+    internal Dictionary<long, ElementType?> TypeCache { get; } = new();
+
+    public int Total => Elements.Count;
+
+    public int Processed { get; internal set; }
+
+    public bool IsComplete => Processed >= Total;
+
+    public BiExtractionResult Result { get; } = new();
+}
+
+/// <summary>
 ///     Reads model elements visible on the active view into BI rows. Every visible model category
 ///     element becomes one row with the base columns of the BI element table, its instance and
 ///     type parameters in Tangl-compatible <c>Pars.*</c> paths, bounding coordinates and material
@@ -35,6 +66,11 @@ public sealed class BiExtractionResult
 /// </summary>
 public sealed class BiModelReader
 {
+    private const int ExtractionBatchSize = 100;
+    private const int MaxObjectParameterDepth = 4;
+    private const double TubeRadiusMeters = 0.02d;
+    private const int TubeSides = 6;
+
     private static readonly BuiltInParameter[] WidthFallbacks =
     {
         BuiltInParameter.DOOR_WIDTH,
@@ -153,18 +189,11 @@ public sealed class BiModelReader
     ///     the Revit main thread (for example via <c>RevitTaskExecutor.Post</c>). Uploading happens
     ///     later on the UI thread.
     /// </summary>
-    public BiExtractionResult ReadRows(
-        Document document,
-        View activeView,
-        string versionId,
-        string modelName,
-        bool exportGeometry,
-        Action<int, int>? progress,
-        System.Threading.CancellationToken cancellationToken)
+    public BiExtractionPlan PlanExtraction(Document document, View activeView)
     {
         if (document is null) throw new ArgumentNullException(nameof(document));
         ValidateActiveView(activeView);
-        var result = new BiExtractionResult();
+
         // FilteredElementCollector(document, view.Id) returns elements whose graphics may be
         // visible in this view: it respects category visibility, Hide in View, view filters,
         // worksets and similar view-specific settings. The extra per-element checks cover
@@ -176,6 +205,11 @@ public sealed class BiModelReader
             .Where(element => IsElementVisibleInView(element, activeView))
             .OrderBy(element => SafeId(element))
             .ToList();
+
+        // Revit 2022+ railing systems are compound elements: TopRail, HandRail, balusters/posts and
+        // panels are dependent elements. The view collector does not reliably return all of them,
+        // while Railing.GetDependentElements does. Add the railing-owned pieces explicitly; the
+        // view's own visibility rules still decide whether the parent railing is exported at all.
         var knownIds = new HashSet<long>(elements.Select(SafeId));
         if (activeView is View3D view3D)
         {
@@ -196,31 +230,73 @@ public sealed class BiModelReader
                 if (knownIds.Add(SafeId(room))) elements.Add(room);
             }
         }
-        elements = elements.OrderBy(element => SafeId(element)).ToList();
-        var total = elements.Count;
-        var typeCache = new Dictionary<long, ElementType?>();
-        var elNum = 0;
-
-        foreach (var element in elements)
+        foreach (var railing in elements.OfType<Railing>().ToList())
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            elNum++;
             try
             {
-                var row = ReadElement(document, element, elNum, versionId, modelName, typeCache);
-                result.Rows.Add(row);
-                result.ElementsRead++;
+                foreach (var dependentId in railing.GetDependentElements(null))
+                {
+                    try
+                    {
+                        var dependent = document.GetElement(dependentId);
+                        if (dependent is null || dependent is ElementType || !IsRailingRelatedElement(dependent))
+                            continue;
+                        if (knownIds.Add(SafeId(dependent))) elements.Add(dependent);
+                    }
+                    catch (Exception)
+                    {
+                        // One unreadable railing component does not hide the remaining parts.
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // The parent railing and its directly available geometry are still exported.
+            }
+        }
+
+        elements = elements.OrderBy(element => SafeId(element)).ToList();
+        return new BiExtractionPlan(document, activeView, elements);
+    }
+
+    /// <summary>
+    ///     Processes the next slice of a prepared extraction on the Revit main thread. Returns the
+    ///     new processed count; <see cref="BiExtractionPlan.IsComplete" /> becomes true after the last
+    ///     element. Callers await one batch at a time so WPF can repaint between Revit callbacks.
+    /// </summary>
+    public int ReadNextBatch(
+        BiExtractionPlan plan,
+        string versionId,
+        string modelName,
+        bool exportGeometry,
+        int maxElements,
+        System.Threading.CancellationToken cancellationToken)
+    {
+        if (plan is null) throw new ArgumentNullException(nameof(plan));
+        if (maxElements < 1) throw new ArgumentOutOfRangeException(nameof(maxElements));
+
+        var end = Math.Min(plan.Processed + maxElements, plan.Total);
+        while (plan.Processed < end)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            var element = plan.Elements[plan.Processed];
+            var elNum = plan.Processed + 1;
+            try
+            {
+                var row = ReadElement(plan.Document, element, elNum, versionId, modelName, plan.TypeCache);
+                plan.Result.Rows.Add(row);
+                plan.Result.ElementsRead++;
                 if (exportGeometry && element is not Room)
                 {
                     try
                     {
-                        var geometry = ReadGeometry(element, element.UniqueId);
-                        if (geometry is not null) result.Geometry.Add(geometry);
+                        var geometry = ReadGeometry(element, plan.ActiveView, element.UniqueId);
+                        if (geometry is not null) plan.Result.Geometry.Add(geometry);
                     }
                     catch (Exception exception)
                     {
-                        if (result.Warnings.Count < 10)
-                            result.Warnings.Add("Геометрия элемента " + SafeId(element).ToString(CultureInfo.InvariantCulture) + ": " + exception.Message);
+                        if (plan.Result.Warnings.Count < 10)
+                            plan.Result.Warnings.Add("Геометрия элемента " + SafeId(element).ToString(CultureInfo.InvariantCulture) + ": " + exception.Message);
                     }
                 }
             }
@@ -230,18 +306,43 @@ public sealed class BiModelReader
             }
             catch (Exception exception)
             {
-                result.SkippedElements++;
-                if (result.Warnings.Count < 10)
+                plan.Result.SkippedElements++;
+                if (plan.Result.Warnings.Count < 10)
                 {
-                    result.Warnings.Add(
+                    plan.Result.Warnings.Add(
                         "Элемент " + SafeId(element).ToString(CultureInfo.InvariantCulture) + ": " + exception.Message);
                 }
             }
 
-            if (elNum % 25 == 0 || elNum == total) progress?.Invoke(elNum, total);
+            plan.Processed++;
         }
 
-        return result;
+        return plan.Processed;
+    }
+
+    /// <summary>
+    ///     Synchronous extraction entry point kept for callers outside the modeless window.
+    ///     The UI uses <see cref="PlanExtraction" /> + <see cref="ReadNextBatch" /> to update progress
+    ///     between Revit callbacks.
+    /// </summary>
+    public BiExtractionResult ReadRows(
+        Document document,
+        View activeView,
+        string versionId,
+        string modelName,
+        bool exportGeometry,
+        Action<int, int>? progress,
+        System.Threading.CancellationToken cancellationToken)
+    {
+        var plan = PlanExtraction(document, activeView);
+        while (!plan.IsComplete)
+        {
+            ReadNextBatch(plan, versionId, modelName, exportGeometry, ExtractionBatchSize, cancellationToken);
+            progress?.Invoke(plan.Processed, plan.Total);
+        }
+
+        if (plan.Total == 0) progress?.Invoke(0, 0);
+        return plan.Result;
     }
 
     private static Dictionary<string, object?> ReadElement(
@@ -274,27 +375,13 @@ public sealed class BiModelReader
             ["IsRef"] = 0
         };
 
-        // Instance parameters: "Pars.<Имя>".
-        foreach (var parameter in SafeParameters(element))
-        {
-            var name = SafeParameterName(parameter);
-            if (name.Length == 0) continue;
-            var key = BiFieldNames.ForInstance(name);
-            if (row.ContainsKey(key)) continue;
-            var value = ReadParameterValue(parameter);
-            if (value is not null) row[key] = value;
-        }
-
-        // Type parameters: "Pars.Тип.Pars.<Имя>".
-        foreach (var parameter in SafeParameters(type))
-        {
-            var name = SafeParameterName(parameter);
-            if (name.Length == 0) continue;
-            var key = BiFieldNames.ForType(name);
-            if (row.ContainsKey(key)) continue;
-            var value = ReadParameterValue(parameter);
-            if (value is not null) row[key] = value;
-        }
+        // Instance parameters: "Pars.<Имя>"; type parameters: "Pars.Тип.Pars.<Имя>".
+        // ElementId-valued parameters are references to model objects with their own parameters.
+        // They are exported as child branches of the same field tree, e.g.
+        // "Pars.Тип.Pars.Профиль.Pars.KS_Периметр".
+        var context = new ObjectParameterContext(document, typeCache);
+        AddParameters(row, element, BiFieldNames.InstancePrefix, context, 0);
+        AddParameters(row, type, BiFieldNames.TypePrefix, context, 0);
 
         AddComputedFields(row, element, type, categoryName);
         AddPlanFields(row, document, element, type);
@@ -363,6 +450,100 @@ public sealed class BiModelReader
         row["Plan.RoomBoundary"] = string.Join("|", boundaries.Select(loop => string.Join(";", loop.SelectMany(segment =>
             segment.GetCurve().Tessellate().Select(point => string.Format(CultureInfo.InvariantCulture,
                 "{0:R},{1:R}", point.X * 0.3048, point.Y * 0.3048))))));
+    }
+
+    private sealed class ObjectParameterContext
+    {
+        public ObjectParameterContext(Document document, IDictionary<long, ElementType?> typeCache)
+        {
+            Document = document;
+            TypeCache = typeCache;
+        }
+
+        public Document Document { get; }
+
+        public IDictionary<long, ElementType?> TypeCache { get; }
+
+        public HashSet<long> ActiveObjects { get; } = new();
+    }
+
+    /// <summary>
+    ///     Writes scalar parameters of one object and, for ElementId parameters, the referenced
+    ///     object's identity and child parameters. Child keys extend the parent parameter path,
+    ///     producing the dotted Pars.* tree understood by BimContour BI.
+    /// </summary>
+    private static void AddParameters(
+        IDictionary<string, object?> row,
+        Element? owner,
+        string prefix,
+        ObjectParameterContext context,
+        int objectDepth)
+    {
+        if (owner is null) return;
+        foreach (var parameter in SafeParameters(owner))
+        {
+            var name = SafeParameterName(parameter);
+            if (name.Length == 0) continue;
+            var key = BiFieldNames.Append(prefix, name);
+            var value = ReadParameterValue(parameter);
+            if (value is not null)
+            {
+                if (!row.ContainsKey(key)) row[key] = value;
+                continue;
+            }
+
+            if (parameter.StorageType == StorageType.ElementId && objectDepth < MaxObjectParameterDepth)
+                AddObjectParameters(row, parameter, key, context, objectDepth);
+        }
+    }
+
+    private static void AddObjectParameters(
+        IDictionary<string, object?> row,
+        Parameter parameter,
+        string objectPath,
+        ObjectParameterContext context,
+        int objectDepth)
+    {
+        try
+        {
+            if (parameter.Definition is InternalDefinition definition
+                && (definition.BuiltInParameter == BuiltInParameter.ELEM_FAMILY_AND_TYPE_PARAM
+                    || definition.BuiltInParameter == BuiltInParameter.ELEM_FAMILY_PARAM
+                    || definition.BuiltInParameter == BuiltInParameter.SYMBOL_ID_PARAM))
+            {
+                return;
+            }
+
+            var referencedId = parameter.AsElementId();
+            if (referencedId is null || referencedId == ElementId.InvalidElementId) return;
+            var referencedKey = referencedId.ToLong();
+            if (referencedKey <= 0 || !context.ActiveObjects.Add(referencedKey)) return;
+            try
+            {
+                var referenced = context.Document.GetElement(referencedId);
+                if (referenced is null) return;
+                AddTextLeaf(row, objectPath, "Name", SafeName(referenced));
+                var referencedType = ResolveType(context.Document, referenced, context.TypeCache);
+                AddTextLeaf(row, objectPath, "Type", SafeName(referencedType));
+                AddTextLeaf(row, objectPath, "Category", SafeCategoryName(referenced));
+                AddParameters(row, referenced, objectPath + ".Pars", context, objectDepth + 1);
+            }
+            finally
+            {
+                context.ActiveObjects.Remove(referencedKey);
+            }
+        }
+        catch (Exception)
+        {
+            // An unresolved object reference does not drop the owning element or its other fields.
+        }
+    }
+
+    private static void AddTextLeaf(IDictionary<string, object?> row, string objectPath, string leaf, string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return;
+        var key = BiFieldNames.Append(objectPath, leaf);
+        if (!row.ContainsKey(key)) row[key] = value;
     }
 
     private static void AddComputedFields(
@@ -489,26 +670,49 @@ public sealed class BiModelReader
 
     /// <summary>
     ///     Builds viewer geometry: a triangulated mesh of the element (metres, Revit X/Y/Z).
-    ///     Elements without renderable solid geometry (lines, sketches, rooms, reference points,
-    ///     cameras) and elements above the triangle cap do not produce synthetic boxes: the viewer
-    ///     must show real shapes only. Their BI rows are still exported.
+    ///     Geometry is requested for the active export view (<c>Options.View</c>): Revit returns the
+    ///     view's cut/clipped geometry, active section-box clipping and view-specific detail level
+    ///     instead of the full uncut model geometry. Railings and their curve-based components are
+    ///     additionally converted to thin six-sided tubes, so their rails and handrails are visible
+    ///     in a triangle-only viewer. Elements without renderable solid geometry and elements above
+    ///     the triangle cap do not produce synthetic boxes: the viewer must show real shapes only.
+    ///     Their BI rows are still exported.
     /// </summary>
-    private static BiGeometryItem? ReadGeometry(Element element, string guid)
+    private static BiGeometryItem? ReadGeometry(Element element, View activeView, string guid)
     {
         var positions = new List<double>(1024);
+        var includeCurves = IsRailingRelatedElement(element);
         try
         {
             var options = new Options
             {
                 ComputeReferences = false,
                 IncludeNonVisibleObjects = false,
-                DetailLevel = ViewDetailLevel.Fine
+                // Setting Options.DetailLevel explicitly would disable view-specific geometry.
+                // With View set, Revit applies the view's own detail level and cut/section-box
+                // clipping exactly as displayed on the export view.
+                View = activeView
             };
-            if (!CollectGeometry(element.get_Geometry(options), positions, 0)) positions.Clear();
+            if (!CollectGeometry(element.get_Geometry(options), positions, 0, includeCurves)) positions.Clear();
         }
         catch (Exception)
         {
             positions.Clear();
+        }
+
+        // View-specific geometry of a continuous rail can still be empty (for example a rail
+        // outside the view detail). Its own path is real element geometry, not the parent railing's
+        // floor trajectory, and is used only as a curve fallback for that rail element.
+        if (includeCurves && positions.Count == 0 && element is ContinuousRail rail)
+        {
+            try
+            {
+                AppendContinuousRail(rail, positions);
+            }
+            catch (Exception)
+            {
+                // Missing railing curves do not abort the export of its row or dependent parts.
+            }
         }
 
         if (positions.Count >= 9 && positions.Count % 9 == 0)
@@ -516,7 +720,7 @@ public sealed class BiModelReader
         return null;
     }
 
-    private static bool CollectGeometry(GeometryElement? geometry, List<double> positions, int depth)
+    private static bool CollectGeometry(GeometryElement? geometry, List<double> positions, int depth, bool includeCurves)
     {
         if (geometry is null || depth > 4) return true;
         foreach (var item in geometry)
@@ -541,7 +745,13 @@ public sealed class BiModelReader
                     }
                     break;
                 case GeometryInstance instance:
-                    if (!CollectGeometry(instance.GetInstanceGeometry(), positions, depth + 1)) return false;
+                    if (!CollectGeometry(instance.GetInstanceGeometry(), positions, depth + 1, includeCurves)) return false;
+                    break;
+                case Curve curve:
+                    if (includeCurves && !AppendCurveTube(curve, positions)) return false;
+                    break;
+                case PolyLine polyLine:
+                    if (includeCurves && !AppendPolylineTube(polyLine.GetCoordinates(), positions)) return false;
                     break;
             }
         }
@@ -566,6 +776,122 @@ public sealed class BiModelReader
         }
 
         return true;
+    }
+
+    private static void AppendContinuousRail(ContinuousRail? rail, List<double> positions)
+    {
+        if (rail is null) return;
+        AppendCurveSet(rail.GetPath(), positions);
+        AppendCurveSet(rail.GetStartExtensionPath(), positions);
+        AppendCurveSet(rail.GetEndExtensionPath(), positions);
+    }
+
+    private static void AppendCurveSet(IEnumerable<Curve>? curves, List<double> positions)
+    {
+        if (curves is null) return;
+        foreach (var curve in curves)
+        {
+            if (!AppendCurveTube(curve, positions)) return;
+        }
+    }
+
+    private static bool AppendCurveTube(Curve? curve, List<double> positions)
+    {
+        if (curve is null) return true;
+        try
+        {
+            return AppendPolylineTube(curve.Tessellate(), positions);
+        }
+        catch (Exception)
+        {
+            // A degenerate curve is skipped; other curves of the railing remain visible.
+            return true;
+        }
+    }
+
+    private static bool AppendPolylineTube(IList<XYZ>? points, List<double> positions)
+    {
+        if (points is null || points.Count < 2) return true;
+        for (var index = 1; index < points.Count; index++)
+        {
+            if (!AppendTubeSegment(points[index - 1], points[index], positions)) return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Appends a closed six-sided prism between two curve points. The viewer protocol accepts
+    ///     triangles only; thin prisms preserve the path of a rail/baluster instead of replacing it
+    ///     with a bounding box. Coordinates are converted from Revit feet to metres.
+    /// </summary>
+    private static bool AppendTubeSegment(XYZ start, XYZ end, List<double> positions)
+    {
+        var ax = start.X * FeetToMeters;
+        var ay = start.Y * FeetToMeters;
+        var az = start.Z * FeetToMeters;
+        var dx = end.X * FeetToMeters - ax;
+        var dy = end.Y * FeetToMeters - ay;
+        var dz = end.Z * FeetToMeters - az;
+        var length = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+        if (length < 0.001d) return true;
+        if (positions.Count + TubeSides * 18L > MaxGeometryDoubles) return false;
+
+        dx /= length;
+        dy /= length;
+        dz /= length;
+        var referenceX = Math.Abs(dz) > 0.9d ? 1d : 0d;
+        var referenceZ = Math.Abs(dz) > 0.9d ? 0d : 1d;
+        var normal1X = dy * referenceZ - dz * 0d;
+        var normal1Y = dz * referenceX - dx * referenceZ;
+        var normal1Z = dx * 0d - dy * referenceX;
+        var normal1Length = Math.Sqrt(normal1X * normal1X + normal1Y * normal1Y + normal1Z * normal1Z);
+        normal1X /= normal1Length;
+        normal1Y /= normal1Length;
+        normal1Z /= normal1Length;
+        var normal2X = dy * normal1Z - dz * normal1Y;
+        var normal2Y = dz * normal1X - dx * normal1Z;
+        var normal2Z = dx * normal1Y - dy * normal1X;
+
+        var ringStart = new double[TubeSides * 3];
+        var ringEnd = new double[TubeSides * 3];
+        for (var side = 0; side < TubeSides; side++)
+        {
+            var angle = 2d * Math.PI * side / TubeSides;
+            var cosine = Math.Cos(angle);
+            var sine = Math.Sin(angle);
+            var offsetX = TubeRadiusMeters * (cosine * normal1X + sine * normal2X);
+            var offsetY = TubeRadiusMeters * (cosine * normal1Y + sine * normal2Y);
+            var offsetZ = TubeRadiusMeters * (cosine * normal1Z + sine * normal2Z);
+            var offset = side * 3;
+            ringStart[offset] = ax + offsetX;
+            ringStart[offset + 1] = ay + offsetY;
+            ringStart[offset + 2] = az + offsetZ;
+            ringEnd[offset] = ax + dx * length + offsetX;
+            ringEnd[offset + 1] = ay + dy * length + offsetY;
+            ringEnd[offset + 2] = az + dz * length + offsetZ;
+        }
+
+        for (var side = 0; side < TubeSides; side++)
+        {
+            var next = (side + 1) % TubeSides;
+            AppendPoint(positions, ringStart, side);
+            AppendPoint(positions, ringStart, next);
+            AppendPoint(positions, ringEnd, side);
+            AppendPoint(positions, ringStart, next);
+            AppendPoint(positions, ringEnd, next);
+            AppendPoint(positions, ringEnd, side);
+        }
+
+        return true;
+    }
+
+    private static void AppendPoint(List<double> positions, double[] ring, int side)
+    {
+        var offset = side * 3;
+        positions.Add(ring[offset]);
+        positions.Add(ring[offset + 1]);
+        positions.Add(ring[offset + 2]);
     }
 
     /// <summary>
@@ -647,11 +973,16 @@ public sealed class BiModelReader
             }
 
             var category = element.Category;
-            if (category is null || category.CategoryType != CategoryType.Model) return false;
+            if (category is null) return false;
+            var categoryId = category.Id.ToLong();
+            // Railing systems have no material quantities, so the generic physical-category check
+            // below excluded every railing and all of its rails/balusters from the export.
+            if (element is Railing || IsRailingCategory(categoryId))
+                return categoryId != (long)BuiltInCategory.OST_ProjectInformation;
+            if (category.CategoryType != CategoryType.Model) return false;
             // Solid model categories have material quantities. Auxiliary graphics categories
             // (sketches, zone boundaries, camera/light lines, sheets, legends) do not.
             if (!category.HasMaterialQuantities) return false;
-            var categoryId = category.Id.ToLong();
             return categoryId != (long)BuiltInCategory.OST_ProjectInformation;
         }
         catch (Exception)
@@ -659,6 +990,47 @@ public sealed class BiModelReader
             return false;
         }
     }
+
+    private static bool IsRailingRelatedElement(Element element)
+    {
+        try
+        {
+            if (element is Railing || element is ContinuousRail) return true;
+            var category = element.Category;
+            return category is not null && IsRailingCategory(category.Id.ToLong());
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    ///     Built-in categories of classic and Revit 2022+ railing systems and their component
+    ///     subelements. These categories are rendered as physical geometry but report
+    ///     HasMaterialQuantities == false, which is why they need an explicit allow-list.
+    /// </summary>
+    private static bool IsRailingCategory(long categoryId) =>
+        categoryId == (long)BuiltInCategory.OST_Railings
+        || categoryId == (long)BuiltInCategory.OST_StairsRailing
+        || categoryId == (long)BuiltInCategory.OST_StairsRailingBaluster
+        || categoryId == (long)BuiltInCategory.OST_StairsRailingRail
+        || categoryId == (long)BuiltInCategory.OST_RailingSystem
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemSegment
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemPost
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemBaluster
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemPanel
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemHardware
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemHandRail
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemHandRailBracket
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemTopRail
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemRail
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemTermination
+        || categoryId == (long)BuiltInCategory.OST_RailingSystemTransition
+        || categoryId == (long)BuiltInCategory.OST_RailingTopRail
+        || categoryId == (long)BuiltInCategory.OST_RailingHandRail
+        || categoryId == (long)BuiltInCategory.OST_RailingSupport
+        || categoryId == (long)BuiltInCategory.OST_RailingTermination;
 
     private static bool IsElementVisibleInView(Element element, View view)
     {
