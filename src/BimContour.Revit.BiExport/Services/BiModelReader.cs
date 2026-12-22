@@ -201,7 +201,7 @@ public sealed class BiModelReader
         var elements = new FilteredElementCollector(document, activeView.Id)
             .WhereElementIsNotElementType()
             .ToElements()
-            .Where(IsModelElement)
+            .Where(element => element is Grid || IsModelElement(element))
             .Where(element => IsElementVisibleInView(element, activeView))
             .OrderBy(element => SafeId(element))
             .ToList();
@@ -213,6 +213,14 @@ public sealed class BiModelReader
         var knownIds = new HashSet<long>(elements.Select(SafeId));
         if (activeView is View3D view3D)
         {
+            // Some 3D views do not return datum grids in their view-scoped collector.
+            if (!activeView.GetCategoryHidden(new ElementId(BuiltInCategory.OST_Grids)))
+            {
+                foreach (var grid in new FilteredElementCollector(document).OfClass(typeof(Grid)).OfType<Grid>())
+                {
+                    if (IsElementVisibleInView(grid, activeView) && knownIds.Add(SafeId(grid))) elements.Add(grid);
+                }
+            }
             // Rooms usually have no visible 3D graphics. Include placed rooms on the
             // exported levels in the view's phase, including in geometry-only views.
             var levels = new HashSet<ElementId>(elements.Select(element => FindPlanLevel(document, element)?.Id)
@@ -283,10 +291,10 @@ public sealed class BiModelReader
             var elNum = plan.Processed + 1;
             try
             {
-                var row = ReadElement(plan.Document, element, elNum, versionId, modelName, plan.TypeCache);
+                var row = ReadElement(plan.Document, plan.ActiveView, element, elNum, versionId, modelName, plan.TypeCache);
                 plan.Result.Rows.Add(row);
                 plan.Result.ElementsRead++;
-                if (exportGeometry && element is not Room)
+                if (exportGeometry && element is not Room && element is not Grid)
                 {
                     try
                     {
@@ -347,6 +355,7 @@ public sealed class BiModelReader
 
     private static Dictionary<string, object?> ReadElement(
         Document document,
+        View activeView,
         Element element,
         int elNum,
         string versionId,
@@ -374,6 +383,29 @@ public sealed class BiModelReader
             ["ModelName"] = modelName,
             ["IsRef"] = 0
         };
+
+        if (element is Grid grid)
+        {
+            row["IsRef"] = 1;
+            row["Plan.Kind"] = "grid";
+            IList<Curve>? viewCurves = null;
+            if (activeView is ViewPlan planView)
+            {
+                try
+                {
+                    viewCurves = grid.GetCurvesInView(DatumExtentType.ViewSpecific, planView);
+                }
+                catch (Autodesk.Revit.Exceptions.ArgumentException)
+                {
+                    // This datum has no extents in the view. Keep the model curve.
+                }
+                if (viewCurves is { Count: > 0 } && planView.GenLevel is Level viewLevel)
+                    row["Plan.Level"] = viewLevel.Name;
+            }
+            var curves = viewCurves is { Count: > 0 } ? viewCurves : new[] { grid.Curve };
+            row["Plan.GridCurves"] = string.Join("|", curves.Select(curve => EncodePlanPoints(curve.Tessellate())));
+            return row;
+        }
 
         // Instance parameters: "Pars.<Имя>"; type parameters: "Pars.Тип.Pars.<Имя>".
         // ElementId-valued parameters are references to model objects with their own parameters.
@@ -438,6 +470,18 @@ public sealed class BiModelReader
                 ?? ReadParameterValue(type?.get_Parameter(BuiltInParameter.DOOR_WIDTH));
             row["Plan.DoorHeight"] = ReadParameterValue(element.get_Parameter(BuiltInParameter.DOOR_HEIGHT))
                 ?? ReadParameterValue(type?.get_Parameter(BuiltInParameter.DOOR_HEIGHT));
+            row["Plan.DoorLength"] = ReadParameterValue(element.LookupParameter("Длина"))
+                ?? ReadParameterValue(element.LookupParameter("Length"))
+                ?? ReadParameterValue(type?.LookupParameter("Длина"))
+                ?? ReadParameterValue(type?.LookupParameter("Length"));
+        }
+        if (element is Wall wall)
+        {
+            var bounds = wall.get_BoundingBox(null);
+            row["Plan.WallHeight"] = bounds is null
+                ? (object?)ReadParameterValue(wall.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM))
+                : UnitUtils.ConvertFromInternalUnits(bounds.Max.Z - bounds.Min.Z, UnitTypeId.Millimeters);
+            row["Plan.WallWidth"] = UnitUtils.ConvertFromInternalUnits(wall.Width, UnitTypeId.Millimeters);
         }
         if (element is not Room room) return;
         row["Plan.RoomNumber"] = room.Number;
@@ -447,10 +491,12 @@ public sealed class BiModelReader
         using var options = new SpatialElementBoundaryOptions();
         var boundaries = room.GetBoundarySegments(options);
         if (boundaries is null) return;
-        row["Plan.RoomBoundary"] = string.Join("|", boundaries.Select(loop => string.Join(";", loop.SelectMany(segment =>
-            segment.GetCurve().Tessellate().Select(point => string.Format(CultureInfo.InvariantCulture,
-                "{0:R},{1:R}", point.X * 0.3048, point.Y * 0.3048))))));
+        row["Plan.RoomBoundary"] = string.Join("|", boundaries.Select(loop =>
+            EncodePlanPoints(loop.SelectMany(segment => segment.GetCurve().Tessellate()))));
     }
+
+    private static string EncodePlanPoints(IEnumerable<XYZ> points) => string.Join(";", points.Select(point =>
+        string.Format(CultureInfo.InvariantCulture, "{0:R},{1:R}", point.X * 0.3048, point.Y * 0.3048)));
 
     private sealed class ObjectParameterContext
     {
