@@ -19,7 +19,7 @@
         <PackageVersion Include="System.Text.Json" Version="10.0.16"/>
         <PackageVersion Include="Polyfill" Version="11.4.3"/>
         <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0"/>
-        <PackageVersion Include="TUnit" Version="1.78.0"/>
+        <PackageVersion Include="TUnit" Version="1.95.10"/>
     </ItemGroup>
 
 </Project>
