@@ -16,7 +16,7 @@
              version 3.0.0.0). Loading WPF-UI 4.3.0 side by side breaks FluentWindow resources. -->
         <PackageVersion Include="WPF-UI" Version="3.1.1"/>
         <!-- Matches the .NET 10 wave of Microsoft.Extensions.* used by the exporter. -->
-        <PackageVersion Include="System.Text.Json" Version="10.0.16"/>
+        <PackageVersion Include="System.Text.Json" Version="11.0.1"/>
         <PackageVersion Include="Polyfill" Version="11.4.3"/>
         <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0"/>
         <PackageVersion Include="TUnit" Version="1.95.10"/>
