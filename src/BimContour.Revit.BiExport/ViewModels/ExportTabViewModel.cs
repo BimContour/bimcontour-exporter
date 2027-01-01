@@ -193,11 +193,13 @@ public sealed partial class ExportTabViewModel : ObservableObject
             Stage = "Завершение выгрузки…";
             var completeRequest = new BiExportCompleteRequest
             {
+                GeometryExpected = extracted.Geometry.Count,
                 ElementCount = extracted.Rows.Count,
                 Chunks = totalChunks,
                 Metadata = new Dictionary<string, object?>
                 {
                     ["geometryExported"] = settings.ExportGeometry,
+                    ["geometrySkips"] = extracted.GeometrySkips,
                     ["revitVersion"] = manifest.Document.RevitVersion,
                     ["activeView"] = manifest.Document.ActiveView,
                     ["scope"] = "active-view-visible-elements",

@@ -123,13 +123,14 @@ public sealed class BiExportClientTests
 
         var completed = await client.CompleteExportAsync(
             "bcv-test",
-            new BiExportCompleteRequest { ElementCount = 1, Chunks = 1 },
+            new BiExportCompleteRequest { ElementCount = 1, Chunks = 1, GeometryExpected = 0 },
             CancellationToken.None);
         await Assert.That(completed.State).IsEqualTo("completed");
         await Assert.That(completed.VersionIndex).IsEqualTo(1);
         await Assert.That(handler.Requests[2].Uri.AbsolutePath).IsEqualTo("/api/exports/bcv-test/complete");
         using (var complete = JsonDocument.Parse(handler.Requests[2].Body))
         {
+            await Assert.That(complete.RootElement.GetProperty("geometryExpected").GetInt32()).IsEqualTo(0);
             await Assert.That(complete.RootElement.GetProperty("elementCount").GetInt32()).IsEqualTo(1);
             await Assert.That(complete.RootElement.GetProperty("chunks").GetInt32()).IsEqualTo(1);
             await Assert.That(complete.RootElement.TryGetProperty("metadata", out _)).IsFalse();

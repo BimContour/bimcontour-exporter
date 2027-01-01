@@ -97,6 +97,9 @@ public sealed class BiChunkResult
 /// <summary>Request of POST /api/bimcontour/exports/:id/complete.</summary>
 public sealed class BiExportCompleteRequest
 {
+    /// <summary>Number of distinct shapes sent. Omitted by legacy clients.</summary>
+    public int? GeometryExpected { get; set; }
+
     public int ElementCount { get; set; }
 
     public int Chunks { get; set; }
