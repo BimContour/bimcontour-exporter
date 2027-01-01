@@ -18,6 +18,14 @@ public sealed class BiExtractionResult
 
     public List<BiGeometryItem> Geometry { get; } = new();
 
+    public Dictionary<string, int> GeometrySkips { get; } = new();
+
+    public void SkipGeometry(string reason)
+    {
+        GeometrySkips.TryGetValue(reason, out var count);
+        GeometrySkips[reason] = count + 1;
+    }
+
     public List<string> Warnings { get; } = new();
 
     public int ElementsRead { get; set; }
@@ -294,15 +302,21 @@ public sealed class BiModelReader
                 var row = ReadElement(plan.Document, plan.ActiveView, element, elNum, versionId, modelName, plan.TypeCache);
                 plan.Result.Rows.Add(row);
                 plan.Result.ElementsRead++;
-                if (exportGeometry && element is not Room && element is not Grid)
+                if (exportGeometry && (element is Room || element is Grid))
+                {
+                    plan.Result.SkipGeometry("planOnly");
+                }
+                else if (exportGeometry)
                 {
                     try
                     {
-                        var geometry = ReadGeometry(element, plan.ActiveView, element.UniqueId);
+                        var geometry = ReadGeometry(element, plan.ActiveView, element.UniqueId, out var reason);
                         if (geometry is not null) plan.Result.Geometry.Add(geometry);
+                        else plan.Result.SkipGeometry(reason);
                     }
                     catch (Exception exception)
                     {
+                        plan.Result.SkipGeometry("readError");
                         if (plan.Result.Warnings.Count < 10)
                             plan.Result.Warnings.Add("Геометрия элемента " + SafeId(element).ToString(CultureInfo.InvariantCulture) + ": " + exception.Message);
                     }
@@ -709,8 +723,7 @@ public sealed class BiModelReader
         }
     }
 
-    // One element's mesh is capped to keep a pathological family from consuming gigabytes:
-    // 150000 triangles * 9 doubles ≈ 10.8 MB of JSON. Larger elements fall back to their bounds box.
+    // Limit each mesh to 150,000 triangles. Keep the BI row when exceeded.
     private const int MaxGeometryDoubles = 150_000 * 9;
     private const double FeetToMeters = 0.3048d;
 
@@ -724,8 +737,9 @@ public sealed class BiModelReader
     ///     the triangle cap do not produce synthetic boxes: the viewer must show real shapes only.
     ///     Their BI rows are still exported.
     /// </summary>
-    private static BiGeometryItem? ReadGeometry(Element element, View activeView, string guid)
+    private static BiGeometryItem? ReadGeometry(Element element, View activeView, string guid, out string reason)
     {
+        reason = "noMesh";
         var positions = new List<double>(1024);
         var includeCurves = IsRailingRelatedElement(element);
         try
@@ -739,10 +753,15 @@ public sealed class BiModelReader
                 // clipping exactly as displayed on the export view.
                 View = activeView
             };
-            if (!CollectGeometry(element.get_Geometry(options), positions, 0, includeCurves)) positions.Clear();
+            if (!CollectGeometry(element.get_Geometry(options), positions, 0, includeCurves))
+            {
+                reason = "geometryLimit";
+                positions.Clear();
+            }
         }
         catch (Exception)
         {
+            reason = "readError";
             positions.Clear();
         }
 
